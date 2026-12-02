@@ -3,6 +3,7 @@
   "identifier": "pubpab-web",
   "description": "หน้าเว็บ PubPab ที่เปิดในหน้าต่างแอป: เลือก/แชร์ไฟล์, โหลดไฟล์ LAN, บันทึกไฟล์ลง Downloads\\PubPab",
   "windows": ["main"],
+  "local": false,
   "remote": {
     "urls": ["https://pubpab.olilo.online"]
   },

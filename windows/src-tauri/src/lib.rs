@@ -129,7 +129,7 @@ pub fn allow_server<R: Runtime, M: Manager<R>>(app: &M, server: &Url) -> tauri::
         return Ok(());
     }
     let mut capability =
-        CapabilityBuilder::new("pubpab-custom-server").remote(origin.ascii_serialization()).window("main");
+        CapabilityBuilder::new("pubpab-custom-server").remote(origin.ascii_serialization()).local(false).window("main");
     for permission in WEB_PERMISSIONS {
         capability = capability.permission(*permission);
     }

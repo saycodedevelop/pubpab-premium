@@ -145,7 +145,9 @@ fn other_pages_cannot_call_the_app() {
         "https://pubpab.olilo.online.evil.com/",
         "http://pubpab.olilo.online/",
         "http://192.168.1.5:47823/",
+        // หน้าเริ่มต้นในแอป (Windows ใช้ http://tauri.localhost, Linux/macOS ใช้ tauri://localhost)
         "http://tauri.localhost/index.html",
+        "tauri://localhost/index.html",
     ];
     for from in others {
         let calls: [(&str, InvokeBody); 4] = [
