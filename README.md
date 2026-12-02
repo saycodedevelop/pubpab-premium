@@ -9,7 +9,7 @@
 | โฟลเดอร์ | แพลตฟอร์ม | เทคโนโลยี | สถานะ |
 |---|---|---|---|
 | [`apk/`](apk/) | Android 10 ขึ้นไป | Kotlin + Jetpack Compose | v0.1 ใช้งานได้ |
-| [`windows/`](windows/) | Windows 10/11 | Tauri 2 (Rust) | กำลังทำ |
+| [`windows/`](windows/) | Windows 10/11 | Tauri 2 (Rust) | v0.1 กำลังทดสอบ |
 | [`ios/`](ios/) | iPhone / iPad | – | ยังไม่เริ่ม |
 | [`macos/`](macos/) | macOS | – | ยังไม่เริ่ม |
 | [`linux/`](linux/) | Linux | – | ยังไม่เริ่ม |
@@ -28,7 +28,8 @@
 3. ผู้รับโหลดตรงจากเครื่องคนส่ง ได้หลายแบบ
    - **แอป → แอป**: โหลดตรงได้เลย
    - **แอป → เว็บ (Chrome/Edge)**: หน้าเว็บใช้ `fetch(url, { targetAddressSpace: "local" })` ของ [Local Network Access](https://developer.chrome.com/blog/local-network-access) browser จะถามผู้ใช้ "อนุญาตให้เข้าถึงอุปกรณ์ในเครือข่าย" หนึ่งครั้ง
-   - **เว็บ → แอป**: ยังไม่รองรับใน v0.1 เพราะไฟล์จากเว็บต้องรับผ่าน WebRTC ในแอปมีปุ่ม "เปิดเว็บ" ให้ไปรับในเบราว์เซอร์แทน
+   - **เว็บ → แอป Windows**: แอป Windows เปิดหน้าเว็บอยู่ข้างใน จึงรับผ่าน WebRTC ได้เหมือนเว็บ แล้วบันทึกลง `Downloads\PubPab`
+   - **เว็บ → แอป Android**: ยังไม่รองรับใน v0.1 ในแอปมีปุ่ม "เปิดเว็บ" ให้ไปรับในเบราว์เซอร์แทน
 
 ข้อความในห้องเป็นรูปแบบเดียวกับ `shared/protocol.ts` และ `shared/lan.ts` ใน repo [pubpab](https://github.com/saycodedevelop/pubpab)
 
@@ -51,6 +52,10 @@ PUBPAB_TEST_SERVER=http://127.0.0.1:8787 ./gradlew :app:testDebugUnitTest --test
 ถ้าจะใช้ server อื่น ให้ build ด้วย `-PserverUrl=https://...`
 
 ทุก push และ PR จะ build APK บน GitHub Actions ([`.github/workflows/android.yml`](.github/workflows/android.yml)) โหลด APK ได้จาก artifacts ของ run นั้น
+
+## Build แอป Windows
+
+ดู [`windows/README.md`](windows/README.md) ตัวติดตั้งจาก GitHub Actions อยู่ใน artifacts ของ workflow [Windows](.github/workflows/windows.yml)
 
 ## License
 

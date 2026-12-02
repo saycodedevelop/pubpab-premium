@@ -1,0 +1,169 @@
+//! เทสคำสั่งของแอปผ่าน IPC จริงของ Tauri (mock runtime) พร้อม capability จริงจาก capabilities/
+//!
+//! สิ่งที่ต้องแน่ใจ: หน้าเว็บ https://pubpab.olilo.online เรียกได้ทุกคำสั่ง แต่เว็บอื่น (และหน้าเริ่มต้นในแอป) เรียกไม่ได้
+
+use pubpab_lib::commands::AppState;
+use serde_json::{json, Value};
+use std::net::{IpAddr, Ipv4Addr};
+use std::path::PathBuf;
+use tauri::http::{HeaderMap, HeaderName, HeaderValue};
+use tauri::ipc::{CallbackFn, InvokeBody, InvokeResponseBody};
+use tauri::test::{get_ipc_response, mock_builder, MockRuntime, INVOKE_KEY};
+use tauri::webview::InvokeRequest;
+use tauri::{App, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+
+const WEB: &str = "https://pubpab.olilo.online/r/123456";
+
+struct Harness {
+    _app: App<MockRuntime>,
+    window: WebviewWindow<MockRuntime>,
+    root: PathBuf,
+}
+
+impl Drop for Harness {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.root);
+    }
+}
+
+fn harness() -> Harness {
+    let root = std::env::temp_dir().join(format!("pubpab-ipc-{}", pubpab_lan::random_id(8)));
+    let (shares, saves) = (root.join("shared"), root.join("PubPab"));
+    let app = pubpab_lib::builder(mock_builder()).build(pubpab_lib::context()).expect("build app");
+    let localhost = IpAddr::V4(Ipv4Addr::LOCALHOST);
+    app.manage(AppState::with_options(app.handle(), localhost, shares, saves));
+    let window = WebviewWindowBuilder::new(&app, "main", WebviewUrl::External(WEB.parse().unwrap())).build().unwrap();
+    Harness { _app: app, window, root }
+}
+
+fn invoke(
+    h: &Harness,
+    from: &str,
+    cmd: &str,
+    body: InvokeBody,
+    headers: &[(&'static str, &str)],
+) -> Result<InvokeResponseBody, Value> {
+    let mut map = HeaderMap::new();
+    for (k, v) in headers {
+        map.insert(HeaderName::from_static(k), HeaderValue::from_str(v).unwrap());
+    }
+    get_ipc_response(
+        &h.window,
+        InvokeRequest {
+            cmd: cmd.into(),
+            callback: CallbackFn(0),
+            error: CallbackFn(1),
+            url: from.parse().unwrap(),
+            body,
+            headers: map,
+            invoke_key: INVOKE_KEY.into(),
+        },
+    )
+}
+
+fn json_of(r: InvokeResponseBody) -> Value {
+    r.deserialize().unwrap()
+}
+
+#[test]
+fn web_page_can_share_read_and_save() {
+    let h = harness();
+    let data: Vec<u8> = (0..300_000u32).map(|i| (i % 251) as u8).collect();
+
+    // วางรูปจากคลิปบอร์ด → แชร์ (body ดิบ + ชื่อภาษาไทยแบบ encodeURIComponent)
+    let shared = json_of(
+        invoke(
+            &h,
+            WEB,
+            "share_bytes",
+            InvokeBody::Raw(data.clone()),
+            &[("x-name", "%E0%B8%A3%E0%B8%B9%E0%B8%9B.png"), ("x-mime", "image/png")],
+        )
+        .expect("share_bytes"),
+    );
+    assert_eq!(shared["name"], "รูป.png");
+    assert_eq!(shared["mime"], "image/png");
+    assert_eq!(shared["size"], data.len());
+    let id = shared["id"].as_str().unwrap().to_owned();
+    for link in shared["lan"].as_array().unwrap() {
+        assert!(pubpab_lan::url::parse(link.as_str().unwrap(), &id).is_some(), "{link}");
+    }
+
+    // อ่านทีละก้อน (ส่งผ่าน WebRTC) → ได้ไบต์ดิบ = ArrayBuffer ในหน้าเว็บ
+    let chunk = invoke(&h, WEB, "read_chunk", json!({ "id": id, "offset": 1000, "len": 5000 }).into(), &[]).unwrap();
+    match chunk {
+        InvokeResponseBody::Raw(bytes) => assert_eq!(bytes, data[1000..6000]),
+        other => panic!("read_chunk must return raw bytes, got {other:?}"),
+    }
+    let missing = invoke(&h, WEB, "read_chunk", json!({ "id": "nope-nope", "offset": 0, "len": 1 }).into(), &[]);
+    assert!(missing.unwrap_err().as_str().unwrap().contains("ไม่ได้แชร์"));
+
+    // รับไฟล์ผ่าน WebRTC → บันทึกลงโฟลเดอร์ PubPab
+    let handle = json_of(invoke(&h, WEB, "save_begin", json!({ "name": "a/b:c.bin" }).into(), &[]).unwrap());
+    let handle = handle.as_str().unwrap().to_owned();
+    for part in data.chunks(100_000) {
+        invoke(&h, WEB, "save_chunk", InvokeBody::Raw(part.to_vec()), &[("x-handle", &handle)]).expect("save_chunk");
+    }
+    let saved = json_of(invoke(&h, WEB, "save_end", json!({ "handle": handle }).into(), &[]).unwrap());
+    assert_eq!(saved["name"], "a_b_c.bin");
+    let path = h.root.join("PubPab").join("a_b_c.bin");
+    assert_eq!(std::fs::read(&path).unwrap(), data);
+    let leftovers: Vec<_> =
+        std::fs::read_dir(h.root.join("PubPab")).unwrap().flatten().map(|e| e.file_name()).collect();
+    assert_eq!(leftovers.len(), 1, "no .pubpab-part left: {leftovers:?}");
+
+    // ยกเลิกกลางทาง → ไม่มีไฟล์ค้าง
+    let handle = json_of(invoke(&h, WEB, "save_begin", json!({ "name": "x.bin" }).into(), &[]).unwrap());
+    let handle = handle.as_str().unwrap().to_owned();
+    invoke(&h, WEB, "save_chunk", InvokeBody::Raw(vec![1; 10]), &[("x-handle", &handle)]).unwrap();
+    invoke(&h, WEB, "save_abort", json!({ "handle": handle }).into(), &[]).unwrap();
+    assert!(invoke(&h, WEB, "save_chunk", InvokeBody::Raw(vec![1]), &[("x-handle", &handle)]).is_err());
+    assert_eq!(std::fs::read_dir(h.root.join("PubPab")).unwrap().count(), 1);
+
+    // ลิงก์นอกวง LAN → ไม่โหลด ไม่มีไฟล์ค้าง
+    let bad = invoke(
+        &h,
+        WEB,
+        "download_lan",
+        json!({ "fileId": "abcdefgh12", "urls": ["http://8.8.8.8:47823/f/abcdefgh12?k=abcdefghijklmnopqrstuvwx"], "name": "x", "size": 1 }).into(),
+        &[],
+    );
+    assert!(bad.unwrap_err().as_str().unwrap().contains("ต่อเครื่องคนส่งผ่าน LAN ไม่ได้"));
+    assert_eq!(std::fs::read_dir(h.root.join("PubPab")).unwrap().count(), 1);
+    invoke(&h, WEB, "download_cancel", json!({ "fileId": "abcdefgh12" }).into(), &[]).unwrap();
+
+    assert!(invoke(&h, WEB, "reveal", json!({ "savedId": "unknown" }).into(), &[]).is_err());
+    let listen = json!({ "event": "pubpab:serve", "target": { "kind": "Any" }, "handler": 3 });
+    invoke(&h, WEB, "plugin:event|listen", listen.into(), &[]).expect("web page may listen to app events");
+}
+
+#[test]
+fn other_pages_cannot_call_the_app() {
+    let h = harness();
+    let others = [
+        "https://evil.example.com/",
+        "https://pubpab.olilo.online.evil.com/",
+        "http://pubpab.olilo.online/",
+        "http://192.168.1.5:47823/",
+        // หน้าเริ่มต้นในแอป (Windows ใช้ http://tauri.localhost, Linux/macOS ใช้ tauri://localhost)
+        "http://tauri.localhost/index.html",
+        "tauri://localhost/index.html",
+    ];
+    for from in others {
+        let calls: [(&str, InvokeBody); 4] = [
+            ("read_chunk", json!({ "id": "x", "offset": 0, "len": 1 }).into()),
+            ("save_begin", json!({ "name": "x" }).into()),
+            ("share_bytes", InvokeBody::Raw(vec![1, 2, 3])),
+            (
+                "plugin:event|listen",
+                json!({ "event": "pubpab:serve", "target": { "kind": "Any" }, "handler": 3 }).into(),
+            ),
+        ];
+        for (cmd, body) in calls {
+            let err = invoke(&h, from, cmd, body, &[]).expect_err(&format!("{from} must not call {cmd}"));
+            let text = err.to_string();
+            assert!(!text.contains("ไม่ได้แชร์"), "{from} reached {cmd}: {text}");
+        }
+    }
+    assert_eq!(std::fs::read_dir(&h.root).map(|d| d.count()).unwrap_or(0), 0, "nothing written");
+}
