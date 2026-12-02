@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- หน้าต่างก่อน Compose วาด (กันจอกระพริบสีผิดตอนเปิดแอป) -->
+    <style name="Theme.PubPab" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>

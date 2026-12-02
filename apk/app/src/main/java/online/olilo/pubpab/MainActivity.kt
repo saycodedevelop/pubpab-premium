@@ -1,0 +1,141 @@
+package online.olilo.pubpab
+
+import android.app.Application
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import online.olilo.pubpab.protocol.FileMessage
+import online.olilo.pubpab.ui.ChatActions
+import online.olilo.pubpab.ui.ChatScreen
+import online.olilo.pubpab.ui.PubPabTheme
+
+class PubPabApplication : Application() {
+    val controller: ChatController by lazy { ChatController(this) }
+}
+
+class MainActivity : ComponentActivity(), ChatActions {
+    private val controller get() = (application as PubPabApplication).controller
+
+    private val picker = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        controller.share(uris)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        controller.start()
+        if (savedInstanceState == null) handleShare(intent)
+        setContent {
+            PubPabTheme {
+                val state by controller.state.collectAsState()
+                val incoming by controller.incoming.collectAsState()
+                val outgoing by controller.outgoing.collectAsState()
+                val draft by controller.draft.collectAsState()
+                // ระหว่างรับ/ส่งไฟล์ อย่าให้จอดับ (Wi-Fi ช้าลงหรือหลุดตอนจอดับ)
+                val busy = incoming.values.any { it.status == TransferStatus.Connecting || it.status == TransferStatus.Transferring } ||
+                    outgoing.values.any { it.active > 0 }
+                LaunchedEffect(busy) {
+                    if (busy) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+                ChatScreen(
+                    state = state,
+                    incoming = incoming,
+                    outgoing = outgoing,
+                    draft = draft,
+                    onDraft = { controller.draft.value = it },
+                    notices = controller.notices,
+                    actions = this,
+                )
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        controller.start() // กลับเข้าแอป → ต่อห้องใหม่ทันทีถ้าหลุดไป
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleShare(intent)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (isFinishing) controller.pause() // กดออกจากแอป = ออกจากห้อง (หมุนจอไม่นับ)
+    }
+
+    /** แชร์จากแอปอื่นมาที่ PubPab: ไฟล์ → ส่งเข้าห้อง, ข้อความ → ใส่รอในช่องพิมพ์ */
+    private fun handleShare(intent: Intent?) {
+        when (intent?.action) {
+            Intent.ACTION_SEND -> {
+                val uri = intent.streamExtra()
+                if (uri != null) controller.share(listOf(uri))
+                else intent.getStringExtra(Intent.EXTRA_TEXT)?.let { controller.draft.value = it }
+            }
+            Intent.ACTION_SEND_MULTIPLE -> controller.share(intent.streamListExtra())
+        }
+    }
+
+    // --- ChatActions ---
+
+    override fun sendText(text: String) = controller.sendText(text)
+
+    override fun rename(name: String) = controller.rename(name)
+
+    override fun joinRoom(code: String?) = controller.joinRoom(code)
+
+    override fun retry() = controller.retry()
+
+    override fun pickFiles() = picker.launch(arrayOf("*/*"))
+
+    override fun receive(message: FileMessage) = controller.receive(message)
+
+    override fun cancel(fileId: String) = controller.cancel(fileId)
+
+    override fun isShared(fileId: String) = controller.isShared(fileId)
+
+    override fun open(uri: Uri, mime: String) {
+        val view = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime.ifBlank { "*/*" })
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        try {
+            startActivity(view)
+        } catch (_: ActivityNotFoundException) {
+            controller.notice("ไม่มีแอปที่เปิดไฟล์นี้ได้ — ดูได้ในโฟลเดอร์ Download/PubPab")
+        }
+    }
+
+    override fun openWeb() {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(controller.roomWebUrl)))
+        } catch (_: ActivityNotFoundException) {
+            controller.notice("ไม่มีเบราว์เซอร์ในเครื่อง")
+        }
+    }
+
+    override fun shareRoomLink() {
+        val send = Intent(Intent.ACTION_SEND)
+            .setType("text/plain")
+            .putExtra(Intent.EXTRA_TEXT, "เข้าห้อง PubPab ด้วยกัน: ${controller.roomWebUrl}")
+        startActivity(Intent.createChooser(send, "ส่งลิงก์ห้อง"))
+    }
+}
+
+private fun Intent.streamExtra(): Uri? =
+    if (Build.VERSION.SDK_INT >= 33) getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+    else @Suppress("DEPRECATION") getParcelableExtra(Intent.EXTRA_STREAM)
+
+private fun Intent.streamListExtra(): List<Uri> =
+    (if (Build.VERSION.SDK_INT >= 33) getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+    else @Suppress("DEPRECATION") getParcelableArrayListExtra(Intent.EXTRA_STREAM)).orEmpty()

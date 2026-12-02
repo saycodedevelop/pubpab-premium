@@ -1,0 +1,74 @@
+package online.olilo.pubpab.protocol
+
+import online.olilo.pubpab.Identity
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ProtocolTest {
+    private val peer = """{"id":"peerAAAA1111","name":"แมวสีทอง","device":{"type":"desktop","os":"Windows","browser":"Chrome"}}"""
+
+    @Test
+    fun welcomeWithHistory() {
+        val lan = "http://192.168.1.20:47823/f/fileAAAA1111?k=${"k".repeat(24)}"
+        val msg = Protocol.parse(
+            """{"t":"welcome","you":$peer,"token":"x","room":{"kind":"code","code":"123456"},"peers":[$peer],
+               "history":[
+                 {"id":"m1","ts":1,"kind":"text","from":$peer,"text":"สวัสดี"},
+                 {"id":"m2","ts":2,"kind":"file","from":$peer,"file":{"id":"fileAAAA1111","name":"a.mp4","size":10,"mime":"video/mp4","transport":"lan","lan":["$lan","http://8.8.8.8:47823/f/fileAAAA1111?k=${"k".repeat(24)}"],"url":"","preview":false,"expiresAt":0}},
+                 {"id":"m3","ts":3,"kind":"file","from":$peer,"file":{"id":"fileBBBB2222","name":"b.bin","size":5,"mime":"","transport":"p2p","url":"","preview":false,"expiresAt":0}},
+                 {"id":"m4","ts":4,"kind":"poll","from":$peer}
+               ],
+               "config":{"mode":"web","maxTextLength":2000,"maxNameLength":32,"maxFileSize":0,"fileTtlMs":0,"iceServers":[]}}""",
+        ) as ServerMsg.Welcome
+        assertEquals("แมวสีทอง", msg.you.name)
+        assertEquals(RoomInfo("code", "123456"), msg.room)
+        assertEquals(2000, msg.config.maxTextLength)
+        assertEquals(3, msg.history.size) // ชนิดที่ไม่รู้จักข้ามไป
+        val file = msg.history[1] as FileMessage
+        assertEquals(listOf(lan), file.file.lan) // ลิงก์นอกวงถูกตัดทิ้ง
+        assertTrue(file.receivableInApp)
+        val web = msg.history[2] as FileMessage
+        assertEquals("p2p", web.file.transport)
+        assertEquals(false, web.receivableInApp)
+    }
+
+    @Test
+    fun autoRoomHasNoCode() {
+        val msg = Protocol.parse("""{"t":"welcome","you":$peer,"room":{"kind":"auto"},"peers":[],"history":[],"config":{}}""") as ServerMsg.Welcome
+        assertNull(msg.room.code)
+    }
+
+    @Test
+    fun otherMessages() {
+        assertEquals(ServerMsg.PeerLeave("abc"), Protocol.parse("""{"t":"peer-leave","id":"abc"}"""))
+        assertEquals(ServerMsg.Error("join-limited", "ช้าก่อน"), Protocol.parse("""{"t":"error","code":"join-limited","message":"ช้าก่อน"}"""))
+        assertNull(Protocol.parse("""{"t":"signal","from":"x","data":{}}"""))
+        assertNull(Protocol.parse("pong"))
+        assertNull(Protocol.parse("""{"t":"message"}"""))
+    }
+
+    @Test
+    fun outgoingShapes() {
+        val hello = JSONObject(Protocol.hello(null, "เต่าสีฟ้า", online.olilo.pubpab.protocol.DeviceInfo("mobile", "Android", "แอป PubPab")))
+        assertEquals("hello", hello.getString("t"))
+        assertTrue(!hello.has("id"))
+        assertEquals("mobile", hello.getJSONObject("device").getString("type"))
+
+        val offer = JSONObject(Protocol.fileOffer("fileAAAA1111", "รูป.jpg", 99, "image/jpeg", listOf("u1"))).getJSONObject("file")
+        assertEquals("lan", offer.getString("transport"))
+        assertEquals(99L, offer.getLong("size"))
+        assertEquals("u1", offer.getJSONArray("lan").getString(0))
+    }
+
+    @Test
+    fun namesAndRoomCodes() {
+        repeat(50) {
+            val name = Identity.randomName()
+            assertTrue(name, Identity.THINGS.any { name.startsWith(it) } && Identity.COLORS.any { name.endsWith(it) })
+            assertTrue(Protocol.ROOM_CODE.matches(Identity.randomRoomCode()))
+        }
+    }
+}
