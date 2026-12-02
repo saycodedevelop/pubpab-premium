@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PubPab",
+  "mainBinaryName": "pubpab",
+  "identifier": "online.olilo.pubpab",
+  "build": {
+    "frontendDist": "../web"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.png"],
+    "publisher": "saycode development",
+    "copyright": "Copyright (c) 2026 saycode development",
+    "license": "MIT",
+    "category": "Utility",
+    "shortDescription": "แชทและส่งไฟล์ในวง Wi-Fi ด้วยความเร็วเต็มที่",
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "startMenuFolder": "PubPab"
+      }
+    }
+  }
+}
