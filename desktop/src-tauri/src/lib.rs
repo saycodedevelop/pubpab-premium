@@ -1,7 +1,7 @@
-//! PubPab (ปุ๊บปั๊บ) สำหรับ Windows
+//! PubPab (ปุ๊บปั๊บ) สำหรับคอมพิวเตอร์ (Windows, Linux)
 //!
 //! หน้าต่างแอปเปิดหน้าเว็บ PubPab ตัวจริง (อัปเดตตามเว็บเสมอ) แล้วเพิ่มสิ่งที่ browser ทำไม่ได้:
-//! แชร์ไฟล์ผ่าน HTTP ในวง LAN (เร็วเต็ม Wi-Fi), โหลดไฟล์จากแอปอื่นลง Downloads\PubPab,
+//! แชร์ไฟล์ผ่าน HTTP ในวง LAN (เร็วเต็ม Wi-Fi), โหลดไฟล์จากแอปอื่นลงโฟลเดอร์ Downloads/PubPab,
 //! ลากไฟล์เข้าหน้าต่าง และบันทึกไฟล์ที่รับผ่าน WebRTC ลงโฟลเดอร์เดียวกัน
 
 pub mod commands;
@@ -93,6 +93,22 @@ fn on_drag_drop<R: Runtime>(app: &AppHandle<R>, event: &DragDropEvent) {
     }
 }
 
+/// Linux: WebKitGTK ปิด WebRTC ไว้เป็นค่าเริ่มต้น — เปิดไว้เผื่อ distro ที่ build WebKitGTK มาพร้อม WebRTC
+/// (Ubuntu/Debian ไม่มี WebRTC เลย หน้าเว็บจะเห็นว่าไม่มี RTCPeerConnection แล้วส่ง/รับไฟล์ผ่าน LAN อย่างเดียว)
+#[cfg(target_os = "linux")]
+fn enable_webrtc<R: Runtime>(window: &tauri::WebviewWindow<R>) {
+    let _ = window.with_webview(|webview| {
+        use webkit2gtk::{SettingsExt, WebViewExt};
+        if let Some(settings) = WebViewExt::settings(&webview.inner()) {
+            settings.set_enable_webrtc(true);
+        }
+    });
+}
+
+/// Windows (WebView2) และ macOS เปิด WebRTC อยู่แล้ว
+#[cfg(not(target_os = "linux"))]
+fn enable_webrtc<R: Runtime>(_window: &tauri::WebviewWindow<R>) {}
+
 /// ส่วนที่แอปจริงและเทสใช้ร่วมกัน: plugin, คำสั่ง, ลากไฟล์
 pub fn builder<R: Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<R> {
     builder
@@ -171,6 +187,7 @@ pub fn run() {
                     NewWindowResponse::Deny
                 })
                 .build()?;
+            enable_webrtc(&window);
 
             // หน้าเริ่มต้นแสดง "กำลังเชื่อมต่อ" — ต่อเน็ตได้แล้วค่อยไปหน้าเว็บ ไม่งั้นบอกว่าออฟไลน์แล้วลองใหม่
             thread::spawn(move || loop {

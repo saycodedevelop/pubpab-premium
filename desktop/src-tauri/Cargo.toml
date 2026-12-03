@@ -1,6 +1,6 @@
 [package]
 name = "pubpab"
-description = "PubPab (ปุ๊บปั๊บ) สำหรับ Windows — แชทและส่งไฟล์ในวง Wi-Fi ด้วยความเร็วเต็มที่"
+description = "PubPab (ปุ๊บปั๊บ) สำหรับ Windows และ Linux — แชทและส่งไฟล์ในวง Wi-Fi ด้วยความเร็วเต็มที่"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -23,6 +23,10 @@ tauri-plugin-single-instance = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 url = "2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# เปิด WebRTC ใน WebKitGTK (รุ่นเดียวกับที่ wry ใช้)
+webkit2gtk = { version = "3", features = ["v2_38"] }
 
 [dev-dependencies]
 # mock runtime: เทสสิทธิ์ของหน้าเว็บ (capability) และคำสั่งโดยไม่ต้องเปิดหน้าต่างจริง
