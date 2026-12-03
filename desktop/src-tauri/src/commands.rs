@@ -138,7 +138,7 @@ impl AppState {
         let _ = fs::remove_dir_all(&self.shares_dir);
     }
 
-    /// แชร์ไฟล์บนดิสก์ให้เครื่องอื่นโหลด — เปิด server ตอนแชร์ไฟล์แรก (Windows ถาม firewall ตอนนี้)
+    /// แชร์ไฟล์บนดิสก์ให้เครื่องอื่นโหลด — เปิด server ตอนแชร์ไฟล์แรก (Windows ถามเรื่อง firewall ตอนนี้)
     pub fn share_path(&self, path: PathBuf, mime: Option<String>) -> Result<NativeFile, String> {
         let meta = fs::metadata(&path).map_err(|e| format!("เปิดไฟล์ไม่ได้: {e}"))?;
         if !meta.is_file() {
@@ -210,7 +210,7 @@ fn finish_part(dir: &Path, part: &Path, name: &str) -> Result<PathBuf, String> {
     })
 }
 
-/// หน้าต่างเลือกไฟล์ของ Windows — กดยกเลิก = []
+/// หน้าต่างเลือกไฟล์ของระบบ — กดยกเลิก = []
 #[tauri::command]
 pub async fn pick_files<R: Runtime>(app: AppHandle<R>, state: State<'_, AppState>) -> Result<Vec<NativeFile>, String> {
     let mut dialog = app.dialog().file().set_title("เลือกไฟล์ที่จะส่ง");

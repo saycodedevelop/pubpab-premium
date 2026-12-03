@@ -21,6 +21,11 @@ const SKIP: &[&str] = &[
     "tap-windows",
 ];
 
+/// ชื่อ interface เสมือนบน Linux (docker, libvirt, LXC, VPN) — เทียบเฉพาะต้นชื่อ
+const SKIP_PREFIX: &[&str] = &[
+    "docker", "br-", "virbr", "veth", "lxcbr", "lxdbr", "cni", "flannel", "podman", "tun", "tap", "wg", "zt", "vmnet",
+];
+
 /// IP ของวงที่ใช้ออกเน็ต — เปิด UDP socket แล้ว "connect" (ไม่มีข้อมูลออกจากเครื่องจริง)
 fn primary() -> Option<Ipv4Addr> {
     let socket = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0)).ok()?;
@@ -39,7 +44,8 @@ pub fn local_addresses() -> Vec<Ipv4Addr> {
         let IpAddr::V4(ip) = iface.ip() else { continue };
         let name = iface.name.to_ascii_lowercase();
         // "lo" = loopback ของ Linux/WSL ที่บางทีมี IP วงส่วนตัวติดมา (เช่น 10.255.255.254)
-        let skipped = name == "lo" || SKIP.iter().any(|s| name.contains(s));
+        let skipped =
+            name == "lo" || SKIP.iter().any(|s| name.contains(s)) || SKIP_PREFIX.iter().any(|p| name.starts_with(p));
         if iface.is_loopback() || skipped || !is_private(ip) || out.contains(&ip) {
             continue;
         }

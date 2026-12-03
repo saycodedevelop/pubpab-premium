@@ -216,13 +216,20 @@ fn disk_errors_are_reported() {
         }
     }
     let (server, port, events) = server();
-    let data = bytes(2 * 1024 * 1024);
+    // ใหญ่กว่า buffer ของ socket loopback มาก ๆ ฝั่งส่งจะได้เขียนไม่หมดก่อนอีกฝั่งปิด
+    let data = bytes(64 * 1024 * 1024);
     let f = share(&server, "a.bin", data.clone());
     let err = fetch_from(vec![target(port, &f)], data.len() as u64, &mut Full, &Cancel::new(), |_| {}).unwrap_err();
     assert!(matches!(err, FetchError::Disk(_)), "{err}");
     // ฝั่งส่งเห็นว่าอีกเครื่องหยุดโหลด
-    thread::sleep(Duration::from_millis(300));
-    assert!(events.lock().unwrap().iter().any(|e| e.status == ServeStatus::Failed));
+    let failed = || events.lock().unwrap().iter().any(|e| e.status == ServeStatus::Failed);
+    for _ in 0..50 {
+        if failed() {
+            break;
+        }
+        thread::sleep(Duration::from_millis(100));
+    }
+    assert!(failed(), "server never noticed: {:?}", events.lock().unwrap().last());
 }
 
 #[test]

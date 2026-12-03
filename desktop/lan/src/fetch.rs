@@ -203,7 +203,7 @@ fn try_target(target: &Target, size: u64) -> Option<BufReader<TcpStream>> {
     stream.set_write_timeout(Some(HEAD_TIMEOUT)).ok()?;
     let _ = stream.set_nodelay(true);
     let request = format!(
-        "GET {} HTTP/1.1\r\nHost: {}\r\nUser-Agent: PubPab-Windows/{}\r\nAccept: */*\r\nConnection: close\r\n\r\n",
+        "GET {} HTTP/1.1\r\nHost: {}\r\nUser-Agent: PubPab-Desktop/{}\r\nAccept: */*\r\nConnection: close\r\n\r\n",
         target.path,
         target.addr,
         env!("CARGO_PKG_VERSION"),
