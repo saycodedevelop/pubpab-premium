@@ -100,4 +100,11 @@
 
     <string name="device_app">Ứng dụng PubPab</string>
     <string name="file_untitled">tệp</string>
+
+    <string name="about_title">Giới thiệu PubPab</string>
+    <string name="about_tagline">Trò chuyện và gửi tệp giữa các thiết bị — gửi là nhận ngay</string>
+    <string name="about_made_by">Phát triển bởi</string>
+    <string name="about_contact">Liên hệ</string>
+    <string name="about_version">Phiên bản %1$s</string>
+    <string name="about_email_copied">Không có ứng dụng email — đã sao chép địa chỉ email</string>
 </resources>

@@ -1,6 +1,8 @@
 package online.olilo.pubpab
 
 import android.app.Application
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -14,8 +16,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.core.net.toUri
 import online.olilo.pubpab.protocol.FileMessage
 import online.olilo.pubpab.ui.ChatActions
+import online.olilo.pubpab.ui.CONTACT_EMAIL
 import online.olilo.pubpab.ui.ChatScreen
 import online.olilo.pubpab.ui.PubPabTheme
 
@@ -121,6 +125,16 @@ class MainActivity : ComponentActivity(), ChatActions {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(controller.roomWebUrl)))
         } catch (_: ActivityNotFoundException) {
             controller.notice(uiText(R.string.notice_no_browser))
+        }
+    }
+
+    override fun contactEmail() {
+        try {
+            startActivity(Intent(Intent.ACTION_SENDTO, "mailto:$CONTACT_EMAIL".toUri()))
+        } catch (_: ActivityNotFoundException) {
+            // ไม่มีแอปอีเมล → คัดลอกที่อยู่ไว้ให้ไปวางในแอปอื่นเอง
+            getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("email", CONTACT_EMAIL))
+            controller.notice(uiText(R.string.about_email_copied))
         }
     }
 

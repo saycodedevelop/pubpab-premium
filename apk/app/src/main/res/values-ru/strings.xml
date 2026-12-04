@@ -121,4 +121,11 @@
 
     <string name="device_app">Приложение PubPab</string>
     <string name="file_untitled">файл</string>
+
+    <string name="about_title">О PubPab</string>
+    <string name="about_tagline">Чат и отправка файлов между устройствами — мгновенно</string>
+    <string name="about_made_by">Разработчик</string>
+    <string name="about_contact">Связаться с нами</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_email_copied">Нет почтового приложения — адрес почты скопирован</string>
 </resources>

@@ -66,3 +66,7 @@ PUBPAB_TEST_SERVER=http://127.0.0.1:8787 ./gradlew :app:testDebugUnitTest --test
 ## License
 
 [MIT](LICENSE)
+
+## ผู้พัฒนา
+
+พัฒนาโดย **Saycode Development** · ติดต่อ [saycode.develop@gmail.com](mailto:saycode.develop@gmail.com)

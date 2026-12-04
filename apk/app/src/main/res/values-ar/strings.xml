@@ -135,4 +135,11 @@
 
     <string name="device_app">تطبيق PubPab</string>
     <string name="file_untitled">ملف</string>
+
+    <string name="about_title">حول PubPab</string>
+    <string name="about_tagline">دردش وأرسل الملفات بين الأجهزة — فورًا</string>
+    <string name="about_made_by">تطوير</string>
+    <string name="about_contact">تواصل معنا</string>
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_email_copied">لا يوجد تطبيق بريد — تم نسخ عنوان البريد الإلكتروني</string>
 </resources>

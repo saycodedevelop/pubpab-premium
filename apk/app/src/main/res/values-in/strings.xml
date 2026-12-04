@@ -100,4 +100,11 @@
 
     <string name="device_app">Aplikasi PubPab</string>
     <string name="file_untitled">berkas</string>
+
+    <string name="about_title">Tentang PubPab</string>
+    <string name="about_tagline">Chat dan kirim file antarperangkat — langsung sampai</string>
+    <string name="about_made_by">Dibuat oleh</string>
+    <string name="about_contact">Hubungi kami</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_email_copied">Tidak ada aplikasi email — alamat email sudah disalin</string>
 </resources>

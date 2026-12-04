@@ -1,0 +1,104 @@
+package online.olilo.pubpab.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import online.olilo.pubpab.BuildConfig
+import online.olilo.pubpab.R
+
+/** ผู้พัฒนาและช่องทางติดต่อ — ไม่ต้องแปล (ชุดเดียวกับ client/src/components/AboutDialog.tsx ของ repo pubpab) */
+const val COMPANY = "Saycode Development"
+const val CONTACT_EMAIL = "saycode.develop@gmail.com"
+
+/** โลโก้สายฟ้าบนสี่เหลี่ยมมุมมน (เหมือน favicon เว็บ) */
+@Composable
+fun AppLogo(size: Dp) {
+    Box(
+        Modifier
+            .size(size)
+            .clip(RoundedCornerShape(size * 0.28f))
+            .background(MaterialTheme.colorScheme.primary),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(PubPabIcons.Bolt, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(size * 0.66f))
+    }
+}
+
+/** หน้า "เกี่ยวกับ" — เปิดจากการแตะโลโก้บนแถบด้านบน */
+@Composable
+fun AboutDialog(onEmail: () -> Unit, onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        icon = { AppLogo(52.dp) },
+        title = { Text(stringResource(R.string.about_title), textAlign = TextAlign.Center) },
+        text = {
+            Column(
+                Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Text(stringResource(R.string.about_tagline), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0f),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column {
+                        // ป้ายอยู่บน ค่าอยู่ล่าง — จอแคบหรือภาษาที่คำยาวก็ไม่ต้องตัดอีเมล
+                        InfoRow(stringResource(R.string.about_made_by)) {
+                            Text(COMPANY, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                        }
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        InfoRow(stringResource(R.string.about_contact)) {
+                            TextButton(onClick = onEmail, contentPadding = PaddingValues(horizontal = 0.dp)) {
+                                Icon(Icons.Outlined.Email, null, Modifier.padding(end = 6.dp).size(18.dp))
+                                Text(CONTACT_EMAIL, style = MaterialTheme.typography.bodyLarge)
+                            }
+                        }
+                    }
+                }
+                Text(
+                    stringResource(R.string.about_version, BuildConfig.VERSION_NAME) + " · © 2026 $COMPANY",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
+    )
+}
+
+@Composable
+private fun InfoRow(label: String, value: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        value()
+    }
+}

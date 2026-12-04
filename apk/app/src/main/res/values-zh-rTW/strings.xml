@@ -100,4 +100,11 @@
 
     <string name="device_app">PubPab App</string>
     <string name="file_untitled">檔案</string>
+
+    <string name="about_title">關於 PubPab</string>
+    <string name="about_tagline">在裝置之間聊天和傳送檔案 — 即傳即收</string>
+    <string name="about_made_by">開發者</string>
+    <string name="about_contact">聯絡我們</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_email_copied">找不到郵件 App — 已複製電子郵件地址</string>
 </resources>

@@ -100,4 +100,11 @@
 
     <string name="device_app">PubPab 앱</string>
     <string name="file_untitled">파일</string>
+
+    <string name="about_title">PubPab 정보</string>
+    <string name="about_tagline">기기 간 채팅과 파일 전송 — 보내면 바로 받기</string>
+    <string name="about_made_by">개발</string>
+    <string name="about_contact">문의하기</string>
+    <string name="about_version">버전 %1$s</string>
+    <string name="about_email_copied">이메일 앱이 없습니다 — 이메일 주소를 복사했습니다</string>
 </resources>

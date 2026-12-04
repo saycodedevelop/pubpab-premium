@@ -2,6 +2,7 @@ package online.olilo.pubpab.ui
 
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -70,6 +71,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -107,9 +109,11 @@ interface ChatActions {
     fun openWeb()
     fun shareRoomLink()
     fun isShared(fileId: String): Boolean
+    /** เปิดแอปอีเมลส่งหาผู้พัฒนา (หน้า "เกี่ยวกับ") */
+    fun contactEmail()
 }
 
-private enum class Dialog { Room, Name }
+private enum class Dialog { Room, Name, About }
 
 /** ข้อความติดกันจากคนเดียวในช่วงนี้ รวมเป็นกลุ่ม (ไม่ซ้ำชื่อ/เวลา) */
 private const val GROUP_MS = 5 * 60 * 1000L
@@ -131,7 +135,7 @@ fun ChatScreen(
     var dialog by rememberSaveable { mutableStateOf<Dialog?>(null) }
 
     Scaffold(
-        topBar = { TopBar(state, onRoom = { dialog = Dialog.Room }, onName = { dialog = Dialog.Name }) },
+        topBar = { TopBar(state, onRoom = { dialog = Dialog.Room }, onName = { dialog = Dialog.Name }, onAbout = { dialog = Dialog.About }) },
         snackbarHost = { SnackbarHost(snackbar) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
@@ -159,13 +163,14 @@ fun ChatScreen(
     when (dialog) {
         Dialog.Room -> RoomDialog(state.roomCode, actions, onClose = { dialog = null })
         Dialog.Name -> NameDialog(state.you?.name.orEmpty(), state.config.maxNameLength, actions::rename, onClose = { dialog = null })
+        Dialog.About -> AboutDialog(onEmail = actions::contactEmail, onClose = { dialog = null })
         null -> Unit
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TopBar(state: ChatState, onRoom: () -> Unit, onName: () -> Unit) {
+private fun TopBar(state: ChatState, onRoom: () -> Unit, onName: () -> Unit, onAbout: () -> Unit) {
     val sub = when (state.connection) {
         Connection.Online -> state.roomCode?.let { stringResource(R.string.status_room, formatRoomCode(it)) }
             ?: stringResource(R.string.status_auto_room)
@@ -175,16 +180,15 @@ private fun TopBar(state: ChatState, onRoom: () -> Unit, onName: () -> Unit) {
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
         title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .size(36.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.primary),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(PubPabIcons.Bolt, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(24.dp))
-                }
+            // แตะโลโก้/ชื่อแอป = หน้า "เกี่ยวกับ" (เหมือนเว็บ)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClickLabel = stringResource(R.string.about_title), role = Role.Button, onClick = onAbout)
+                    .padding(4.dp),
+            ) {
+                AppLogo(36.dp)
                 Column(Modifier.padding(start = 10.dp)) {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(sub, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

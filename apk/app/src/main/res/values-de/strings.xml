@@ -107,4 +107,11 @@
 
     <string name="device_app">PubPab-App</string>
     <string name="file_untitled">Datei</string>
+
+    <string name="about_title">Über PubPab</string>
+    <string name="about_tagline">Chatten und Dateien zwischen Geräten senden — sofort</string>
+    <string name="about_made_by">Entwickelt von</string>
+    <string name="about_contact">Kontakt</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_email_copied">Keine E-Mail-App gefunden — E-Mail-Adresse kopiert</string>
 </resources>
