@@ -125,4 +125,20 @@
     <string name="update_bad_file">Bản cập nhật vừa tải không vượt qua bước kiểm tra nên chưa được cài</string>
     <string name="update_allow_install">Hãy cho phép PubPab cài đặt ứng dụng trước, rồi nhấn Cập nhật ngay lần nữa</string>
     <string name="update_install_failed">Không cài đặt được bản cập nhật</string>
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_background">Chạy nền</string>
+    <string name="settings_background_desc">Ở lại phòng sau khi đóng ứng dụng, tự khởi động khi bật điện thoại và báo khi có tin nhắn hoặc tệp mới</string>
+    <string name="settings_notifications_off">Thông báo đang tắt nên bạn sẽ không thấy tin nhắn mới khi ứng dụng đóng</string>
+    <string name="settings_notifications_allow">Bật thông báo</string>
+    <string name="channel_messages">Tin nhắn mới</string>
+    <string name="channel_messages_desc">Tin nhắn và tệp từ người khác trong phòng của bạn</string>
+    <string name="channel_background">Đang chạy nền</string>
+    <string name="channel_background_desc">Hiển thị khi PubPab vẫn ở trong phòng sau khi bạn đóng ứng dụng</string>
+    <string name="channel_app">Cập nhật ứng dụng</string>
+    <string name="service_title">PubPab đang chạy nền</string>
+    <string name="service_stop">Tắt</string>
+    <string name="notify_file">Đã gửi tệp: %1$s</string>
+    <string name="notify_reply">Trả lời</string>
+    <string name="notify_updated_title">Đã cập nhật PubPab lên %1$s</string>
+    <string name="notify_updated_text">Chạm để mở ứng dụng</string>
 </resources>

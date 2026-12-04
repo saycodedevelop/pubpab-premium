@@ -9,6 +9,7 @@
 - **แชร์ไฟล์ผ่าน LAN** ลากไฟล์เข้าหน้าต่างหรือกดปุ่มแนบไฟล์ แอปเปิด HTTP server ในเครื่อง (port 47823) แล้วประกาศลิงก์ LAN เข้าห้อง เครื่องอื่นในวง Wi-Fi เดียวกันโหลดได้เร็วเต็ม Wi-Fi
 - **รับไฟล์จากแอปอื่น** แอปโหลดลิงก์ LAN เองลงโฟลเดอร์ `Downloads/PubPab`
 - **คุยกับคนที่ใช้เว็บได้ครบ** แชทในห้องเดียวกัน และคนใช้เว็บโหลดไฟล์จากแอปผ่าน LAN ได้
+- **ทำงานเบื้องหลัง** ปิดหน้าต่างแล้วยังอยู่ในห้อง เปิดเองตอนเปิดเครื่อง และเด้งแจ้งเตือนข้อความใหม่ (ดู[ด้านล่าง](#ทำงานเบื้องหลัง))
 
 ## แต่ละระบบต่างกันตรงไหน
 
@@ -33,6 +34,7 @@ WebKitGTK ของ Ubuntu/Debian build มาโดยไม่มี WebRTC (�
 |---|---|
 | [`lan/`](lan/) | crate `pubpab-lan`: LAN server (Range, CORS, Private Network Access), ตัวโหลดที่ลองทุกลิงก์พร้อมกัน, ตรวจลิงก์แบบเดียวกับ `shared/lan.ts` |
 | [`src-tauri/`](src-tauri/) | ตัวแอป: หน้าต่าง, คำสั่งที่หน้าเว็บเรียก, ลากไฟล์, บันทึกไฟล์ |
+| [`src-tauri/src/background.rs`](src-tauri/src/background.rs) | ทำงานเบื้องหลัง: ไอคอนถาดระบบ, ปิดหน้าต่าง = ซ่อน, เปิดพร้อมเครื่อง, แจ้งเตือน, `settings.json` |
 | [`src-tauri/capabilities/web.json`](src-tauri/capabilities/web.json) | สิทธิ์ของหน้าเว็บ PubPab เรียกได้แค่คำสั่งของแอปนี้ |
 | [`src-tauri/src/error.rs`](src-tauri/src/error.rs) | error ที่ส่งให้หน้าเว็บเป็น `{ code, detail? }` หน้าเว็บแปล code เป็นภาษาของผู้ใช้ |
 | [`src-tauri/tauri.windows.conf.json`](src-tauri/tauri.windows.conf.json) | ตัวติดตั้ง NSIS ของ Windows (ภาษาไทยและอินโดนีเซียอยู่ใน [`src-tauri/windows/`](src-tauri/windows/) เพราะ Tauri ไม่มีให้) |
@@ -53,11 +55,38 @@ WebKitGTK ของ Ubuntu/Debian build มาโดยไม่มี WebRTC (�
 | `download_lan` / `download_cancel` | โหลดไฟล์จากแอปอื่นลง `Downloads/PubPab` |
 | `save_begin` / `save_chunk` / `save_end` / `save_abort` | บันทึกไฟล์ที่รับผ่าน WebRTC |
 | `reveal` | เปิดโฟลเดอร์ที่เก็บไฟล์ที่บันทึกไว้ |
+| `check_update` / `install_update` | ตรวจ / ติดตั้งเวอร์ชันใหม่ |
+| `background_state` / `set_background` | อ่าน / เปลี่ยนค่าทำงานเบื้องหลัง (0.5.0 ขึ้นไป) |
+| `notify` | เด้งแจ้งเตือน ถ้าผู้ใช้ไม่ได้ดูหน้าต่างอยู่ (คืน `true` ถ้าเด้ง) |
+| `set_labels` | ข้อความบนเมนูของไอคอน + แจ้งเตือนตอนปิดหน้าต่างครั้งแรก ตามภาษาที่เลือกในหน้าเว็บ |
+| `quit_app` | ออกจากแอปจริง ๆ (ปุ่มในหน้าตั้งค่า) |
 
 event ที่แอปส่งให้หน้าเว็บ: `pubpab:serve` (มีเครื่องอื่นกำลังโหลดไฟล์จากเรา), `pubpab:download` (ความคืบหน้า), `pubpab:drag` และ `pubpab:drop` (ลากไฟล์เข้าหน้าต่าง), `pubpab:drop-error` (แชร์ไฟล์ที่ลากมาไม่ได้)
 
 ทุกคำสั่งที่ error จะส่ง `{ code, detail? }` เช่น `{ "code": "file-gone" }` ไม่ส่งข้อความภาษาไทยแล้ว
 หน้าเว็บแปล code ด้วย key `native` ใน `client/src/locales/*.ts` ของ repo pubpab ถ้าเพิ่ม code ใหม่ต้องเพิ่มข้อความที่นั่นทุกภาษา
+
+## ทำงานเบื้องหลัง
+
+เหมือนแอป Android: เปิดไว้เป็นค่าเริ่มต้น ปิดได้ในหน้าตั้งค่า (ปุ่มเฟืองบนแถบด้านบน มีเฉพาะในแอป 0.5.0 ขึ้นไป)
+
+- **ปิดหน้าต่าง = ซ่อน** หน้าเว็บยังต่อห้องอยู่ เปิดกลับได้จากไอคอน PubPab (ถาดระบบ / แถบเมนู Mac), แตะแจ้งเตือน, กดไอคอนใน Dock หรือเปิดแอปอีกครั้ง
+  ออกจากแอปจริง ๆ ได้จากเมนูของไอคอน, ปุ่ม "ออกจาก PubPab" ในหน้าตั้งค่า หรือ Cmd+Q บน Mac
+  ปิดหน้าต่างครั้งแรกมีแจ้งเตือนบอกว่าแอปยังทำงานอยู่
+- **Linux** ไอคอนถาดระบบต้องใช้ `libayatana-appindicator3` (แพ็กเกจ `.deb`/`.rpm` แนะนำให้ลงไว้, `.AppImage` มีในตัว)
+  แอปตรวจก่อนสร้างไอคอน ถ้าไม่มี ปิดหน้าต่างแล้วย่อไว้แทนการซ่อน (GNOME ต้องมี extension AppIndicator ถึงจะเห็นไอคอน)
+- **เปิดพร้อมเครื่อง** ใช้ [tauri-plugin-autostart](https://v2.tauri.app/plugin/autostart/) เปิดแอปด้วย `--background` (ไม่เปิดหน้าต่าง)
+  - Windows: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` ชื่อ `PubPab`
+  - macOS: `~/Library/LaunchAgents/PubPab.plist`
+  - Linux: `~/.config/autostart/PubPab.desktop` (AppImage ใช้ path ของไฟล์ `.AppImage`)
+  - แอปลงทะเบียนตอนเปิดครั้งแรกครั้งเดียว หลังจากนั้นแตะเฉพาะตอนผู้ใช้เปลี่ยนค่าในหน้าตั้งค่า
+    ถ้าผู้ใช้ปิดใน Task Manager / Login Items เอง แอปจะไม่เปิดกลับให้
+  - build แบบ debug ไม่ลงทะเบียน
+- **แจ้งเตือน** หน้าเว็บเลือกข้อความที่ควรแจ้ง (ไม่ใช่ของเรา ไม่ซ้ำ ข้อความที่พลาดตอนหลุดไม่เกิน 15 นาที กติกาเดียวกับแอป Android)
+  แล้วส่งหัวข้อ + เนื้อความที่แปลแล้วมาที่คำสั่ง `notify` แอปเด้งเฉพาะตอนหน้าต่างไม่ได้อยู่ข้างหน้า (ซ่อน / ย่อ / ใช้แอปอื่นอยู่)
+  ใช้ [tauri-plugin-notification](https://v2.tauri.app/plugin/notification/) แตะแจ้งเตือนแล้วหน้าต่างกลับมา
+  Windows แสดงแจ้งเตือนในนามแอปที่ติดตั้งแล้วเท่านั้น (ใช้ AppUserModelID ของ shortcut ที่ตัวติดตั้งสร้าง)
+- ค่าตั้งค่าอยู่ใน `settings.json` ในโฟลเดอร์ config ของแอป (`%APPDATA%\online.olilo.pubpab`, `~/Library/Application Support/online.olilo.pubpab`, `~/.config/online.olilo.pubpab`)
 
 ## ภาษา
 
@@ -68,6 +97,7 @@ event ที่แอปส่งให้หน้าเว็บ: `pubpab:serv
 | หน้า "กำลังเชื่อมต่อ" | 15 ภาษา ตามภาษาเครื่อง | [`web/launcher.js`](web/launcher.js) |
 | ข้อความขออนุญาตของ macOS | 15 ภาษา ตามภาษาเครื่อง | [`src-tauri/macos/`](src-tauri/macos/) |
 | ตัวติดตั้ง Windows | 14 ภาษา (ไม่มีฮินดี เพราะ NSIS ไม่มีภาษานี้) | [`src-tauri/tauri.windows.conf.json`](src-tauri/tauri.windows.conf.json) |
+| เมนูของไอคอน, แจ้งเตือนตอนปิดหน้าต่าง | 15 ภาษา ตามที่เลือกในหน้าเว็บ (ก่อนหน้าเว็บโหลดเป็นอังกฤษ) | key `settings` ใน `client/src/locales/*.ts` ของ repo pubpab |
 
 ## Build
 

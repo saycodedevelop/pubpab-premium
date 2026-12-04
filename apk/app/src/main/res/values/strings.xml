@@ -217,4 +217,31 @@
     <!-- user came back from the "Install unknown apps" setting without allowing PubPab -->
     <string name="update_allow_install">Allow PubPab to install apps first, then tap Update now again</string>
     <string name="update_install_failed" tools:ignore="UnusedResources">Couldn\'t install the update</string>
+
+    <!-- Background mode + notifications -->
+    <!-- Settings dialog (gear button on the top bar) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_background">Run in the background</string>
+    <!-- under the switch: what running in the background does -->
+    <string name="settings_background_desc">Stay in the room after you close the app, start when the phone turns on, and get notified about new messages and files</string>
+    <!-- shown when Android notifications for PubPab are off -->
+    <string name="settings_notifications_off">Notifications are off, so you won\'t see new messages while the app is closed</string>
+    <string name="settings_notifications_allow">Turn on notifications</string>
+    <!-- Android notification channels (Settings > Apps > PubPab > Notifications) -->
+    <string name="channel_messages">New messages</string>
+    <string name="channel_messages_desc">Messages and files from others in your room</string>
+    <string name="channel_background">Running in the background</string>
+    <string name="channel_background_desc">Shown while PubPab stays in the room after you close the app</string>
+    <string name="channel_app">App updates</string>
+    <!-- ongoing notification while PubPab stays in the room after the app is closed; the text under it is the room status -->
+    <string name="service_title">PubPab is running in the background</string>
+    <!-- button on that notification that turns background mode off -->
+    <string name="service_stop">Turn off</string>
+    <!-- new-message notification for a file; %1$s = file name -->
+    <string name="notify_file">Sent a file: %1$s</string>
+    <!-- reply button on the new-message notification -->
+    <string name="notify_reply">Reply</string>
+    <!-- after the app updated itself (it closes while installing); %1$s = new version -->
+    <string name="notify_updated_title">PubPab updated to %1$s</string>
+    <string name="notify_updated_text">Tap to open the app</string>
 </resources>

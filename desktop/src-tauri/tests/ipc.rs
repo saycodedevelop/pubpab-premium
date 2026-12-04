@@ -149,6 +149,28 @@ fn web_page_can_share_read_and_save() {
 }
 
 #[test]
+fn web_page_controls_background_mode() {
+    let h = harness();
+    // ค่าเริ่มต้น: ทำงานเบื้องหลัง (เหมือนแอป Android)
+    assert_eq!(
+        json_of(invoke(&h, WEB, "background_state", json!({}).into(), &[]).unwrap()),
+        json!({ "enabled": true })
+    );
+    let off = invoke(&h, WEB, "set_background", json!({ "enabled": false }).into(), &[]).unwrap();
+    assert_eq!(json_of(off), json!({ "enabled": false }));
+    assert_eq!(
+        json_of(invoke(&h, WEB, "background_state", json!({}).into(), &[]).unwrap()),
+        json!({ "enabled": false })
+    );
+
+    let labels = json!({ "labels": { "open": "เปิด PubPab", "quit": "ออกจาก PubPab", "hidden": "ยังทำงานอยู่" } });
+    invoke(&h, WEB, "set_labels", labels.into(), &[]).unwrap();
+    // เทสไม่มี plugin แจ้งเตือน → ไม่เด้ง แต่เรียกได้
+    let shown = invoke(&h, WEB, "notify", json!({ "title": "แมวสีฟ้า", "body": "สวัสดี" }).into(), &[]).unwrap();
+    assert_eq!(json_of(shown), json!(false));
+}
+
+#[test]
 fn other_pages_cannot_call_the_app() {
     let h = harness();
     let others = [
@@ -161,12 +183,17 @@ fn other_pages_cannot_call_the_app() {
         "tauri://localhost/index.html",
     ];
     for from in others {
-        let calls: [(&str, InvokeBody); 6] = [
+        let calls: [(&str, InvokeBody); 11] = [
             ("read_chunk", json!({ "id": "x", "offset": 0, "len": 1 }).into()),
             ("save_begin", json!({ "name": "x" }).into()),
             ("share_bytes", InvokeBody::Raw(vec![1, 2, 3])),
             ("check_update", json!({}).into()),
             ("install_update", json!({}).into()),
+            ("background_state", json!({}).into()),
+            ("set_background", json!({ "enabled": false }).into()),
+            ("notify", json!({ "title": "x", "body": "y" }).into()),
+            ("set_labels", json!({ "labels": { "open": "a", "quit": "b", "hidden": "c" } }).into()),
+            ("quit_app", json!({}).into()),
             (
                 "plugin:event|listen",
                 json!({ "event": "pubpab:serve", "target": { "kind": "Any" }, "handler": 3 }).into(),

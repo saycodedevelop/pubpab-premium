@@ -1,6 +1,8 @@
 package online.olilo.pubpab
 
 import android.app.Application
+import android.net.ConnectivityManager
+import android.net.Network
 import android.net.Uri
 import android.os.SystemClock
 import kotlinx.coroutines.CancellationException
@@ -18,6 +20,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
+import online.olilo.pubpab.background.AlertFilter
 import online.olilo.pubpab.net.ChatSocket
 import online.olilo.pubpab.net.LanFetcher
 import online.olilo.pubpab.net.LanServer
@@ -62,13 +65,39 @@ data class Incoming(
 /** ไฟล์ที่เราแชร์อยู่ (key = file id) */
 data class Outgoing(val active: Int, val completed: Int, val speed: Long)
 
+/** ที่ส่งข้อความใหม่ไปเด้งแจ้งเตือน (background/Notifier) */
+interface ChatAlerts {
+    /** ข้อความจากคนอื่นที่มาตอนไม่ได้เปิดหน้าแอป */
+    fun onNewMessages(messages: List<ChatMessage>, state: ChatState)
+
+    /** เปิดหน้าแอปแล้ว — ลบแจ้งเตือนข้อความ */
+    fun onSeen()
+}
+
 /**
  * สมองของแอป: ห้องแชท + ไฟล์ที่แชร์ + ไฟล์ที่กำลังรับ
  * อยู่ใน Application (หมุนจอ/สลับแอปไม่หาย) — ทุกอย่างวิ่งบน main thread ยกเว้นงานไฟล์
  */
-class ChatController(private val app: Application) {
+class ChatController(private val app: Application, prefs: AppPrefs = AppPrefs(app)) {
     private val scope = MainScope()
     val identity = Identity(app)
+    private val alertFilter = AlertFilter(prefs.lastAlertTs) { prefs.lastAlertTs = it }
+
+    /** ตั้งโดย PubPabApplication */
+    var alerts: ChatAlerts? = null
+
+    /** ได้ข้อมูลจากห้อง (thread ของ OkHttp) — service ตั้งไว้กันเครื่องหลับก่อนเด้งแจ้งเตือน */
+    var keepAwake: (() -> Unit)? = null
+
+    /** หน้าแอปแสดงอยู่ (MainActivity onStart..onStop) — ไม่ต้องเด้งแจ้งเตือน */
+    var uiVisible = false
+        set(value) {
+            field = value
+            if (value) {
+                alertFilter.seen(_state.value.messages)
+                alerts?.onSeen()
+            }
+        }
     private val http = OkHttpClient()
     private val server = LanServer()
     private val fetcher = LanFetcher(http)
@@ -102,10 +131,37 @@ class ChatController(private val app: Application) {
         hello = { Protocol.hello(identity.peerId, identity.name, identity.device) },
         onMessage = ::onServer,
         onConnected = { up -> if (!up) _state.update { it.copy(connection = if (it.fatal != null) Connection.Offline else Connection.Connecting) } },
+        onFrame = { keepAwake?.invoke() },
     )
+
+    /** เครือข่ายหลักล่าสุด (ไม่ล้างตอนหลุด — เทียบกับเครือข่ายใหม่ว่าสลับ Wi-Fi ไหม) */
+    private var network: Network? = null
 
     init {
         server.onActivity = { scope.launch { watchOutgoing() } }
+        runCatching {
+            app.getSystemService(ConnectivityManager::class.java).registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(n: Network) {
+                    scope.launch { networkAvailable(n) }
+                }
+            })
+        }
+    }
+
+    /**
+     * เน็ตกลับมา → ต่อทันที, สลับไป Wi-Fi/เครือข่ายอื่น → เข้าห้องใหม่เลย
+     * (ห้องอัตโนมัติจับกลุ่มตาม IP สาธารณะ — ย้าย Wi-Fi แล้วต้องเห็นคนใน Wi-Fi ใหม่ ไม่ต้องรอ ping หมดเวลา)
+     */
+    private fun networkAvailable(n: Network) {
+        val changed = network != null && network != n
+        network = n
+        if (!running) return
+        if (changed) {
+            _state.update { it.copy(connection = Connection.Connecting) }
+            socket.reconnect()
+        } else {
+            socket.wake()
+        }
     }
 
     /** เปิดหน้าแอป — ต่อห้อง + เปิด server ไฟล์ (เรียกซ้ำได้) */
@@ -158,7 +214,7 @@ class ChatController(private val app: Application) {
         val ips = LanFetcher.localAddresses()
         if (ips.isEmpty()) return notice(uiText(R.string.notice_no_wifi))
         val port = runCatching { server.start() }.getOrElse { return notice(uiText(R.string.notice_share_unavailable)) }
-        val untitled = app.getString(R.string.file_untitled)
+        val untitled = app.localized().getString(R.string.file_untitled)
         scope.launch {
             uris.forEachIndexed { i, uri ->
                 if (i > 0) delay(OFFER_GAP_MS) // server จำกัดความถี่ข้อความต่อคน
@@ -232,6 +288,9 @@ class ChatController(private val app: Application) {
                         messages = msg.history, config = msg.config, fatal = null,
                     )
                 }
+                // ข้อความที่มาระหว่างหลุด (เน็ตหลุด, เครื่องหลับ) — เด้งให้เห็นเหมือนข้อความใหม่
+                val missed = alertFilter.onHistory(msg.history, msg.you.id, uiVisible, System.currentTimeMillis())
+                if (missed.isNotEmpty()) alerts?.onNewMessages(missed, _state.value)
                 if (pendingShares.isNotEmpty()) {
                     val uris = pendingShares.toList()
                     pendingShares.clear()
@@ -246,7 +305,10 @@ class ChatController(private val app: Application) {
                     you = if (s.you?.id == msg.peer.id) msg.peer else s.you,
                 )
             }
-            is ServerMsg.Message -> _state.update { s -> s.copy(messages = (s.messages + msg.message).takeLast(MAX_MESSAGES)) }
+            is ServerMsg.Message -> {
+                _state.update { s -> s.copy(messages = (s.messages + msg.message).takeLast(MAX_MESSAGES)) }
+                if (alertFilter.onMessage(msg.message, _state.value.you?.id, uiVisible)) alerts?.onNewMessages(listOf(msg.message), _state.value)
+            }
             is ServerMsg.Error -> {
                 val text = serverErrorText(msg.code, msg.limit)
                 if (msg.code in Protocol.FATAL_ERRORS) {

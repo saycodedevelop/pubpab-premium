@@ -132,4 +132,20 @@
     <string name="update_bad_file">Das heruntergeladene Update hat die Prüfung nicht bestanden und wurde nicht installiert</string>
     <string name="update_allow_install">Erlaube PubPab zuerst, Apps zu installieren, und tippe dann erneut auf „Jetzt aktualisieren“</string>
     <string name="update_install_failed">Update konnte nicht installiert werden</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_background">Im Hintergrund ausführen</string>
+    <string name="settings_background_desc">Nach dem Schließen der App im Raum bleiben, beim Einschalten des Handys starten und über neue Nachrichten und Dateien benachrichtigen</string>
+    <string name="settings_notifications_off">Benachrichtigungen sind aus – neue Nachrichten siehst du nur, wenn die App geöffnet ist</string>
+    <string name="settings_notifications_allow">Benachrichtigungen einschalten</string>
+    <string name="channel_messages">Neue Nachrichten</string>
+    <string name="channel_messages_desc">Nachrichten und Dateien von anderen in deinem Raum</string>
+    <string name="channel_background">Läuft im Hintergrund</string>
+    <string name="channel_background_desc">Wird angezeigt, solange PubPab nach dem Schließen der App im Raum bleibt</string>
+    <string name="channel_app">App-Updates</string>
+    <string name="service_title">PubPab läuft im Hintergrund</string>
+    <string name="service_stop">Ausschalten</string>
+    <string name="notify_file">Hat eine Datei gesendet: %1$s</string>
+    <string name="notify_reply">Antworten</string>
+    <string name="notify_updated_title">PubPab auf %1$s aktualisiert</string>
+    <string name="notify_updated_text">Tippe, um die App zu öffnen</string>
 </resources>

@@ -125,4 +125,20 @@
     <string name="update_bad_file">下载的更新未通过校验，已取消安装</string>
     <string name="update_allow_install">请先允许 PubPab 安装应用，然后再点一次“立即更新”</string>
     <string name="update_install_failed">更新安装失败</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_background">在后台运行</string>
+    <string name="settings_background_desc">关闭应用后仍留在房间里，开机时自动启动，有新消息和文件时通知你</string>
+    <string name="settings_notifications_off">通知已关闭，应用关闭时将看不到新消息</string>
+    <string name="settings_notifications_allow">开启通知</string>
+    <string name="channel_messages">新消息</string>
+    <string name="channel_messages_desc">房间里其他人发来的消息和文件</string>
+    <string name="channel_background">正在后台运行</string>
+    <string name="channel_background_desc">PubPab 在应用关闭后仍留在房间时显示</string>
+    <string name="channel_app">应用更新</string>
+    <string name="service_title">PubPab 正在后台运行</string>
+    <string name="service_stop">关闭</string>
+    <string name="notify_file">发送了文件：%1$s</string>
+    <string name="notify_reply">回复</string>
+    <string name="notify_updated_title">PubPab 已更新到 %1$s</string>
+    <string name="notify_updated_text">点按打开应用</string>
 </resources>

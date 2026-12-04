@@ -13,6 +13,11 @@ fn main() {
         "reveal",
         "check_update",
         "install_update",
+        "background_state",
+        "set_background",
+        "notify",
+        "set_labels",
+        "quit_app",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest)).expect("tauri build");
 }

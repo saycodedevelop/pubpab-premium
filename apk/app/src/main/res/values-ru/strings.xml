@@ -146,4 +146,20 @@
     <string name="update_bad_file">Скачанное обновление не прошло проверку, поэтому не установлено</string>
     <string name="update_allow_install">Сначала разрешите PubPab устанавливать приложения, затем снова нажмите «Обновить»</string>
     <string name="update_install_failed">Не удалось установить обновление</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_background">Работать в фоне</string>
+    <string name="settings_background_desc">Оставаться в комнате после закрытия приложения, запускаться при включении телефона и уведомлять о новых сообщениях и файлах</string>
+    <string name="settings_notifications_off">Уведомления выключены — новые сообщения не будут видны, пока приложение закрыто</string>
+    <string name="settings_notifications_allow">Включить уведомления</string>
+    <string name="channel_messages">Новые сообщения</string>
+    <string name="channel_messages_desc">Сообщения и файлы от других участников комнаты</string>
+    <string name="channel_background">Работа в фоне</string>
+    <string name="channel_background_desc">Показывается, пока PubPab остаётся в комнате после закрытия приложения</string>
+    <string name="channel_app">Обновления приложения</string>
+    <string name="service_title">PubPab работает в фоне</string>
+    <string name="service_stop">Выключить</string>
+    <string name="notify_file">Отправлен файл: %1$s</string>
+    <string name="notify_reply">Ответить</string>
+    <string name="notify_updated_title">PubPab обновлён до версии %1$s</string>
+    <string name="notify_updated_text">Нажмите, чтобы открыть приложение</string>
 </resources>

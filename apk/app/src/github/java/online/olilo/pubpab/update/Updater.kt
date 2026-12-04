@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import online.olilo.pubpab.AppPrefs
 import online.olilo.pubpab.BuildConfig
 import online.olilo.pubpab.PubPabApplication
 import online.olilo.pubpab.R
@@ -108,6 +109,8 @@ class Updater(private val app: Application) {
             try {
                 val apk = download(release)
                 _state.update { it.copy(phase = UpdatePhase.Installing) }
+                // ระบบปิดแอปตอนติดตั้ง — เวอร์ชันใหม่เห็นค่านี้แล้วเด้ง "อัปเดตแล้ว แตะเพื่อเปิด" (background/StartReceiver)
+                AppPrefs(app).updatingTo = release.versionCode.toLong()
                 withContext(Dispatchers.IO) { commit(apk) }
             } catch (e: CancellationException) {
                 throw e

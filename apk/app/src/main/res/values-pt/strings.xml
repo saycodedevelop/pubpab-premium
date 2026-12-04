@@ -139,4 +139,20 @@
     <string name="update_bad_file">A atualização baixada não passou na verificação, então não foi instalada</string>
     <string name="update_allow_install">Primeiro permita que o PubPab instale apps e depois toque em Atualizar agora de novo</string>
     <string name="update_install_failed">Não foi possível instalar a atualização</string>
+    <string name="settings_title">Configurações</string>
+    <string name="settings_background">Funcionar em segundo plano</string>
+    <string name="settings_background_desc">Continua na sala depois de fechar o app, inicia quando o celular liga e avisa sobre novas mensagens e arquivos</string>
+    <string name="settings_notifications_off">As notificações estão desativadas, então você não verá novas mensagens com o app fechado</string>
+    <string name="settings_notifications_allow">Ativar notificações</string>
+    <string name="channel_messages">Novas mensagens</string>
+    <string name="channel_messages_desc">Mensagens e arquivos de outras pessoas na sua sala</string>
+    <string name="channel_background">Funcionando em segundo plano</string>
+    <string name="channel_background_desc">Aparece enquanto o PubPab continua na sala depois de fechar o app</string>
+    <string name="channel_app">Atualizações do app</string>
+    <string name="service_title">O PubPab está funcionando em segundo plano</string>
+    <string name="service_stop">Desativar</string>
+    <string name="notify_file">Enviou um arquivo: %1$s</string>
+    <string name="notify_reply">Responder</string>
+    <string name="notify_updated_title">PubPab atualizado para %1$s</string>
+    <string name="notify_updated_text">Toque para abrir o app</string>
 </resources>

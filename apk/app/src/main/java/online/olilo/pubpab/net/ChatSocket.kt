@@ -1,5 +1,6 @@
 package online.olilo.pubpab.net
 
+import android.os.SystemClock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -25,6 +26,10 @@ class ChatSocket(
     private val hello: () -> String,
     private val onMessage: (ServerMsg) -> Unit,
     private val onConnected: (Boolean) -> Unit,
+    /** ได้ข้อมูลจาก server (เรียกบน thread ของ OkHttp ก่อนส่งต่อ) — ไว้กันเครื่องหลับก่อนเด้งแจ้งเตือน */
+    private val onFrame: () -> Unit = {},
+    /** เวลาที่ไม่นับช่วงเครื่องหลับ (เทสเปลี่ยนได้) */
+    private val uptime: () -> Long = SystemClock::uptimeMillis,
 ) {
     private var ws: WebSocket? = null
     private var generation = 0
@@ -33,7 +38,8 @@ class ChatSocket(
     private var roomCode: String? = null
     private var reconnect: Job? = null
     private var pinger: Job? = null
-    private var lastPong = 0L
+    private var awaitingPong = false
+    private var pingSentAt = 0L
 
     val isOpen: Boolean get() = ws != null && !stopped
 
@@ -57,6 +63,11 @@ class ChatSocket(
 
     fun send(text: String): Boolean = ws?.send(text) ?: false
 
+    /** เปลี่ยนเครือข่าย (สลับ Wi-Fi) → ทิ้งการเชื่อมต่อเดิมแล้วเข้าห้องใหม่ทันที (ห้องอัตโนมัติขึ้นกับ IP) */
+    fun reconnect() {
+        if (!stopped) start(roomCode)
+    }
+
     /** กลับเข้าแอป / เน็ตกลับมา → ต่อทันทีไม่ต้องรอ backoff */
     fun wake() {
         if (stopped || ws != null) return
@@ -78,9 +89,10 @@ class ChatSocket(
 
             override fun onMessage(webSocket: WebSocket, text: String) {
                 if (text == Protocol.PONG) {
-                    onMain(gen) { lastPong = System.currentTimeMillis() }
+                    onMain(gen) { awaitingPong = false }
                     return
                 }
+                onFrame()
                 val msg = Protocol.parse(text) ?: return
                 onMain(gen) {
                     if (msg is ServerMsg.Welcome) onConnected(true)
@@ -98,16 +110,23 @@ class ChatSocket(
         })
     }
 
-    /** ping เป็นข้อความ "ping" แบบเว็บ — ถ้าเงียบเกิน 2 รอบถือว่าหลุด (Wi-Fi สลับ ฯลฯ) */
+    /**
+     * ping เป็นข้อความ "ping" แบบเว็บ — ping รอบก่อนยังไม่ได้ pong ภายใน [PONG_TIMEOUT_MS] ถือว่าหลุด (Wi-Fi สลับ ฯลฯ)
+     * นับเวลาแบบไม่รวมช่วงเครื่องหลับ: จอดับนาน ๆ ตอนทำงานเบื้องหลัง ตื่นมาแล้วไม่ต้องตัดสายทิ้งทั้งที่ยังต่ออยู่
+     */
     private fun startPinger(gen: Int, socket: WebSocket) {
         pinger?.cancel()
-        lastPong = System.currentTimeMillis()
+        awaitingPong = false
         pinger = scope.launch {
             while (isActive && gen == generation) {
                 delay(PING_INTERVAL_MS)
-                if (System.currentTimeMillis() - lastPong > PING_INTERVAL_MS * 2 + 5_000) {
+                if (awaitingPong && uptime() - pingSentAt > PONG_TIMEOUT_MS) {
                     socket.cancel() // → onFailure → ต่อใหม่
                     return@launch
+                }
+                if (!awaitingPong) {
+                    awaitingPong = true
+                    pingSentAt = uptime()
                 }
                 socket.send(Protocol.PING)
             }
@@ -134,5 +153,6 @@ class ChatSocket(
 
     companion object {
         private const val PING_INTERVAL_MS = 25_000L
+        private const val PONG_TIMEOUT_MS = PING_INTERVAL_MS * 2 + 5_000
     }
 }

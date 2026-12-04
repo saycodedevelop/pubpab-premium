@@ -8,6 +8,26 @@ release notes บน GitHub, `latest.json` (หน้าต่าง "มีอ�
 Every version needs both a `### ไทย` and an `### English` section: `scripts/release.mjs` turns them into the GitHub
 release notes and `latest.json` (the "What's new" window the apps show when they find an update).
 
+## 0.5.0 — 2026-12-04
+
+### ไทย
+
+- **ทำงานเบื้องหลัง** แอปอยู่ในห้องต่อหลังปิดแอป เปิดเองตอนเปิดเครื่อง และเด้งแจ้งเตือนเมื่อมีข้อความหรือไฟล์ใหม่ เปิดไว้ตั้งแต่ติดตั้ง ปิดได้ในหน้า **ตั้งค่า** (ปุ่มเฟืองบนแถบด้านบน)
+  - **Android:** ตอบกลับจากแจ้งเตือนได้เลย มีแจ้งเตือนค้างบอกว่าอยู่ห้องไหน มีกี่คน และมีปุ่มปิด ครั้งแรกแอปขออนุญาตแจ้งเตือน (Android 13 ขึ้นไป)
+  - **Windows / Mac / Linux:** ปิดหน้าต่างแล้วแอปไปอยู่ที่ไอคอน PubPab ข้างนาฬิกา (Mac: แถบเมนูด้านบน) กดไอคอนหรือแตะแจ้งเตือนเพื่อเปิดกลับ ออกจากแอปจริง ๆ ได้จากเมนูของไอคอน หรือปุ่ม **ออกจาก PubPab** ในหน้าตั้งค่า
+  - เน็ตกลับมาหรือเครื่องตื่นจากพัก แอปกลับเข้าห้องเอง แล้วแจ้งข้อความที่พลาดไป (ไม่เกิน 15 นาที)
+- **Android:** อัปเดตในแอปเสร็จแล้วมีแจ้งเตือนให้แตะเปิดแอป
+- **Linux:** เครื่องที่ไม่มีไอคอนถาดระบบ (libayatana-appindicator) ปิดหน้าต่างแล้วแอปย่อไว้แทน
+
+### English
+
+- **Run in the background** — the apps stay in the room after you close them, start when the device turns on, and notify you about new messages and files. It's on from the start; turn it off in **Settings** (the gear on the top bar)
+  - **Android:** reply right from the notification. An ongoing notification shows the room and how many people are in it, with a Turn off button. The app asks for permission to send notifications the first time (Android 13 and newer)
+  - **Windows / Mac / Linux:** closing the window moves PubPab to its icon next to the clock (Mac: the menu bar). Click the icon or a notification to bring it back. To quit for real, use the icon's menu or **Quit PubPab** in Settings
+  - When the network comes back or the computer wakes up, the apps rejoin the room and tell you about messages you missed (up to 15 minutes)
+- **Android:** after an in-app update, a notification lets you reopen the app with one tap
+- **Linux:** on desktops without tray icons (libayatana-appindicator), closing the window minimizes PubPab instead
+
 ## 0.4.0 — 2026-12-04
 
 ### ไทย

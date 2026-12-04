@@ -29,12 +29,12 @@ class Identity(private val context: Context) {
         get() = prefs.getString(KEY_ROOM, null)?.takeIf { Protocol.ROOM_CODE.matches(it) }
         set(value) = prefs.edit().putString(KEY_ROOM, value).apply()
 
-    /** ภาษาที่แอปแสดงอยู่ตอนนี้ (ตั้งแยกต่อแอปได้ตั้งแต่ Android 13) */
-    val locale: Locale get() = context.resources.configuration.locales[0]
+    /** ภาษาที่แอปแสดงอยู่ตอนนี้ (ตั้งแยกต่อแอปได้ตั้งแต่ Android 13 — ตอนทำงานเบื้องหลังก็ใช้ภาษานี้) */
+    val locale: Locale get() = context.localized().resources.configuration.locales[0]
 
     /** browser = ป้ายที่คนอื่นเห็น ("แอป PubPab") ตามภาษาของเครื่องนี้ เหมือนเว็บ */
     val device: DeviceInfo
-        get() = DeviceInfo(type = if (tablet) "tablet" else "mobile", os = "Android", browser = context.getString(R.string.device_app))
+        get() = DeviceInfo(type = if (tablet) "tablet" else "mobile", os = "Android", browser = context.localized().getString(R.string.device_app))
 
     companion object {
         private const val KEY_NAME = "name"
