@@ -115,6 +115,15 @@
     <string name="about_version">वर्शन %1$s</string>
     <string name="about_email_copied">कोई ईमेल ऐप नहीं मिला — ईमेल पता कॉपी कर लिया गया</string>
     <string name="about_privacy">गोपनीयता नीति</string>
+    <string name="about_terms">उपयोग की शर्तें</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">शुरू करने से पहले</string>
+    <string name="terms_desc">रूम में सभी लोग आपका नाम और आपके भेजे मैसेज और फ़ाइलें देख सकते हैं।</string>
+    <string name="terms_rules">सम्मान से पेश आएँ। स्पैम या धोखाधड़ी, उत्पीड़न या नफ़रत, यौन सामग्री, बच्चों को नुकसान पहुँचाने वाली कोई भी चीज़, हिंसा या धमकी, या कुछ भी गैरकानूनी न भेजें।</string>
+    <string name="terms_accept">सहमत चुनकर आप उपयोग की शर्तें और गोपनीयता नीति स्वीकार करते हैं।</string>
+    <string name="terms_agree">सहमत</string>
+    <string name="terms_cancel">अभी नहीं</string>
 
     <string name="update_available">PubPab %1$s आ गया है</string>
     <string name="update_whats_new">देखें क्या नया है</string>

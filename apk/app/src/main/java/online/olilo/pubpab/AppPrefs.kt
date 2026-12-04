@@ -32,7 +32,13 @@ class AppPrefs(context: Context) {
         get() = BlockList.decode(prefs.getString(KEY_BLOCKED, null))
         set(value) = prefs.edit { putString(KEY_BLOCKED, BlockList.encode(value)) }
 
+    /** เวอร์ชันข้อกำหนดการใช้งานที่กดยอมรับแล้ว (ดู [Terms]) — null = ยังไม่เคยยอมรับ */
+    var termsAccepted: String?
+        get() = prefs.getString(KEY_TERMS, null)
+        set(value) = prefs.edit { putString(KEY_TERMS, value) }
+
     private companion object {
+        const val KEY_TERMS = "terms_accepted"
         const val KEY_BACKGROUND = "background"
         const val KEY_LAST_ALERT = "last-alert-ts"
         const val KEY_ASKED_NOTIFICATIONS = "asked-notifications"

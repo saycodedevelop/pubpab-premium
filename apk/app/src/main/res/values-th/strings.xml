@@ -108,6 +108,15 @@
     <string name="about_version">เวอร์ชัน %1$s</string>
     <string name="about_email_copied">ไม่มีแอปอีเมลในเครื่อง — คัดลอกที่อยู่อีเมลไว้ให้แล้ว</string>
     <string name="about_privacy">นโยบายความเป็นส่วนตัว</string>
+    <string name="about_terms">ข้อกำหนดการใช้งาน</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">ก่อนเริ่มใช้งาน</string>
+    <string name="terms_desc">ทุกคนในห้องจะเห็นชื่อของคุณ และข้อความกับไฟล์ที่คุณส่ง</string>
+    <string name="terms_rules">ใช้อย่างให้เกียรติกัน ห้ามส่งสแปมหรือหลอกลวง การก่อกวนหรือสร้างความเกลียดชัง เนื้อหาทางเพศ สิ่งที่ทำร้ายเด็ก ความรุนแรงหรือข่มขู่ หรือสิ่งผิดกฎหมาย</string>
+    <string name="terms_accept">เมื่อกดยอมรับ ถือว่าคุณยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว</string>
+    <string name="terms_agree">ยอมรับ</string>
+    <string name="terms_cancel">ไว้ก่อน</string>
 
     <string name="update_available">PubPab %1$s มาแล้ว</string>
     <string name="update_whats_new">ดูว่ามีอะไรใหม่</string>

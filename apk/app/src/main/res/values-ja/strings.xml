@@ -108,6 +108,15 @@
     <string name="about_version">バージョン %1$s</string>
     <string name="about_email_copied">メールアプリがありません — メールアドレスをコピーしました</string>
     <string name="about_privacy">プライバシーポリシー</string>
+    <string name="about_terms">利用規約</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">はじめる前に</string>
+    <string name="terms_desc">あなたの名前と、送ったメッセージやファイルは、ルームの全員に表示されます。</string>
+    <string name="terms_rules">マナーを守ってください。スパムや詐欺、嫌がらせやヘイト、性的なコンテンツ、子どもを傷つけるもの、暴力や脅迫、違法なものは送らないでください。</string>
+    <string name="terms_accept">「同意する」を選ぶと、利用規約とプライバシーポリシーに同意したことになります。</string>
+    <string name="terms_agree">同意する</string>
+    <string name="terms_cancel">あとで</string>
 
     <string name="update_available">PubPab %1$s が利用できます</string>
     <string name="update_whats_new">新機能を見る</string>

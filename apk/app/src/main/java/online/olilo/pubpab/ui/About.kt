@@ -45,6 +45,9 @@ const val CONTACT_EMAIL = "saycode.develop@gmail.com"
 /** นโยบายความเป็นส่วนตัว (หน้าเว็บ — Google Play กำหนดให้มีลิงก์ในแอปด้วย) */
 const val PRIVACY_URL = "https://pubpab.olilo.online/privacy"
 
+/** ข้อกำหนดการใช้งาน (หน้าเว็บ — ต้องกดยอมรับก่อนส่งข้อความ/ไฟล์ครั้งแรก ดู online.olilo.pubpab.Terms) */
+const val TERMS_URL = "https://pubpab.olilo.online/terms"
+
 /** โลโก้สายฟ้าบนสี่เหลี่ยมมุมมน (เหมือน favicon เว็บ) */
 @Composable
 fun AppLogo(size: Dp) {
@@ -67,6 +70,7 @@ fun AppLogo(size: Dp) {
 fun AboutDialog(
     onEmail: () -> Unit,
     onPrivacy: () -> Unit,
+    onTerms: () -> Unit,
     onClose: () -> Unit,
     onCheckUpdate: (() -> Unit)? = null,
     checking: Boolean = false,
@@ -127,9 +131,15 @@ fun AboutDialog(
                         )
                     }
                 }
-                TextButton(onClick = onPrivacy) {
-                    Icon(Icons.Outlined.Lock, null, Modifier.padding(end = 6.dp).size(16.dp))
-                    Text(stringResource(R.string.about_privacy))
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    TextButton(onClick = onTerms) {
+                        Icon(PubPabIcons.Terms, null, Modifier.padding(end = 6.dp).size(16.dp))
+                        Text(stringResource(R.string.about_terms))
+                    }
+                    TextButton(onClick = onPrivacy) {
+                        Icon(Icons.Outlined.Lock, null, Modifier.padding(end = 6.dp).size(16.dp))
+                        Text(stringResource(R.string.about_privacy))
+                    }
                 }
                 Text(
                     stringResource(R.string.about_version, BuildConfig.VERSION_NAME) + " · © 2026 $COMPANY",

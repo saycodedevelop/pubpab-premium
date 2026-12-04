@@ -191,6 +191,15 @@
     <string name="about_email_copied">No email app found — email address copied</string>
     <!-- link to the privacy policy web page (web: about.privacy) -->
     <string name="about_privacy">Privacy policy</string>
+    <string name="about_terms">Terms of use</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">Before you start</string>
+    <string name="terms_desc">Everyone in the room sees your name and the messages and files you send.</string>
+    <string name="terms_rules">Be respectful. Don\'t send spam or scams, harassment or hate, sexual content, anything that harms children, violence or threats, or anything illegal.</string>
+    <string name="terms_accept">By selecting Agree, you accept the terms of use and privacy policy.</string>
+    <string name="terms_agree">Agree</string>
+    <string name="terms_cancel">Not now</string>
 
     <!-- App update. GitHub build: downloads and installs the APK itself. Google Play build: the same banner and dialog,
          but Play downloads and installs. F-Droid build: none of this (F-Droid updates the app). Changelog text comes from latest.json.

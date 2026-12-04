@@ -12,7 +12,7 @@ release notes and `latest.json` (the "What's new" window the apps show when they
 
 ### ไทย
 
-- **นโยบายความเป็นส่วนตัว** บอกว่า PubPab ใช้ข้อมูลอะไรบ้าง (แทบไม่เก็บอะไรเลย) เปิดได้จากหน้า "เกี่ยวกับ PubPab" หรือที่ [pubpab.olilo.online/privacy](https://pubpab.olilo.online/privacy)
+- **ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว** ก่อนส่งข้อความหรือไฟล์ครั้งแรก จะขอให้กดยอมรับข้อกำหนดการใช้งานก่อน นโยบายบอกว่า PubPab ใช้ข้อมูลอะไรบ้าง (แทบไม่เก็บอะไรเลย) อ่านทั้งสองหน้าได้จาก "เกี่ยวกับ PubPab"
 - **รายงานและบล็อก** ข้อความของคนอื่นมีเมนูให้รายงานให้ทีมงาน PubPab ตรวจ หรือบล็อกคนนั้น แล้วจะไม่เห็นข้อความและไม่มีแจ้งเตือนจากเขาอีก
   - **Android:** กดค้างที่ข้อความ เลิกบล็อกได้ในหน้าตั้งค่า
   - **Windows / Mac / Linux:** กดปุ่ม ⋯ ข้างข้อความ เลิกบล็อกได้ในรายชื่อคนในห้อง
@@ -21,7 +21,7 @@ release notes and `latest.json` (the "What's new" window the apps show when they
 
 ### English
 
-- **Privacy policy** explaining what PubPab does with your data (it keeps almost nothing). Open it from "About PubPab" or at [pubpab.olilo.online/privacy](https://pubpab.olilo.online/privacy)
+- **Terms of use and privacy policy** — before you send your first message or file, PubPab asks you to accept the terms of use. The privacy policy explains what PubPab does with your data (it keeps almost nothing). Read both from "About PubPab"
 - **Report and block** — messages from others have a menu to report them to the PubPab team, or to block that person so you no longer see their messages or get notifications from them
   - **Android:** long-press a message. Unblock people in Settings
   - **Windows / Mac / Linux:** use the ⋯ button next to a message. Unblock people in the list of people in the room

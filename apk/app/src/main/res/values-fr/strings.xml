@@ -122,6 +122,15 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_email_copied">Aucune appli de messagerie — adresse e-mail copiée</string>
     <string name="about_privacy">Politique de confidentialité</string>
+    <string name="about_terms">Conditions d\'utilisation</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">Avant de commencer</string>
+    <string name="terms_desc">Tout le monde dans le salon voit votre nom ainsi que les messages et fichiers que vous envoyez.</string>
+    <string name="terms_rules">Restez respectueux. N\'envoyez pas de spam ni d\'arnaques, de harcèlement ni de haine, de contenu sexuel, rien qui nuise aux enfants, de violence ni de menaces, ni rien d\'illégal.</string>
+    <string name="terms_accept">En choisissant Accepter, vous acceptez les conditions d\'utilisation et la politique de confidentialité.</string>
+    <string name="terms_agree">Accepter</string>
+    <string name="terms_cancel">Plus tard</string>
 
     <string name="update_available">PubPab %1$s est disponible</string>
     <string name="update_whats_new">Voir les nouveautés</string>

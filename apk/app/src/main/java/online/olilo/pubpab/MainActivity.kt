@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.core.net.toUri
+import kotlinx.coroutines.flow.MutableStateFlow
 import online.olilo.pubpab.background.Background
 import online.olilo.pubpab.background.Notifier
 import online.olilo.pubpab.protocol.ChatMessage
@@ -29,6 +30,7 @@ import online.olilo.pubpab.protocol.ReportReason
 import online.olilo.pubpab.ui.ChatActions
 import online.olilo.pubpab.ui.CONTACT_EMAIL
 import online.olilo.pubpab.ui.PRIVACY_URL
+import online.olilo.pubpab.ui.TERMS_URL
 import online.olilo.pubpab.ui.ChatScreen
 import online.olilo.pubpab.ui.PubPabTheme
 import online.olilo.pubpab.ui.UpdateActions
@@ -41,6 +43,9 @@ class PubPabApplication : Application() {
 
     /** ทำงานเบื้องหลัง: อยู่ในห้องต่อหลังปิดแอป + เด้งแจ้งเตือน */
     val background: Background by lazy { Background(this) }
+
+    /** สิ่งที่รอให้กดยอมรับข้อกำหนดก่อน (null = ไม่ได้ถาม) — อยู่ที่นี่ หมุนจอแล้วหน้าต่างยังอยู่ */
+    val termsPending = MutableStateFlow<PendingAction?>(null)
 
     /** อัปเดต: แอปจาก GitHub อัปเดตตัวเอง, จาก Google Play ให้ Play อัปเดต, จาก F-Droid ไม่ทำอะไร (F-Droid อัปเดตให้) */
     val updater: Updater by lazy { Updater(this) }
@@ -92,6 +97,7 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
                 val draft by controller.draft.collectAsState()
                 val update by updater.state.collectAsState()
                 val backgroundState by background.state.collectAsState()
+                val termsPending by app.termsPending.collectAsState()
                 // ระหว่างรับ/ส่งไฟล์ อย่าให้จอดับ (Wi-Fi ช้าลงหรือหลุดตอนจอดับ)
                 val busy = incoming.values.any { it.status == TransferStatus.Connecting || it.status == TransferStatus.Transferring } ||
                     outgoing.values.any { it.active > 0 }
@@ -110,6 +116,7 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
                     update = update,
                     updates = this.takeIf { updater.supported },
                     background = backgroundState,
+                    askTerms = termsPending != null,
                 )
             }
         }
@@ -142,29 +149,63 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
         if (isFinishing && !app.prefs.background) controller.pause()
     }
 
-    /** แชร์จากแอปอื่นมาที่ PubPab: ไฟล์ → ส่งเข้าห้อง, ข้อความ → ใส่รอในช่องพิมพ์ */
+    /** แชร์จากแอปอื่นมาที่ PubPab: ไฟล์ → ส่งเข้าห้อง, ข้อความ → ใส่รอในช่องพิมพ์ (ยังไม่ส่ง ไม่ต้องถามข้อกำหนด) */
     private fun handleShare(intent: Intent?) {
         when (intent?.action) {
             Intent.ACTION_SEND -> {
                 val uri = intent.streamExtra()
-                if (uri != null) controller.share(listOf(uri))
+                if (uri != null) shareFiles(listOf(uri))
                 else intent.getStringExtra(Intent.EXTRA_TEXT)?.let { controller.draft.value = it }
             }
-            Intent.ACTION_SEND_MULTIPLE -> controller.share(intent.streamListExtra())
+            Intent.ACTION_SEND_MULTIPLE -> shareFiles(intent.streamListExtra())
         }
+    }
+
+    private fun shareFiles(uris: List<Uri>) {
+        if (uris.isNotEmpty() && !askTerms(PendingAction.Share(uris))) controller.share(uris)
+    }
+
+    /** ยังไม่เคยยอมรับข้อกำหนด (เวอร์ชันนี้) → เก็บ [action] ไว้แล้วเปิดหน้าต่างถาม คืนค่า true = ต้องรอ */
+    private fun askTerms(action: PendingAction): Boolean {
+        if (Terms.accepted(app.prefs.termsAccepted)) return false
+        app.termsPending.value = action
+        return true
     }
 
     // --- ChatActions ---
 
-    override fun sendText(text: String) = controller.sendText(text)
+    /** ต้องถามข้อกำหนดก่อน → คืน false ให้ข้อความค้างในช่องพิมพ์ (กดยอมรับแล้วส่งและล้างช่องให้) */
+    override fun sendText(text: String) = !askTerms(PendingAction.SendText(text)) && controller.sendText(text)
 
-    override fun rename(name: String) = controller.rename(name)
+    override fun rename(name: String) {
+        if (!askTerms(PendingAction.Rename(name))) controller.rename(name)
+    }
 
     override fun joinRoom(code: String?) = controller.joinRoom(code)
 
     override fun retry() = controller.retry()
 
-    override fun pickFiles() = picker.launch(arrayOf("*/*"))
+    override fun pickFiles() {
+        if (!askTerms(PendingAction.PickFiles)) picker.launch(arrayOf("*/*"))
+    }
+
+    override fun acceptTerms() {
+        val pending = app.termsPending.value
+        app.termsPending.value = null
+        app.prefs.termsAccepted = Terms.VERSION
+        when (pending) {
+            is PendingAction.SendText -> if (controller.sendText(pending.text)) controller.draft.value = ""
+            PendingAction.PickFiles -> picker.launch(arrayOf("*/*"))
+            is PendingAction.Share -> controller.share(pending.uris)
+            is PendingAction.Rename -> controller.rename(pending.name)
+            null -> Unit
+        }
+    }
+
+    /** "ไว้ก่อน": ไม่ทำสิ่งที่ค้างไว้ (ข้อความยังอยู่ในช่องพิมพ์ ไฟล์ที่แชร์มาถูกทิ้ง) */
+    override fun declineTerms() {
+        app.termsPending.value = null
+    }
 
     override fun receive(message: FileMessage) = controller.receive(message)
 
@@ -200,11 +241,15 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
         }
     }
 
-    override fun openPrivacy() {
+    override fun openPrivacy() = openPolicy(PRIVACY_URL)
+
+    override fun openTerms() = openPolicy(TERMS_URL)
+
+    /** หน้านโยบาย/ข้อกำหนดมีภาษาอังกฤษ (บน) กับไทย (#th) — ภาษาอื่นอ่านภาษาอังกฤษ */
+    private fun openPolicy(url: String) {
         try {
-            // หน้านโยบายมีภาษาอังกฤษ (บน) กับไทย (#th) — ภาษาอื่นอ่านภาษาอังกฤษ
             val thai = resources.configuration.locales[0].language == "th"
-            startActivity(Intent(Intent.ACTION_VIEW, (if (thai) "$PRIVACY_URL#th" else PRIVACY_URL).toUri()))
+            startActivity(Intent(Intent.ACTION_VIEW, (if (thai) "$url#th" else url).toUri()))
         } catch (_: ActivityNotFoundException) {
             controller.notice(uiText(R.string.notice_no_browser))
         }

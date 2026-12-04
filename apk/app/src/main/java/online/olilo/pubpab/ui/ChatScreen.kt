@@ -37,6 +37,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
@@ -130,8 +131,13 @@ interface ChatActions {
     fun isShared(fileId: String): Boolean
     /** เปิดแอปอีเมลส่งหาผู้พัฒนา (หน้า "เกี่ยวกับ") */
     fun contactEmail()
-    /** เปิดนโยบายความเป็นส่วนตัวในเบราว์เซอร์ (หน้า "เกี่ยวกับ") */
+    /** เปิดนโยบายความเป็นส่วนตัว / ข้อกำหนดการใช้งานในเบราว์เซอร์ (หน้า "เกี่ยวกับ" และหน้าต่างข้อกำหนด) */
     fun openPrivacy()
+    fun openTerms()
+
+    /** หน้าต่างข้อกำหนด: ยอมรับ (ทำสิ่งที่ค้างไว้ต่อ) / ไว้ก่อน (ทิ้ง) */
+    fun acceptTerms()
+    fun declineTerms()
 
     /** หน้าตั้งค่า: เปิด/ปิดทำงานเบื้องหลัง */
     fun setBackground(on: Boolean)
@@ -169,6 +175,8 @@ fun ChatScreen(
     /** null = แอปจาก store (ไม่มีอัปเดตในแอป) */
     updates: UpdateActions? = null,
     background: BackgroundState = BackgroundState(),
+    /** ถามให้ยอมรับข้อกำหนดก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก */
+    askTerms: Boolean = false,
 ) {
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalContext.current.resources
@@ -222,6 +230,7 @@ fun ChatScreen(
         Dialog.About -> AboutDialog(
             onEmail = actions::contactEmail,
             onPrivacy = actions::openPrivacy,
+            onTerms = actions::openTerms,
             onClose = { dialog = null },
             onCheckUpdate = updates?.let { it::checkUpdate },
             checking = update.checking,
@@ -236,6 +245,7 @@ fun ChatScreen(
     state.messages.find { it.id == blockId }?.let { m ->
         BlockDialog(m.from, onBlock = { actions.block(m.from) }, onClose = { blockId = null })
     }
+    if (askTerms) TermsDialog(actions)
     val release = update.release
     if (updates != null && release != null && update.open) UpdateDialog(update, release, updates)
 }
@@ -675,6 +685,34 @@ private fun ReportDialog(message: ChatMessage, onSend: (ReportReason, Boolean) -
             }
         },
         dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+/** ก่อนสร้างเนื้อหาครั้งแรก: กฎสั้น ๆ + ลิงก์ข้อกำหนดและนโยบายความเป็นส่วนตัว (หน้าตาเดียวกับหน้าต่างรายงาน) */
+@Composable
+private fun TermsDialog(actions: ChatActions) {
+    AlertDialog(
+        onDismissRequest = actions::declineTerms,
+        title = { Text(stringResource(R.string.terms_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.terms_desc), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.terms_rules), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.terms_accept), style = MaterialTheme.typography.bodySmall)
+                Column {
+                    TextButton(onClick = actions::openTerms, contentPadding = PaddingValues(horizontal = 0.dp)) {
+                        Icon(PubPabIcons.Terms, null, Modifier.padding(end = 6.dp).size(16.dp))
+                        Text(stringResource(R.string.about_terms))
+                    }
+                    TextButton(onClick = actions::openPrivacy, contentPadding = PaddingValues(horizontal = 0.dp)) {
+                        Icon(Icons.Outlined.Lock, null, Modifier.padding(end = 6.dp).size(16.dp))
+                        Text(stringResource(R.string.about_privacy))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = actions::acceptTerms) { Text(stringResource(R.string.terms_agree)) } },
+        dismissButton = { TextButton(onClick = actions::declineTerms) { Text(stringResource(R.string.terms_cancel)) } },
     )
 }
 

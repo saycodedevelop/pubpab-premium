@@ -129,6 +129,15 @@
     <string name="about_version">Версия %1$s</string>
     <string name="about_email_copied">Нет почтового приложения — адрес почты скопирован</string>
     <string name="about_privacy">Политика конфиденциальности</string>
+    <string name="about_terms">Условия использования</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">Прежде чем начать</string>
+    <string name="terms_desc">Все в комнате видят ваше имя, а также сообщения и файлы, которые вы отправляете.</string>
+    <string name="terms_rules">Будьте вежливы. Не отправляйте спам и мошенничество, оскорбления и ненависть, сексуальный контент, ничего, что вредит детям, насилие и угрозы, а также ничего незаконного.</string>
+    <string name="terms_accept">Выбирая «Принимаю», вы соглашаетесь с условиями использования и политикой конфиденциальности.</string>
+    <string name="terms_agree">Принимаю</string>
+    <string name="terms_cancel">Не сейчас</string>
 
     <string name="update_available">Вышел PubPab %1$s</string>
     <string name="update_whats_new">Что нового</string>

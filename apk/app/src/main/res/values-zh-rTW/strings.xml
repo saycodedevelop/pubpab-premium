@@ -108,6 +108,15 @@
     <string name="about_version">版本 %1$s</string>
     <string name="about_email_copied">找不到郵件 App — 已複製電子郵件地址</string>
     <string name="about_privacy">隱私權政策</string>
+    <string name="about_terms">使用條款</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">開始之前</string>
+    <string name="terms_desc">房間裡的所有人都能看到你的名稱，以及你傳送的訊息和檔案。</string>
+    <string name="terms_rules">請互相尊重。不要傳送垃圾訊息或詐騙、騷擾或仇恨言論、色情內容、任何傷害兒童的內容、暴力或威脅，以及任何違法內容。</string>
+    <string name="terms_accept">選擇「同意」即表示你接受使用條款和隱私權政策。</string>
+    <string name="terms_agree">同意</string>
+    <string name="terms_cancel">以後再說</string>
 
     <string name="update_available">PubPab %1$s 已推出</string>
     <string name="update_whats_new">查看新功能</string>
