@@ -96,7 +96,8 @@ fn web_page_can_share_read_and_save() {
         other => panic!("read_chunk must return raw bytes, got {other:?}"),
     }
     let missing = invoke(&h, WEB, "read_chunk", json!({ "id": "nope-nope", "offset": 0, "len": 1 }).into(), &[]);
-    assert!(missing.unwrap_err().as_str().unwrap().contains("ไม่ได้แชร์"));
+    // error เป็น { code } ให้หน้าเว็บแปลเป็นภาษาที่ผู้ใช้เลือก
+    assert_eq!(missing.unwrap_err(), json!({ "code": "not-shared" }));
 
     // รับไฟล์ผ่าน WebRTC → บันทึกลงโฟลเดอร์ PubPab
     let handle = json_of(invoke(&h, WEB, "save_begin", json!({ "name": "a/b:c.bin" }).into(), &[]).unwrap());
@@ -128,11 +129,14 @@ fn web_page_can_share_read_and_save() {
         json!({ "fileId": "abcdefgh12", "urls": ["http://8.8.8.8:47823/f/abcdefgh12?k=abcdefghijklmnopqrstuvwx"], "name": "x", "size": 1 }).into(),
         &[],
     );
-    assert!(bad.unwrap_err().as_str().unwrap().contains("ต่อเครื่องคนส่งผ่าน LAN ไม่ได้"));
+    assert_eq!(bad.unwrap_err(), json!({ "code": "lan-unreachable" }));
     assert_eq!(std::fs::read_dir(h.root.join("PubPab")).unwrap().count(), 1);
     invoke(&h, WEB, "download_cancel", json!({ "fileId": "abcdefgh12" }).into(), &[]).unwrap();
 
-    assert!(invoke(&h, WEB, "reveal", json!({ "savedId": "unknown" }).into(), &[]).is_err());
+    assert_eq!(
+        invoke(&h, WEB, "reveal", json!({ "savedId": "unknown" }).into(), &[]).unwrap_err(),
+        json!({ "code": "file-gone" })
+    );
     let listen = json!({ "event": "pubpab:serve", "target": { "kind": "Any" }, "handler": 3 });
     invoke(&h, WEB, "plugin:event|listen", listen.into(), &[]).expect("web page may listen to app events");
 }
@@ -162,7 +166,7 @@ fn other_pages_cannot_call_the_app() {
         for (cmd, body) in calls {
             let err = invoke(&h, from, cmd, body, &[]).expect_err(&format!("{from} must not call {cmd}"));
             let text = err.to_string();
-            assert!(!text.contains("ไม่ได้แชร์"), "{from} reached {cmd}: {text}");
+            assert!(!text.contains("not-shared"), "{from} reached {cmd}: {text}");
         }
     }
     assert_eq!(std::fs::read_dir(&h.root).map(|d| d.count()).unwrap_or(0), 0, "nothing written");

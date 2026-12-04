@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bahasa Indonesia (wording follows pubpab client/src/locales/id.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">Ruang %1$s</string>
+    <string name="status_auto_room">Ruang otomatis · Wi-Fi yang sama</string>
+    <string name="status_connecting">Menghubungkan…</string>
+    <string name="status_offline">Offline</string>
+    <string name="room">Ruang</string>
+    <string name="edit_name">Ganti nama</string>
+
+    <string name="retry">Coba lagi</string>
+    <string name="go_auto_room">Ke ruang otomatis</string>
+
+    <plurals name="peers_online">
+        <item quantity="other">%1$d perangkat online</item>
+    </plurals>
+    <string name="peers_not_joined">Belum masuk ruang</string>
+    <string name="peers_empty_auto">Buka PubPab di perangkat lain di Wi-Fi yang sama, nanti akan saling terlihat</string>
+    <string name="peers_empty_code">Kirim kode ruang ke teman (tombol “%1$s”) lalu masuk ke ruang yang sama</string>
+
+    <string name="chat_empty_title">Belum ada pesan</string>
+    <string name="chat_empty_hint">Ketik untuk mengobrol, atau tekan + untuk mengirim file</string>
+
+    <string name="file_not_in_app">File ini sudah tidak ada di aplikasi</string>
+    <plurals name="file_sending_to">
+        <item quantity="other">Mengirim ke %1$d perangkat</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="other">Terkirim %1$d kali · masih bisa diterima</item>
+    </plurals>
+    <string name="file_waiting">Menunggu diterima · biarkan aplikasi tetap terbuka</string>
+
+    <string name="file_from_web">Dari situs web · terima di browser</string>
+    <string name="file_not_receivable">Tidak bisa diterima di aplikasi</string>
+    <string name="open_website">Buka situs web</string>
+    <string name="file_tap_to_receive">Tekan untuk menerima lewat Wi-Fi</string>
+    <string name="file_sender_offline">Pengirim sedang offline, tidak bisa menerima</string>
+    <string name="file_saved">Tersimpan di Download/PubPab</string>
+    <string name="file_receive_failed">Gagal menerima</string>
+    <string name="file_receive">Terima %1$s</string>
+    <string name="file_retry">Coba terima %1$s lagi</string>
+    <string name="file_cancel_receive">Batalkan penerimaan %1$s</string>
+    <string name="file_open">Buka %1$s</string>
+
+    <string name="attach_files">Lampirkan file</string>
+    <string name="message_placeholder">Ketik pesan</string>
+    <string name="send_message">Kirim pesan</string>
+
+    <string name="room_current_code">Anda di ruang %1$s</string>
+    <string name="room_current_auto">Anda di ruang otomatis — perangkat di Wi-Fi/internet rumah yang sama akan saling terlihat</string>
+    <string name="room_code_label">Kode ruang 6 digit</string>
+    <string name="room_join">Masuk ruang ini</string>
+    <string name="room_create">Buat ruang baru</string>
+    <string name="room_share_link">Kirim tautan ruang ke teman</string>
+    <string name="room_back_to_auto">Kembali ke ruang otomatis</string>
+    <string name="room_open_in_browser">Buka ruang ini di browser (untuk menerima file dari situs web)</string>
+    <string name="close">Tutup</string>
+
+    <string name="name_title">Nama yang dilihat orang lain</string>
+    <string name="name_random">Acak</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+
+    <string name="notice_not_connected">Belum terhubung — tunggu sebentar lalu coba lagi</string>
+    <plurals name="notice_share_pending">
+        <item quantity="other">Akan mengirim %1$d file setelah terhubung ke ruang</item>
+    </plurals>
+    <string name="notice_no_wifi">Sambungkan ke Wi-Fi dulu — aplikasi ini mengirim file langsung antarperangkat di Wi-Fi yang sama</string>
+    <string name="notice_share_unavailable">Tidak bisa membagikan file untuk diunduh</string>
+    <string name="notice_read_failed">Tidak bisa membaca file</string>
+    <string name="notice_send_failed">Gagal mengirim %1$s — belum terhubung</string>
+    <string name="notice_no_app_to_open">Tidak ada aplikasi yang bisa membuka file ini — cari di folder Download/PubPab</string>
+    <string name="notice_no_browser">Tidak ada browser di perangkat ini</string>
+
+    <string name="share_room_text">Ayo masuk ke ruang PubPab saya: %1$s</string>
+    <string name="share_room_title">Kirim tautan ruang</string>
+
+    <string name="error_save_file">Tidak bisa menyimpan file ke perangkat ini</string>
+    <string name="error_lan_interrupted">Unduhan lewat LAN terputus</string>
+    <string name="error_lan_unreachable">Tidak bisa terhubung ke pengirim lewat LAN — harus di Wi-Fi yang sama</string>
+
+    <string name="error_bad_request">Permintaan tidak valid</string>
+    <string name="error_rate_limited">Mengirim terlalu cepat — tunggu sebentar</string>
+    <string name="error_room_full">Ruang penuh</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="other">Ruang penuh (maksimal %1$d orang)</item>
+    </plurals>
+    <string name="error_too_long">Pesan terlalu panjang</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="other">Pesan maksimal %1$d karakter</item>
+    </plurals>
+    <string name="error_not_ready">Masih menghubungkan — coba lagi</string>
+    <string name="error_join_limited">Terlalu sering masuk ruang kode baru — tunggu sebentar lalu coba lagi</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="other">Terlalu sering masuk ruang kode baru — tunggu sekitar %1$d menit lalu coba lagi</item>
+    </plurals>
+    <string name="error_unknown">Terjadi kesalahan — coba lagi</string>
+
+    <string name="device_app">Aplikasi PubPab</string>
+    <string name="file_untitled">berkas</string>
+</resources>

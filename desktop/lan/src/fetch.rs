@@ -32,16 +32,15 @@ pub enum FetchError {
     Disk(io::Error),
 }
 
+/// ข้อความสำหรับ log — ข้อความที่ผู้ใช้เห็น หน้าเว็บแปลจากชนิดของ error เอง (แอปส่งเป็น code)
 impl fmt::Display for FetchError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            FetchError::Unreachable => {
-                f.write_str("ต่อเครื่องคนส่งผ่าน LAN ไม่ได้ — ต้องอยู่ Wi-Fi เดียวกัน และคนส่งต้องเปิดแอปค้างไว้")
-            }
-            FetchError::Canceled => f.write_str("ยกเลิกแล้ว"),
-            FetchError::Truncated => f.write_str("การโหลดผ่าน LAN ขาดกลางทาง"),
-            FetchError::TooLong => f.write_str("ได้ข้อมูลเกินขนาดไฟล์"),
-            FetchError::Disk(e) => write!(f, "บันทึกไฟล์ลงเครื่องไม่ได้: {e}"),
+            FetchError::Unreachable => f.write_str("no LAN link to the sender could be reached"),
+            FetchError::Canceled => f.write_str("canceled"),
+            FetchError::Truncated => f.write_str("the LAN download was cut off"),
+            FetchError::TooLong => f.write_str("received more bytes than the file size"),
+            FetchError::Disk(e) => write!(f, "could not write the file: {e}"),
         }
     }
 }

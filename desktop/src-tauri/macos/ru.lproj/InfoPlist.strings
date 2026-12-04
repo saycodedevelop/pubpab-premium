@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา ru (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "PubPab напрямую отправляет и получает файлы с другими устройствами в той же сети Wi-Fi.";
+"NSDownloadsFolderUsageDescription" = "PubPab сохраняет полученные файлы в папку «Загрузки/PubPab».";
+"NSDesktopFolderUsageDescription" = "PubPab открывает выбранные для отправки файлы, чтобы другие устройства в той же сети Wi-Fi могли их скачать.";
+"NSDocumentsFolderUsageDescription" = "PubPab открывает выбранные для отправки файлы, чтобы другие устройства в той же сети Wi-Fi могли их скачать.";

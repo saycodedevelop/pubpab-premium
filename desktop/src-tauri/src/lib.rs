@@ -5,9 +5,10 @@
 //! ลากไฟล์เข้าหน้าต่าง และบันทึกไฟล์ที่รับผ่าน WebRTC ลงโฟลเดอร์เดียวกัน
 
 pub mod commands;
+pub mod error;
 mod files;
 
-use commands::{AppState, EVENT_DRAG, EVENT_DROP};
+use commands::{AppState, EVENT_DRAG, EVENT_DROP, EVENT_DROP_ERROR};
 use serde_json::json;
 use std::net::{TcpStream, ToSocketAddrs};
 use std::thread;
@@ -17,7 +18,6 @@ use tauri::webview::NewWindowResponse;
 use tauri::{
     AppHandle, DragDropEvent, Emitter, Manager, RunEvent, Runtime, Url, WebviewUrl, WebviewWindowBuilder, WindowEvent,
 };
-use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 use tauri_plugin_opener::OpenerExt;
 
 pub const DEFAULT_SERVER: &str = "https://pubpab.olilo.online";
@@ -84,8 +84,9 @@ fn on_drag_drop<R: Runtime>(app: &AppHandle<R>, event: &DragDropEvent) {
                     let _ = app.emit(EVENT_DROP, shared);
                 }
                 Ok(_) => {}
-                Err(message) => {
-                    app.dialog().message(message).kind(MessageDialogKind::Warning).title("PubPab").show(|_| {});
+                // หน้าเว็บแจ้งเป็นภาษาที่ผู้ใช้เลือก
+                Err(error) => {
+                    let _ = app.emit(EVENT_DROP_ERROR, error);
                 }
             });
         }

@@ -112,7 +112,7 @@ class MainActivity : ComponentActivity(), ChatActions {
         try {
             startActivity(view)
         } catch (_: ActivityNotFoundException) {
-            controller.notice("ไม่มีแอปที่เปิดไฟล์นี้ได้ — ดูได้ในโฟลเดอร์ Download/PubPab")
+            controller.notice(uiText(R.string.notice_no_app_to_open))
         }
     }
 
@@ -120,15 +120,15 @@ class MainActivity : ComponentActivity(), ChatActions {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(controller.roomWebUrl)))
         } catch (_: ActivityNotFoundException) {
-            controller.notice("ไม่มีเบราว์เซอร์ในเครื่อง")
+            controller.notice(uiText(R.string.notice_no_browser))
         }
     }
 
     override fun shareRoomLink() {
         val send = Intent(Intent.ACTION_SEND)
             .setType("text/plain")
-            .putExtra(Intent.EXTRA_TEXT, "เข้าห้อง PubPab ด้วยกัน: ${controller.roomWebUrl}")
-        startActivity(Intent.createChooser(send, "ส่งลิงก์ห้อง"))
+            .putExtra(Intent.EXTRA_TEXT, getString(R.string.share_room_text, controller.roomWebUrl))
+        startActivity(Intent.createChooser(send, getString(R.string.share_room_title)))
     }
 }
 

@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา zh-Hans (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "PubPab 直接与同一 Wi-Fi 中的其他设备收发文件。";
+"NSDownloadsFolderUsageDescription" = "PubPab 会把收到的文件保存到“下载/PubPab”文件夹。";
+"NSDesktopFolderUsageDescription" = "PubPab 会打开你选择发送的文件，让同一 Wi-Fi 中的其他设备下载。";
+"NSDocumentsFolderUsageDescription" = "PubPab 会打开你选择发送的文件，让同一 Wi-Fi 中的其他设备下载。";

@@ -22,7 +22,7 @@ class UriSource private constructor(
 ) : LanServer.Source {
 
     override fun open(offset: Long): InputStream {
-        val afd = resolver.openAssetFileDescriptor(uri, "r") ?: error("เปิดไฟล์ไม่ได้")
+        val afd = resolver.openAssetFileDescriptor(uri, "r") ?: error("can't open $uri")
         val input = afd.createInputStream()
         if (offset > 0) {
             // ไฟล์จริงบนดิสก์ข้ามได้ทันที, อย่างอื่น (เช่นไฟล์จาก cloud) ต้องอ่านทิ้ง
@@ -33,8 +33,11 @@ class UriSource private constructor(
     }
 
     companion object {
-        /** null = อ่านขนาดไฟล์ไม่ได้ (ส่งแบบนี้ไม่ได้ เพราะต้องบอกขนาดก่อน) */
-        fun from(resolver: ContentResolver, uri: Uri): UriSource? {
+        /**
+         * null = อ่านขนาดไฟล์ไม่ได้ (ส่งแบบนี้ไม่ได้ เพราะต้องบอกขนาดก่อน)
+         * [untitled] = ชื่อไฟล์ที่ใช้ถ้าอ่านชื่อจริงไม่ได้ (คนอื่นในห้องเห็นชื่อนี้)
+         */
+        fun from(resolver: ContentResolver, uri: Uri, untitled: String): UriSource? {
             var name: String? = null
             var size = -1L
             resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { c ->
@@ -45,7 +48,7 @@ class UriSource private constructor(
             }
             if (size < 0) size = runCatching { resolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1
             if (size < 0) return null
-            val fileName = name?.takeIf { it.isNotBlank() } ?: uri.lastPathSegment ?: "ไฟล์"
+            val fileName = name?.takeIf { it.isNotBlank() } ?: uri.lastPathSegment ?: untitled
             val mime = resolver.getType(uri) ?: mimeOf(fileName)
             return UriSource(resolver, uri, fileName, size, mime)
         }
@@ -57,7 +60,7 @@ private fun InputStream.skipFully(n: Long) {
     while (left > 0) {
         val skipped = skip(left)
         if (skipped > 0) left -= skipped
-        else if (read() < 0) error("ไฟล์สั้นกว่าที่คาด") else left--
+        else if (read() < 0) error("file is shorter than expected") else left--
     }
 }
 
@@ -67,7 +70,7 @@ fun mimeOf(name: String): String =
 /** ไฟล์ที่รับมาเก็บใน Download/PubPab (ไม่ต้องขอสิทธิ์ตั้งแต่ Android 10) */
 class DownloadTarget private constructor(private val resolver: ContentResolver, val uri: Uri) {
 
-    fun output(): OutputStream = resolver.openOutputStream(uri, "w") ?: error("เปิดที่เก็บไฟล์ไม่ได้")
+    fun output(): OutputStream = resolver.openOutputStream(uri, "w") ?: error("can't open $uri for writing")
 
     /** เขียนครบแล้ว → ให้แอปอื่น (คลังรูป, ตัวจัดการไฟล์) เห็นไฟล์ */
     fun publish() {
@@ -90,7 +93,7 @@ class DownloadTarget private constructor(private val resolver: ContentResolver, 
                 put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/$FOLDER")
                 put(MediaStore.Downloads.IS_PENDING, 1)
             }
-            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("สร้างไฟล์ใน Download ไม่ได้")
+            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("can't create $name in Download")
             return DownloadTarget(resolver, uri)
         }
     }

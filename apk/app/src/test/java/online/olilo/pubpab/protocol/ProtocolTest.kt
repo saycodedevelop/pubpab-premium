@@ -45,6 +45,10 @@ class ProtocolTest {
     fun otherMessages() {
         assertEquals(ServerMsg.PeerLeave("abc"), Protocol.parse("""{"t":"peer-leave","id":"abc"}"""))
         assertEquals(ServerMsg.Error("join-limited", "ช้าก่อน"), Protocol.parse("""{"t":"error","code":"join-limited","message":"ช้าก่อน"}"""))
+        assertEquals(
+            ServerMsg.Error("room-full", "ห้องเต็มแล้ว", limit = 8),
+            Protocol.parse("""{"t":"error","code":"room-full","message":"ห้องเต็มแล้ว","limit":8}"""),
+        )
         assertNull(Protocol.parse("""{"t":"signal","from":"x","data":{}}"""))
         assertNull(Protocol.parse("pong"))
         assertNull(Protocol.parse("""{"t":"message"}"""))
@@ -63,12 +67,23 @@ class ProtocolTest {
         assertEquals("u1", offer.getJSONArray("lan").getString(0))
     }
 
+    /** limit เป็นตัวเลขเสริม (server เก่าไม่ส่งมา) — ค่าแปลก ๆ ถือว่าไม่มี */
     @Test
-    fun namesAndRoomCodes() {
-        repeat(50) {
-            val name = Identity.randomName()
-            assertTrue(name, Identity.THINGS.any { name.startsWith(it) } && Identity.COLORS.any { name.endsWith(it) })
-            assertTrue(Protocol.ROOM_CODE.matches(Identity.randomRoomCode()))
-        }
+    fun errorLimit() {
+        fun limitOf(json: String) = (Protocol.parse("""{"t":"error","code":"too-long","message":"x"$json}""") as ServerMsg.Error).limit
+        assertEquals(4000, limitOf(""","limit":4000"""))
+        assertEquals(15, limitOf(""","limit":15.0"""))
+        assertNull(limitOf(""))
+        assertNull(limitOf(""","limit":null"""))
+        assertNull(limitOf(""","limit":0"""))
+        assertNull(limitOf(""","limit":-3"""))
+        assertNull(limitOf(""","limit":"8""""))
+        // message หายก็ยังอ่านได้ (แอปไม่ใช้ข้อความไทยของ server อยู่แล้ว)
+        assertEquals(ServerMsg.Error("rate-limited", "", null), Protocol.parse("""{"t":"error","code":"rate-limited"}"""))
+    }
+
+    @Test
+    fun roomCodes() {
+        repeat(50) { assertTrue(Protocol.ROOM_CODE.matches(Identity.randomRoomCode())) }
     }
 }

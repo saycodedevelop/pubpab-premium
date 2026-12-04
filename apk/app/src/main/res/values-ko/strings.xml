@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 한국어 (wording follows pubpab client/src/locales/ko.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">방 %1$s</string>
+    <string name="status_auto_room">자동 방 · 같은 Wi-Fi</string>
+    <string name="status_connecting">연결 중…</string>
+    <string name="status_offline">오프라인</string>
+    <string name="room">방</string>
+    <string name="edit_name">이름 변경</string>
+
+    <string name="retry">다시 시도</string>
+    <string name="go_auto_room">자동 방으로 이동</string>
+
+    <plurals name="peers_online">
+        <item quantity="other">기기 %1$d대 온라인</item>
+    </plurals>
+    <string name="peers_not_joined">아직 방에 들어가지 않았습니다</string>
+    <string name="peers_empty_auto">같은 Wi-Fi에 연결된 다른 기기에서 PubPab을 열면 서로 보입니다</string>
+    <string name="peers_empty_code">‘%1$s’ 버튼을 눌러 친구에게 방 코드를 보내고 같은 방에 들어오세요</string>
+
+    <string name="chat_empty_title">아직 메시지가 없습니다</string>
+    <string name="chat_empty_hint">메시지를 입력하거나 +를 눌러 파일을 보내세요</string>
+
+    <string name="file_not_in_app">이 파일은 더 이상 앱에 없습니다</string>
+    <plurals name="file_sending_to">
+        <item quantity="other">기기 %1$d대에 보내는 중</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="other">%1$d번 보냄 · 아직 받을 수 있음</item>
+    </plurals>
+    <string name="file_waiting">받기를 기다리는 중 · 앱을 열어 두세요</string>
+
+    <string name="file_from_web">웹에서 보냄 · 브라우저에서 받기</string>
+    <string name="file_not_receivable">앱에서 받을 수 없습니다</string>
+    <string name="open_website">웹사이트 열기</string>
+    <string name="file_tap_to_receive">눌러서 Wi-Fi로 받기</string>
+    <string name="file_sender_offline">보낸 사람이 오프라인이라 받을 수 없습니다</string>
+    <string name="file_saved">Download/PubPab에 저장됨</string>
+    <string name="file_receive_failed">받지 못했습니다</string>
+    <string name="file_receive">%1$s 받기</string>
+    <string name="file_retry">%1$s 다시 받기</string>
+    <string name="file_cancel_receive">%1$s 받기 취소</string>
+    <string name="file_open">%1$s 열기</string>
+
+    <string name="attach_files">파일 첨부</string>
+    <string name="message_placeholder">메시지를 입력하세요</string>
+    <string name="send_message">메시지 보내기</string>
+
+    <string name="room_current_code">지금 방 %1$s에 있습니다</string>
+    <string name="room_current_auto">지금 자동 방에 있습니다 — 같은 Wi-Fi/집 인터넷에 연결된 기기끼리 서로 보입니다</string>
+    <string name="room_code_label">6자리 방 코드</string>
+    <string name="room_join">이 방에 입장</string>
+    <string name="room_create">새 방 만들기</string>
+    <string name="room_share_link">친구에게 방 링크 보내기</string>
+    <string name="room_back_to_auto">자동 방으로 돌아가기</string>
+    <string name="room_open_in_browser">브라우저에서 이 방 열기 (웹에서 보낸 파일 받기)</string>
+    <string name="close">닫기</string>
+
+    <string name="name_title">다른 사람에게 보이는 이름</string>
+    <string name="name_random">무작위</string>
+    <string name="save">저장</string>
+    <string name="cancel">취소</string>
+
+    <string name="notice_not_connected">아직 연결되지 않았습니다 — 잠시 후 다시 시도하세요</string>
+    <plurals name="notice_share_pending">
+        <item quantity="other">방에 연결되면 파일 %1$d개를 보냅니다</item>
+    </plurals>
+    <string name="notice_no_wifi">먼저 Wi-Fi에 연결하세요 — 이 앱은 같은 Wi-Fi 안의 기기끼리 파일을 바로 보냅니다</string>
+    <string name="notice_share_unavailable">파일을 받을 수 있게 공유하지 못했습니다</string>
+    <string name="notice_read_failed">파일을 읽을 수 없습니다</string>
+    <string name="notice_send_failed">%1$s을(를) 보내지 못했습니다 — 아직 연결되지 않았습니다</string>
+    <string name="notice_no_app_to_open">이 파일을 열 수 있는 앱이 없습니다 — Download/PubPab 폴더에서 찾아보세요</string>
+    <string name="notice_no_browser">이 기기에 브라우저가 없습니다</string>
+
+    <string name="share_room_text">내 PubPab 방에 들어오세요: %1$s</string>
+    <string name="share_room_title">방 링크 보내기</string>
+
+    <string name="error_save_file">파일을 이 기기에 저장할 수 없습니다</string>
+    <string name="error_lan_interrupted">LAN 다운로드가 중간에 끊겼습니다</string>
+    <string name="error_lan_unreachable">LAN으로 보낸 사람에게 연결할 수 없습니다 — 같은 Wi-Fi에 있어야 합니다</string>
+
+    <string name="error_bad_request">잘못된 요청입니다</string>
+    <string name="error_rate_limited">너무 빨리 보내고 있습니다. 잠시 기다리세요</string>
+    <string name="error_room_full">방이 가득 찼습니다</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="other">방이 가득 찼습니다 (최대 %1$d명)</item>
+    </plurals>
+    <string name="error_too_long">메시지가 너무 깁니다</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="other">메시지는 %1$d자까지 쓸 수 있습니다</item>
+    </plurals>
+    <string name="error_not_ready">아직 연결 중입니다. 다시 시도하세요</string>
+    <string name="error_join_limited">새 코드 방에 너무 자주 들어갔습니다 — 잠시 기다린 후 다시 시도하세요</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="other">새 코드 방에 너무 자주 들어갔습니다 — 약 %1$d분 기다린 후 다시 시도하세요</item>
+    </plurals>
+    <string name="error_unknown">오류가 발생했습니다. 다시 시도하세요</string>
+
+    <string name="device_app">PubPab 앱</string>
+    <string name="file_untitled">파일</string>
+</resources>

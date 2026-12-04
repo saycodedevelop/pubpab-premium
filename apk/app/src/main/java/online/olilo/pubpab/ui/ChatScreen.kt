@@ -66,6 +66,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -82,7 +86,9 @@ import online.olilo.pubpab.Connection
 import online.olilo.pubpab.Identity
 import online.olilo.pubpab.Incoming
 import online.olilo.pubpab.Outgoing
+import online.olilo.pubpab.R
 import online.olilo.pubpab.TransferStatus
+import online.olilo.pubpab.UiText
 import online.olilo.pubpab.protocol.ChatMessage
 import online.olilo.pubpab.protocol.FileMessage
 import online.olilo.pubpab.protocol.Peer
@@ -116,11 +122,12 @@ fun ChatScreen(
     outgoing: Map<String, Outgoing>,
     draft: String,
     onDraft: (String) -> Unit,
-    notices: SharedFlow<String>,
+    notices: SharedFlow<UiText>,
     actions: ChatActions,
 ) {
     val snackbar = remember { SnackbarHostState() }
-    LaunchedEffect(notices) { notices.collect { snackbar.showSnackbar(it) } }
+    val resources = LocalContext.current.resources
+    LaunchedEffect(notices) { notices.collect { snackbar.showSnackbar(it.resolve(resources)) } }
     var dialog by rememberSaveable { mutableStateOf<Dialog?>(null) }
 
     Scaffold(
@@ -160,9 +167,10 @@ fun ChatScreen(
 @Composable
 private fun TopBar(state: ChatState, onRoom: () -> Unit, onName: () -> Unit) {
     val sub = when (state.connection) {
-        Connection.Online -> state.roomCode?.let { "ห้อง ${formatRoomCode(it)}" } ?: "ห้องอัตโนมัติ · Wi-Fi เดียวกัน"
-        Connection.Connecting -> "กำลังเชื่อมต่อ..."
-        Connection.Offline -> "ออฟไลน์"
+        Connection.Online -> state.roomCode?.let { stringResource(R.string.status_room, formatRoomCode(it)) }
+            ?: stringResource(R.string.status_auto_room)
+        Connection.Connecting -> stringResource(R.string.status_connecting)
+        Connection.Offline -> stringResource(R.string.status_offline)
     }
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
@@ -178,13 +186,13 @@ private fun TopBar(state: ChatState, onRoom: () -> Unit, onName: () -> Unit) {
                     Icon(PubPabIcons.Bolt, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(24.dp))
                 }
                 Column(Modifier.padding(start = 10.dp)) {
-                    Text("ปุ๊บปั๊บ", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(sub, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         },
         actions = {
-            TextButton(onClick = onRoom) { Text("ห้อง") }
+            TextButton(onClick = onRoom) { Text(stringResource(R.string.room)) }
             OutlinedButton(
                 onClick = onName,
                 contentPadding = PaddingValues(horizontal = 10.dp),
@@ -197,20 +205,20 @@ private fun TopBar(state: ChatState, onRoom: () -> Unit, onName: () -> Unit) {
                     modifier = Modifier.widthIn(max = 110.dp),
                     style = MaterialTheme.typography.labelLarge,
                 )
-                Icon(Icons.Default.Edit, "เปลี่ยนชื่อ", Modifier.padding(start = 4.dp).size(14.dp))
+                Icon(Icons.Default.Edit, stringResource(R.string.edit_name), Modifier.padding(start = 4.dp).size(14.dp))
             }
         },
     )
 }
 
 @Composable
-private fun FatalBanner(text: String, inCodeRoom: Boolean, actions: ChatActions) {
+private fun FatalBanner(text: UiText, inCodeRoom: Boolean, actions: ChatActions) {
     Surface(color = MaterialTheme.colorScheme.error.copy(alpha = 0.12f)) {
         Column(Modifier.fillMaxWidth().padding(12.dp)) {
-            Text(text, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+            Text(text.text(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-                OutlinedButton(onClick = actions::retry) { Text("ลองใหม่") }
-                if (inCodeRoom) TextButton(onClick = { actions.joinRoom(null) }) { Text("ไปห้องอัตโนมัติ") }
+                OutlinedButton(onClick = actions::retry) { Text(stringResource(R.string.retry)) }
+                if (inCodeRoom) TextButton(onClick = { actions.joinRoom(null) }) { Text(stringResource(R.string.go_auto_room)) }
             }
         }
     }
@@ -221,15 +229,16 @@ private fun PeerStrip(state: ChatState) {
     val others = state.peers.filter { it.id != state.you?.id }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Text(
-            if (state.connection == Connection.Online) "ออนไลน์ ${others.size + 1} เครื่อง" else "ยังไม่ได้เข้าห้อง",
+            if (state.connection == Connection.Online) pluralStringResource(R.plurals.peers_online, others.size + 1, others.size + 1)
+            else stringResource(R.string.peers_not_joined),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (others.isEmpty()) {
             if (state.connection == Connection.Online) {
                 Text(
-                    if (state.roomCode == null) "เปิด PubPab บนเครื่องอื่นที่ใช้ Wi-Fi เดียวกัน แล้วจะเห็นกันเอง"
-                    else "ส่งรหัสห้องให้เพื่อน (ปุ่ม \"ห้อง\") แล้วเข้าห้องเดียวกัน",
+                    if (state.roomCode == null) stringResource(R.string.peers_empty_auto)
+                    else stringResource(R.string.peers_empty_code, stringResource(R.string.room)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 2.dp),
@@ -266,7 +275,7 @@ private fun MessageList(
     if (state.messages.isEmpty()) {
         Box(modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
             Text(
-                "ยังไม่มีข้อความ\nพิมพ์คุย หรือกด + เพื่อส่งไฟล์",
+                stringResource(R.string.chat_empty_title) + "\n" + stringResource(R.string.chat_empty_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -374,27 +383,29 @@ private fun FileCard(
 
     if (mine) {
         when {
-            !actions.isShared(file.id) -> status = "ไฟล์ไม่อยู่ในแอปแล้ว"
+            !actions.isShared(file.id) -> status = stringResource(R.string.file_not_in_app)
             outgoing != null && outgoing.active > 0 -> {
-                status = "กำลังส่งให้ ${outgoing.active} เครื่อง${rate(outgoing.speed)}"
+                status = pluralStringResource(R.plurals.file_sending_to, outgoing.active, outgoing.active) + rate(outgoing.speed)
                 action = { CircularProgressIndicator(Modifier.padding(8.dp).size(22.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary) }
             }
-            outgoing != null && outgoing.completed > 0 -> status = "ส่งแล้ว ${outgoing.completed} ครั้ง · ยังรับได้"
-            else -> status = "รอคนกดรับ · เปิดแอปค้างไว้"
+            outgoing != null && outgoing.completed > 0 ->
+                status = pluralStringResource(R.plurals.file_sent_times, outgoing.completed, outgoing.completed)
+            else -> status = stringResource(R.string.file_waiting)
         }
     } else if (!message.receivableInApp) {
-        status = if (file.transport == "p2p") "ส่งจากเว็บ · รับในเบราว์เซอร์" else "รับในแอปไม่ได้"
-        if (file.transport == "p2p" && senderOnline) action = { TextButton(onClick = actions::openWeb) { Text("เปิดเว็บ") } }
+        status = stringResource(if (file.transport == "p2p") R.string.file_from_web else R.string.file_not_receivable)
+        if (file.transport == "p2p" && senderOnline) action = { TextButton(onClick = actions::openWeb) { Text(stringResource(R.string.open_website)) } }
     } else {
-        val receive: @Composable (String, ImageVector) -> Unit = { label, icon ->
-            FilledIconButton(onClick = { actions.receive(message) }) { Icon(icon, "$label ${file.name}") }
+        /** description = คำอ่านของปุ่มสำหรับ screen reader (มีชื่อไฟล์) */
+        val receive: @Composable (Int, ImageVector) -> Unit = { description, icon ->
+            FilledIconButton(onClick = { actions.receive(message) }) { Icon(icon, stringResource(description, file.name)) }
         }
         val cancel: @Composable () -> Unit = {
-            IconButton(onClick = { actions.cancel(file.id) }) { Icon(Icons.Default.Close, "ยกเลิกการรับ ${file.name}") }
+            IconButton(onClick = { actions.cancel(file.id) }) { Icon(Icons.Default.Close, stringResource(R.string.file_cancel_receive, file.name)) }
         }
         when (incoming?.status) {
             TransferStatus.Connecting -> {
-                status = "กำลังเชื่อมต่อ..."
+                status = stringResource(R.string.status_connecting)
                 indeterminate = true
                 action = cancel
             }
@@ -406,21 +417,27 @@ private fun FileCard(
                 action = cancel
             }
             TransferStatus.Done -> {
-                status = "บันทึกใน Download/PubPab แล้ว${rate(incoming.speed)}"
+                status = stringResource(R.string.file_saved) + rate(incoming.speed)
                 val uri = incoming.uri
-                if (uri != null) action = { FilledTonalIconButton(onClick = { actions.open(uri, file.mime) }) { Icon(PubPabIcons.Open, "เปิด ${file.name}") } }
+                if (uri != null) {
+                    action = {
+                        FilledTonalIconButton(onClick = { actions.open(uri, file.mime) }) {
+                            Icon(PubPabIcons.Open, stringResource(R.string.file_open, file.name))
+                        }
+                    }
+                }
             }
             TransferStatus.Failed -> {
-                status = incoming.error ?: "รับไม่สำเร็จ"
+                status = incoming.error?.text() ?: stringResource(R.string.file_receive_failed)
                 error = true
-                if (senderOnline) action = { receive("ลองใหม่", Icons.Default.Refresh) }
+                if (senderOnline) action = { receive(R.string.file_retry, Icons.Default.Refresh) }
             }
             TransferStatus.Canceled, null -> {
                 if (senderOnline) {
-                    status = "แตะเพื่อรับผ่าน Wi-Fi"
-                    action = { receive("รับไฟล์", PubPabIcons.Download) }
+                    status = stringResource(R.string.file_tap_to_receive)
+                    action = { receive(R.string.file_receive, PubPabIcons.Download) }
                 } else {
-                    status = "คนส่งออฟไลน์แล้ว รับไม่ได้"
+                    status = stringResource(R.string.file_sender_offline)
                 }
             }
         }
@@ -460,11 +477,11 @@ private fun FileCard(
 @Composable
 private fun InputBar(text: String, onText: (String) -> Unit, online: Boolean, onSend: () -> Unit, onAttach: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.Bottom) {
-        IconButton(onClick = onAttach) { Icon(PubPabIcons.Attach, "แนบไฟล์") }
+        IconButton(onClick = onAttach) { Icon(PubPabIcons.Attach, stringResource(R.string.attach_files)) }
         TextField(
             value = text,
             onValueChange = onText,
-            placeholder = { Text("พิมพ์ข้อความ") },
+            placeholder = { Text(stringResource(R.string.message_placeholder)) },
             modifier = Modifier.weight(1f),
             shape = RoundedCornerShape(24.dp),
             maxLines = 5,
@@ -479,7 +496,7 @@ private fun InputBar(text: String, onText: (String) -> Unit, online: Boolean, on
         )
         Spacer(Modifier.width(6.dp))
         FilledIconButton(onClick = onSend, enabled = online && text.isNotBlank(), modifier = Modifier.padding(bottom = 4.dp)) {
-            Icon(Icons.AutoMirrored.Filled.Send, "ส่งข้อความ")
+            Icon(Icons.AutoMirrored.Filled.Send, stringResource(R.string.send_message))
         }
     }
 }
@@ -490,51 +507,63 @@ private fun RoomDialog(current: String?, actions: ChatActions, onClose: () -> Un
     val go = { c: String? -> actions.joinRoom(c); onClose() }
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text("ห้อง") },
+        title = { Text(stringResource(R.string.room)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    current?.let { "ตอนนี้อยู่ห้อง ${formatRoomCode(it)}" }
-                        ?: "ตอนนี้อยู่ห้องอัตโนมัติ — เครื่องที่ใช้ Wi-Fi/เน็ตบ้านเดียวกันจะเห็นกันเอง",
+                    current?.let { stringResource(R.string.room_current_code, formatRoomCode(it)) }
+                        ?: stringResource(R.string.room_current_auto),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 OutlinedTextField(
                     value = code,
                     onValueChange = { code = it.filter(Char::isDigit).take(6) },
-                    label = { Text("รหัสห้อง 6 หลัก") },
+                    label = { Text(stringResource(R.string.room_code_label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Button(onClick = { go(code) }, enabled = code.length == 6, modifier = Modifier.fillMaxWidth()) { Text("เข้าห้องนี้") }
-                OutlinedButton(onClick = { go(Identity.randomRoomCode()) }, modifier = Modifier.fillMaxWidth()) { Text("สร้างห้องใหม่") }
+                Button(onClick = { go(code) }, enabled = code.length == 6, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.room_join)) }
+                OutlinedButton(onClick = { go(Identity.randomRoomCode()) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.room_create)) }
                 if (current != null) {
-                    OutlinedButton(onClick = { actions.shareRoomLink(); onClose() }, modifier = Modifier.fillMaxWidth()) { Text("ส่งลิงก์ห้องให้เพื่อน") }
-                    TextButton(onClick = { go(null) }, modifier = Modifier.fillMaxWidth()) { Text("กลับห้องอัตโนมัติ") }
+                    OutlinedButton(onClick = { actions.shareRoomLink(); onClose() }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.room_share_link))
+                    }
+                    TextButton(onClick = { go(null) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.room_back_to_auto)) }
                 }
-                TextButton(onClick = { actions.openWeb(); onClose() }, modifier = Modifier.fillMaxWidth()) { Text("เปิดห้องนี้ในเบราว์เซอร์ (รับไฟล์จากเว็บ)") }
+                TextButton(onClick = { actions.openWeb(); onClose() }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.room_open_in_browser))
+                }
             }
         },
-        confirmButton = { TextButton(onClick = onClose) { Text("ปิด") } },
+        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
     )
 }
 
 @Composable
 private fun NameDialog(current: String, maxLength: Int, onSave: (String) -> Unit, onClose: () -> Unit) {
     var name by rememberSaveable { mutableStateOf(current) }
+    val locale = LocalConfiguration.current.locales[0]
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text("ชื่อที่คนอื่นเห็น") },
+        title = { Text(stringResource(R.string.name_title)) },
         text = {
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(maxLength) },
                 singleLine = true,
-                trailingIcon = { TextButton(onClick = { name = Identity.randomName() }) { Text("สุ่ม") } },
+                trailingIcon = { TextButton(onClick = { name = Identity.randomName(locale) }) { Text(stringResource(R.string.name_random)) } },
                 modifier = Modifier.fillMaxWidth(),
             )
         },
-        confirmButton = { TextButton(onClick = { onSave(name); onClose() }, enabled = name.isNotBlank()) { Text("บันทึก") } },
-        dismissButton = { TextButton(onClick = onClose) { Text("ยกเลิก") } },
+        confirmButton = { TextButton(onClick = { onSave(name); onClose() }, enabled = name.isNotBlank()) { Text(stringResource(R.string.save)) } },
+        dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+/** แปลง [UiText] ตามภาษาปัจจุบัน (อ่าน LocalConfiguration ให้วาดใหม่เมื่อเปลี่ยนภาษา เหมือน stringResource) */
+@Composable
+private fun UiText.text(): String {
+    LocalConfiguration.current
+    return resolve(LocalContext.current.resources)
 }

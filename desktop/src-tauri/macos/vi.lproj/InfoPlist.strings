@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา vi (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "PubPab gửi và nhận tệp trực tiếp với các thiết bị khác trong cùng Wi-Fi.";
+"NSDownloadsFolderUsageDescription" = "PubPab lưu các tệp bạn nhận được vào thư mục Downloads/PubPab.";
+"NSDesktopFolderUsageDescription" = "PubPab mở các tệp bạn chọn gửi để các thiết bị khác trong cùng Wi-Fi tải xuống.";
+"NSDocumentsFolderUsageDescription" = "PubPab mở các tệp bạn chọn gửi để các thiết bị khác trong cùng Wi-Fi tải xuống.";

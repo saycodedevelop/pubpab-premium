@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Русский (wording follows pubpab client/src/locales/ru.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">Комната %1$s</string>
+    <string name="status_auto_room">Автокомната · та же сеть Wi-Fi</string>
+    <string name="status_connecting">Подключение…</string>
+    <string name="status_offline">Не в сети</string>
+    <string name="room">Комната</string>
+    <string name="edit_name">Изменить имя</string>
+
+    <string name="retry">Повторить</string>
+    <string name="go_auto_room">Перейти в автокомнату</string>
+
+    <plurals name="peers_online">
+        <item quantity="one">В сети: %1$d устройство</item>
+        <item quantity="few">В сети: %1$d устройства</item>
+        <item quantity="many">В сети: %1$d устройств</item>
+        <item quantity="other">В сети: %1$d устройства</item>
+    </plurals>
+    <string name="peers_not_joined">Вы ещё не в комнате</string>
+    <string name="peers_empty_auto">Откройте PubPab на другом устройстве в той же сети Wi-Fi — и вы увидите друг друга</string>
+    <string name="peers_empty_code">Отправьте другу код комнаты (кнопка «%1$s») и войдите в ту же комнату</string>
+
+    <string name="chat_empty_title">Сообщений пока нет</string>
+    <string name="chat_empty_hint">Напишите сообщение или нажмите +, чтобы отправить файлы</string>
+
+    <string name="file_not_in_app">Этого файла больше нет в приложении</string>
+    <plurals name="file_sending_to">
+        <item quantity="one">Отправка на %1$d устройство</item>
+        <item quantity="few">Отправка на %1$d устройства</item>
+        <item quantity="many">Отправка на %1$d устройств</item>
+        <item quantity="other">Отправка на %1$d устройства</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="one">Отправлено %1$d раз · ещё доступно</item>
+        <item quantity="few">Отправлено %1$d раза · ещё доступно</item>
+        <item quantity="many">Отправлено %1$d раз · ещё доступно</item>
+        <item quantity="other">Отправлено %1$d раза · ещё доступно</item>
+    </plurals>
+    <string name="file_waiting">Ждём получателя · не закрывайте приложение</string>
+
+    <string name="file_from_web">С сайта · получить в браузере</string>
+    <string name="file_not_receivable">Нельзя получить в приложении</string>
+    <string name="open_website">Открыть сайт</string>
+    <string name="file_tap_to_receive">Нажмите, чтобы получить по Wi-Fi</string>
+    <string name="file_sender_offline">Отправитель не в сети</string>
+    <string name="file_saved">Сохранено в Download/PubPab</string>
+    <string name="file_receive_failed">Не удалось получить</string>
+    <string name="file_receive">Получить %1$s</string>
+    <string name="file_retry">Получить %1$s ещё раз</string>
+    <string name="file_cancel_receive">Отменить получение %1$s</string>
+    <string name="file_open">Открыть %1$s</string>
+
+    <string name="attach_files">Прикрепить файлы</string>
+    <string name="message_placeholder">Напишите сообщение</string>
+    <string name="send_message">Отправить сообщение</string>
+
+    <string name="room_current_code">Вы в комнате %1$s</string>
+    <string name="room_current_auto">Вы в автокомнате — устройства в одной сети (Wi-Fi или домашний интернет) видят друг друга</string>
+    <string name="room_code_label">6-значный код комнаты</string>
+    <string name="room_join">Войти в эту комнату</string>
+    <string name="room_create">Создать новую комнату</string>
+    <string name="room_share_link">Отправить ссылку на комнату друзьям</string>
+    <string name="room_back_to_auto">Вернуться в автокомнату</string>
+    <string name="room_open_in_browser">Открыть эту комнату в браузере (чтобы получать файлы с сайта)</string>
+    <string name="close">Закрыть</string>
+
+    <string name="name_title">Ваше имя для других</string>
+    <string name="name_random">Случайное</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+
+    <string name="notice_not_connected">Ещё нет соединения — подождите немного и попробуйте снова</string>
+    <plurals name="notice_share_pending">
+        <item quantity="one">Отправим %1$d файл, когда подключимся к комнате</item>
+        <item quantity="few">Отправим %1$d файла, когда подключимся к комнате</item>
+        <item quantity="many">Отправим %1$d файлов, когда подключимся к комнате</item>
+        <item quantity="other">Отправим %1$d файла, когда подключимся к комнате</item>
+    </plurals>
+    <string name="notice_no_wifi">Сначала подключитесь к Wi-Fi — приложение отправляет файлы напрямую между устройствами в одной сети Wi-Fi</string>
+    <string name="notice_share_unavailable">Не удалось сделать файлы доступными для скачивания</string>
+    <string name="notice_read_failed">Не удалось прочитать файл</string>
+    <string name="notice_send_failed">Не удалось отправить «%1$s» — ещё нет соединения</string>
+    <string name="notice_no_app_to_open">Нет приложения, которое может открыть этот файл — найдите его в папке Download/PubPab</string>
+    <string name="notice_no_browser">На устройстве нет браузера</string>
+
+    <string name="share_room_text">Заходи в мою комнату PubPab: %1$s</string>
+    <string name="share_room_title">Отправить ссылку на комнату</string>
+
+    <string name="error_save_file">Не удалось сохранить файл на устройстве</string>
+    <string name="error_lan_interrupted">Загрузка по локальной сети прервалась</string>
+    <string name="error_lan_unreachable">Не удалось связаться с отправителем по локальной сети — нужно быть в одной сети Wi-Fi</string>
+
+    <string name="error_bad_request">Неверный запрос</string>
+    <string name="error_rate_limited">Слишком быстро — подождите немного</string>
+    <string name="error_room_full">Комната заполнена</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="one">Комната заполнена (максимум %1$d чел.)</item>
+        <item quantity="few">Комната заполнена (максимум %1$d чел.)</item>
+        <item quantity="many">Комната заполнена (максимум %1$d чел.)</item>
+        <item quantity="other">Комната заполнена (максимум %1$d чел.)</item>
+    </plurals>
+    <string name="error_too_long">Сообщение слишком длинное</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="one">Сообщение — не больше %1$d символа</item>
+        <item quantity="few">Сообщение — не больше %1$d символов</item>
+        <item quantity="many">Сообщение — не больше %1$d символов</item>
+        <item quantity="other">Сообщение — не больше %1$d символа</item>
+    </plurals>
+    <string name="error_not_ready">Соединение ещё устанавливается — попробуйте снова</string>
+    <string name="error_join_limited">Слишком часто входите в новые комнаты — подождите немного и попробуйте снова</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="one">Слишком часто входите в новые комнаты — подождите около %1$d минуты и попробуйте снова</item>
+        <item quantity="few">Слишком часто входите в новые комнаты — подождите около %1$d минут и попробуйте снова</item>
+        <item quantity="many">Слишком часто входите в новые комнаты — подождите около %1$d минут и попробуйте снова</item>
+        <item quantity="other">Слишком часто входите в новые комнаты — подождите около %1$d минуты и попробуйте снова</item>
+    </plurals>
+    <string name="error_unknown">Что-то пошло не так — попробуйте снова</string>
+
+    <string name="device_app">Приложение PubPab</string>
+    <string name="file_untitled">файл</string>
+</resources>

@@ -66,6 +66,14 @@ jobs:
           fi
           codesign --verify --deep --strict --verbose=2 target/release/bundle/macos/PubPab.app
           /usr/libexec/PlistBuddy -c 'Print :NSLocalNetworkUsageDescription' target/release/bundle/macos/PubPab.app/Contents/Info.plist
+          # ข้อความขออนุญาตแปลครบ 15 ภาษา และ macOS อ่านไฟล์ได้
+          strings=(target/release/bundle/macos/PubPab.app/Contents/Resources/*.lproj/InfoPlist.strings)
+          if [ "${#strings[@]}" -ne 15 ]; then
+            echo "Expected 15 InfoPlist.strings, found ${#strings[@]}" >&2
+            exit 1
+          fi
+          plutil -lint "${strings[@]}"
+          plutil -p target/release/bundle/macos/PubPab.app/Contents/Resources/th.lproj/InfoPlist.strings
           lipo -archs target/release/bundle/macos/PubPab.app/Contents/MacOS/pubpab
           mkdir -p release
           cp -- "${images[0]}" release/

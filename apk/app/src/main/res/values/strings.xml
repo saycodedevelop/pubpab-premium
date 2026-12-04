@@ -1,4 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  English = default (used for every language without its own values-xx folder).
+  Thai (values-th) is the original wording; every other language must have every string here.
+  Wording follows the web app (repo pubpab, client/src/locales/*.ts): "web: x.y" marks the matching key there.
+  Format args are positional (%1$s, %1$d). Escape apostrophes as \'.
+-->
 <resources>
-    <string name="app_name">ปุ๊บปั๊บ</string>
+    <!-- web: appName (launcher label + top bar) -->
+    <string name="app_name">PubPab</string>
+
+    <!-- Top bar -->
+    <!-- subtitle while in a code room; %1$s = room code like "123 456" -->
+    <string name="status_room">Room %1$s</string>
+    <string name="status_auto_room">Automatic room · same Wi-Fi</string>
+    <!-- web: status.connecting -->
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_offline">Offline</string>
+    <!-- top bar button + room dialog title -->
+    <string name="room">Room</string>
+    <!-- web: header.editName -->
+    <string name="edit_name">Change name</string>
+
+    <!-- Banner when the room can't be joined (room full / joined code rooms too often) -->
+    <!-- web: status.retry -->
+    <string name="retry">Try again</string>
+    <!-- web: status.goAutoRoom -->
+    <string name="go_auto_room">Go to the automatic room</string>
+
+    <!-- Who is in the room -->
+    <!-- web: peers.online -->
+    <plurals name="peers_online">
+        <item quantity="one">%1$d device online</item>
+        <item quantity="other">%1$d devices online</item>
+    </plurals>
+    <string name="peers_not_joined">Not in a room yet</string>
+    <string name="peers_empty_auto">Open PubPab on another device on the same Wi-Fi and you\'ll see each other</string>
+    <!-- %1$s = label of the "Room" button (string "room") -->
+    <string name="peers_empty_code">Send the room code to a friend (the “%1$s” button) and join the same room</string>
+
+    <!-- Empty chat (shown as two lines) -->
+    <!-- web: chat.emptyTitle -->
+    <string name="chat_empty_title">No messages yet</string>
+    <string name="chat_empty_hint">Type to chat, or tap + to send files</string>
+
+    <!-- File card: a file I shared -->
+    <!-- like web chat.notInPage: the app was reopened, so this file is no longer shared -->
+    <string name="file_not_in_app">This file is no longer in the app</string>
+    <!-- web: chat.sendingTo -->
+    <plurals name="file_sending_to">
+        <item quantity="one">Sending to %1$d device</item>
+        <item quantity="other">Sending to %1$d devices</item>
+    </plurals>
+    <!-- web: chat.sentTimes -->
+    <plurals name="file_sent_times">
+        <item quantity="one">Sent once · still available</item>
+        <item quantity="other">Sent %1$d times · still available</item>
+    </plurals>
+    <!-- web: chat.waitingKeepApp -->
+    <string name="file_waiting">Waiting for someone to accept · keep the app open</string>
+
+    <!-- File card: a file from someone else -->
+    <!-- sent from a web browser (WebRTC): the app can't receive it -->
+    <string name="file_from_web">From the website · receive in a browser</string>
+    <string name="file_not_receivable">Can\'t receive in the app</string>
+    <string name="open_website">Open website</string>
+    <string name="file_tap_to_receive">Tap to receive over Wi-Fi</string>
+    <!-- web: chat.senderOffline -->
+    <string name="file_sender_offline">The sender is offline</string>
+    <!-- Download/PubPab is the folder name on the device, keep it as is -->
+    <string name="file_saved">Saved to Download/PubPab</string>
+    <!-- web: chat.receiveFailed -->
+    <string name="file_receive_failed">Couldn\'t receive</string>
+    <!-- button descriptions for screen readers; %1$s = file name -->
+    <!-- web: chat.receiveFile -->
+    <string name="file_receive">Receive %1$s</string>
+    <!-- web: chat.retryFile -->
+    <string name="file_retry">Try receiving %1$s again</string>
+    <string name="file_cancel_receive">Cancel receiving %1$s</string>
+    <string name="file_open">Open %1$s</string>
+
+    <!-- Message input -->
+    <!-- web: composer.attach -->
+    <string name="attach_files">Attach files</string>
+    <string name="message_placeholder">Type a message</string>
+    <!-- web: composer.sendMessage -->
+    <string name="send_message">Send message</string>
+
+    <!-- Room dialog -->
+    <!-- %1$s = room code like "123 456" -->
+    <string name="room_current_code">You\'re in room %1$s</string>
+    <string name="room_current_auto">You\'re in the automatic room — devices on the same Wi-Fi or home internet see each other</string>
+    <!-- web: invite.codeLabel -->
+    <string name="room_code_label">6-digit room code</string>
+    <string name="room_join">Join this room</string>
+    <string name="room_create">Create a new room</string>
+    <string name="room_share_link">Send the room link to friends</string>
+    <string name="room_back_to_auto">Back to the automatic room</string>
+    <string name="room_open_in_browser">Open this room in a browser (to receive files from the website)</string>
+    <!-- web: chat.close -->
+    <string name="close">Close</string>
+
+    <!-- Name dialog -->
+    <!-- web: name.title -->
+    <string name="name_title">Your name</string>
+    <!-- short button inside the name field that picks a random name -->
+    <string name="name_random">Random</string>
+    <!-- web: name.save -->
+    <string name="save">Save</string>
+    <!-- web: chat.cancel -->
+    <string name="cancel">Cancel</string>
+
+    <!-- Short notices (snackbar) -->
+    <!-- web: toast.notConnected -->
+    <string name="notice_not_connected">Not connected yet — wait a moment and try again</string>
+    <plurals name="notice_share_pending">
+        <item quantity="one">Will send %1$d file once connected to the room</item>
+        <item quantity="other">Will send %1$d files once connected to the room</item>
+    </plurals>
+    <string name="notice_no_wifi">Connect to Wi-Fi first — the app sends files directly between devices on the same Wi-Fi</string>
+    <string name="notice_share_unavailable">Couldn\'t make files available for download</string>
+    <!-- web: native.read-file -->
+    <string name="notice_read_failed">Couldn\'t read the file</string>
+    <!-- %1$s = file name -->
+    <string name="notice_send_failed">Couldn\'t send %1$s — not connected yet</string>
+    <string name="notice_no_app_to_open">No app can open this file — find it in the Download/PubPab folder</string>
+    <string name="notice_no_browser">No browser on this device</string>
+
+    <!-- Sharing the room link to another app; %1$s = link -->
+    <string name="share_room_text">Join my PubPab room: %1$s</string>
+    <!-- title of the system share sheet -->
+    <string name="share_room_title">Send room link</string>
+
+    <!-- Why receiving a file failed (shown in the file card) -->
+    <!-- web: native.save-file -->
+    <string name="error_save_file">Couldn\'t save the file to this device</string>
+    <!-- web: transfer.lanInterrupted -->
+    <string name="error_lan_interrupted">The LAN download was interrupted</string>
+    <!-- first half of web native.lan-unreachable -->
+    <string name="error_lan_unreachable">Couldn\'t reach the sender over LAN — you need to be on the same Wi-Fi</string>
+
+    <!-- Errors from the chat server, by code (web: serverError.*) -->
+    <!-- web: serverError.bad-request -->
+    <string name="error_bad_request">Invalid request</string>
+    <!-- web: serverError.rate-limited -->
+    <string name="error_rate_limited">Sending too fast — wait a moment</string>
+    <!-- web: serverError.room-full (no limit) -->
+    <string name="error_room_full">The room is full</string>
+    <!-- web: serverError.room-full; %1$d = max people in a room -->
+    <plurals name="error_room_full_limit">
+        <item quantity="one">The room is full (max %1$d person)</item>
+        <item quantity="other">The room is full (max %1$d people)</item>
+    </plurals>
+    <!-- web: serverError.too-long (no limit) -->
+    <string name="error_too_long">The message is too long</string>
+    <!-- web: serverError.too-long; %1$d = max characters (also shown before sending a message that is too long) -->
+    <plurals name="error_too_long_limit">
+        <item quantity="one">Messages can be at most %1$d character</item>
+        <item quantity="other">Messages can be at most %1$d characters</item>
+    </plurals>
+    <!-- web: serverError.not-ready -->
+    <string name="error_not_ready">Still connecting — try again</string>
+    <!-- web: serverError.join-limited (no limit) -->
+    <string name="error_join_limited">Joining new code rooms too often — wait a moment and try again</string>
+    <!-- web: serverError.join-limited; %1$d = minutes to wait -->
+    <plurals name="error_join_limited_limit">
+        <item quantity="one">Joining new code rooms too often — wait about %1$d minute and try again</item>
+        <item quantity="other">Joining new code rooms too often — wait about %1$d minutes and try again</item>
+    </plurals>
+    <!-- error code this app version doesn't know -->
+    <string name="error_unknown">Something went wrong — try again</string>
+
+    <!-- Sent to others in the room -->
+    <!-- web: device.app; shown to others next to this device -->
+    <string name="device_app">PubPab app</string>
+    <!-- name for a shared file whose real name can't be read -->
+    <string name="file_untitled">file</string>
 </resources>

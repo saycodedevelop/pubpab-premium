@@ -6,7 +6,13 @@
       "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
       "nsis": {
         "installMode": "currentUser",
-        "startMenuFolder": "PubPab"
+        "startMenuFolder": "PubPab",
+        "languages": ["English", "Thai", "SimpChinese", "TradChinese", "Japanese", "Korean", "Vietnamese", "Indonesian", "Spanish", "French", "German", "PortugueseBR", "Russian", "Arabic"],
+        "customLanguageFiles": {
+          "Thai": "./windows/Thai.nsh",
+          "Indonesian": "./windows/Indonesian.nsh"
+        },
+        "displayLanguageSelector": false
       }
     }
   }

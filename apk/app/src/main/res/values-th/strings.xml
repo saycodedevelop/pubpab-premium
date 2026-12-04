@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ภาษาไทย = ต้นฉบับ (คำอธิบายแต่ละข้อความอยู่ใน values/strings.xml) -->
+<resources>
+    <string name="app_name">ปุ๊บปั๊บ</string>
+
+    <string name="status_room">ห้อง %1$s</string>
+    <string name="status_auto_room">ห้องอัตโนมัติ · Wi-Fi เดียวกัน</string>
+    <string name="status_connecting">กำลังเชื่อมต่อ…</string>
+    <string name="status_offline">ออฟไลน์</string>
+    <string name="room">ห้อง</string>
+    <string name="edit_name">เปลี่ยนชื่อ</string>
+
+    <string name="retry">ลองใหม่</string>
+    <string name="go_auto_room">ไปห้องอัตโนมัติ</string>
+
+    <plurals name="peers_online">
+        <item quantity="other">ออนไลน์ %1$d เครื่อง</item>
+    </plurals>
+    <string name="peers_not_joined">ยังไม่ได้เข้าห้อง</string>
+    <string name="peers_empty_auto">เปิด PubPab บนเครื่องอื่นที่ใช้ Wi-Fi เดียวกัน แล้วจะเห็นกันเอง</string>
+    <string name="peers_empty_code">ส่งรหัสห้องให้เพื่อน (ปุ่ม \"%1$s\") แล้วเข้าห้องเดียวกัน</string>
+
+    <string name="chat_empty_title">ยังไม่มีข้อความ</string>
+    <string name="chat_empty_hint">พิมพ์คุย หรือกด + เพื่อส่งไฟล์</string>
+
+    <string name="file_not_in_app">ไฟล์ไม่อยู่ในแอปแล้ว</string>
+    <plurals name="file_sending_to">
+        <item quantity="other">กำลังส่งให้ %1$d เครื่อง</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="other">ส่งแล้ว %1$d ครั้ง · ยังรับได้</item>
+    </plurals>
+    <string name="file_waiting">รอคนกดรับ · เปิดแอปค้างไว้</string>
+
+    <string name="file_from_web">ส่งจากเว็บ · รับในเบราว์เซอร์</string>
+    <string name="file_not_receivable">รับในแอปไม่ได้</string>
+    <string name="open_website">เปิดเว็บ</string>
+    <string name="file_tap_to_receive">แตะเพื่อรับผ่าน Wi-Fi</string>
+    <string name="file_sender_offline">คนส่งออฟไลน์แล้ว รับไม่ได้</string>
+    <string name="file_saved">บันทึกใน Download/PubPab แล้ว</string>
+    <string name="file_receive_failed">รับไม่สำเร็จ</string>
+    <string name="file_receive">รับไฟล์ %1$s</string>
+    <string name="file_retry">ลองรับ %1$s ใหม่</string>
+    <string name="file_cancel_receive">ยกเลิกการรับ %1$s</string>
+    <string name="file_open">เปิด %1$s</string>
+
+    <string name="attach_files">แนบไฟล์</string>
+    <string name="message_placeholder">พิมพ์ข้อความ</string>
+    <string name="send_message">ส่งข้อความ</string>
+
+    <string name="room_current_code">ตอนนี้อยู่ห้อง %1$s</string>
+    <string name="room_current_auto">ตอนนี้อยู่ห้องอัตโนมัติ — เครื่องที่ใช้ Wi-Fi/เน็ตบ้านเดียวกันจะเห็นกันเอง</string>
+    <string name="room_code_label">รหัสห้อง 6 หลัก</string>
+    <string name="room_join">เข้าห้องนี้</string>
+    <string name="room_create">สร้างห้องใหม่</string>
+    <string name="room_share_link">ส่งลิงก์ห้องให้เพื่อน</string>
+    <string name="room_back_to_auto">กลับห้องอัตโนมัติ</string>
+    <string name="room_open_in_browser">เปิดห้องนี้ในเบราว์เซอร์ (รับไฟล์จากเว็บ)</string>
+    <string name="close">ปิด</string>
+
+    <string name="name_title">ชื่อที่คนอื่นเห็น</string>
+    <string name="name_random">สุ่ม</string>
+    <string name="save">บันทึก</string>
+    <string name="cancel">ยกเลิก</string>
+
+    <string name="notice_not_connected">ยังไม่ได้เชื่อมต่อ ลองใหม่อีกที</string>
+    <plurals name="notice_share_pending">
+        <item quantity="other">จะส่ง %1$d ไฟล์เมื่อเชื่อมต่อห้องแล้ว</item>
+    </plurals>
+    <string name="notice_no_wifi">ต่อ Wi-Fi ก่อนนะ — แอปส่งไฟล์ตรงถึงกันในวง Wi-Fi</string>
+    <string name="notice_share_unavailable">เปิดให้โหลดไฟล์ไม่ได้</string>
+    <string name="notice_read_failed">อ่านไฟล์ไม่ได้</string>
+    <string name="notice_send_failed">ส่ง %1$s ไม่สำเร็จ — ยังไม่ได้เชื่อมต่อ</string>
+    <string name="notice_no_app_to_open">ไม่มีแอปที่เปิดไฟล์นี้ได้ — ดูได้ในโฟลเดอร์ Download/PubPab</string>
+    <string name="notice_no_browser">ไม่มีเบราว์เซอร์ในเครื่อง</string>
+
+    <string name="share_room_text">เข้าห้อง PubPab ด้วยกัน: %1$s</string>
+    <string name="share_room_title">ส่งลิงก์ห้อง</string>
+
+    <string name="error_save_file">บันทึกไฟล์ลงเครื่องไม่ได้</string>
+    <string name="error_lan_interrupted">การโหลดผ่าน LAN ขาดกลางทาง</string>
+    <string name="error_lan_unreachable">ต่อเครื่องคนส่งผ่าน LAN ไม่ได้ — ต้องอยู่ Wi-Fi เดียวกัน</string>
+
+    <string name="error_bad_request">ข้อมูลที่ส่งไม่ถูกต้อง</string>
+    <string name="error_rate_limited">ส่งเร็วเกินไป รอสักครู่</string>
+    <string name="error_room_full">ห้องเต็มแล้ว</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="other">ห้องเต็มแล้ว (สูงสุด %1$d คน)</item>
+    </plurals>
+    <string name="error_too_long">ข้อความยาวเกินไป</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="other">ข้อความยาวเกิน %1$d ตัวอักษร</item>
+    </plurals>
+    <string name="error_not_ready">ยังเชื่อมต่อไม่เสร็จ ลองใหม่อีกครั้ง</string>
+    <string name="error_join_limited">เข้าห้องรหัสใหม่บ่อยเกินไป — รอสักครู่แล้วลองใหม่</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="other">เข้าห้องรหัสใหม่บ่อยเกินไป — รอประมาณ %1$d นาทีแล้วลองใหม่</item>
+    </plurals>
+    <string name="error_unknown">เกิดข้อผิดพลาด ลองใหม่อีกครั้ง</string>
+
+    <string name="device_app">แอป PubPab</string>
+    <string name="file_untitled">ไฟล์</string>
+</resources>

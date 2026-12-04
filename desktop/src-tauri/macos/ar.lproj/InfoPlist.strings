@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา ar (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "يرسل PubPab الملفات ويستلمها مباشرة مع الأجهزة الأخرى على شبكة Wi-Fi نفسها.";
+"NSDownloadsFolderUsageDescription" = "يحفظ PubPab الملفات التي تستلمها في مجلد التنزيلات/PubPab.";
+"NSDesktopFolderUsageDescription" = "يفتح PubPab الملفات التي تختار إرسالها لتتمكن الأجهزة الأخرى على شبكة Wi-Fi نفسها من تنزيلها.";
+"NSDocumentsFolderUsageDescription" = "يفتح PubPab الملفات التي تختار إرسالها لتتمكن الأجهزة الأخرى على شبكة Wi-Fi نفسها من تنزيلها.";

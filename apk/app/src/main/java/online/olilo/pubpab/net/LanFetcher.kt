@@ -19,7 +19,8 @@ import java.net.Inet4Address
 import java.net.NetworkInterface
 import java.util.concurrent.TimeUnit
 
-class LanUnreachable : IOException("ต่อเครื่องคนส่งผ่าน LAN ไม่ได้ — ต้องอยู่ Wi-Fi เดียวกัน")
+/** ต่อเครื่องคนส่งไม่ได้สักลิงก์ (ข้อความที่ผู้ใช้เห็นอยู่ใน R.string.error_lan_unreachable) */
+class LanUnreachable : IOException("sender unreachable over LAN")
 
 /** โหลดไฟล์จากแอป PubPab เครื่องอื่นในวง LAN */
 class LanFetcher(base: OkHttpClient) {
@@ -52,11 +53,11 @@ class LanFetcher(base: OkHttpClient) {
                         val n = runInterruptible { input.read(buf) }
                         if (n < 0) break
                         total += n
-                        if (total > size) throw IOException("ได้ข้อมูลเกินขนาดไฟล์")
+                        if (total > size) throw IOException("received more than $size bytes")
                         out.write(buf, 0, n)
                         onProgress(total)
                     }
-                    if (total != size) throw IOException("การโหลดผ่าน LAN ขาดกลางทาง")
+                    if (total != size) throw IOException("LAN download ended at $total of $size bytes")
                 }
             }
         }

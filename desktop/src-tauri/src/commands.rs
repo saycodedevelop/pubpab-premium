@@ -1,8 +1,9 @@
 //! คำสั่งที่หน้าเว็บ PubPab เรียกได้ (ฝั่งเว็บ: `client/src/lib/native.ts` ใน repo pubpab)
 //!
 //! ทุกคำสั่งต้องอยู่ใน `build.rs` และ capability ของเว็บ (`capabilities/web.json`) ด้วย
-//! error เป็นข้อความภาษาไทยที่หน้าเว็บแสดงได้เลย
+//! error ส่งเป็น code ให้หน้าเว็บแปลเป็นภาษาที่ผู้ใช้เลือก (ดู `error.rs`)
 
+use crate::error::AppError;
 use crate::files::{self, PART_SUFFIX};
 use pubpab_lan::{self as lan, Cancel, LanServer, PathSource, ServeEvent, ServeStatus, DEFAULT_PORT};
 use serde::Serialize;
@@ -22,6 +23,8 @@ pub const EVENT_SERVE: &str = "pubpab:serve";
 pub const EVENT_DOWNLOAD: &str = "pubpab:download";
 pub const EVENT_DRAG: &str = "pubpab:drag";
 pub const EVENT_DROP: &str = "pubpab:drop";
+/// ลากไฟล์เข้าแอปแล้วแชร์ไม่ได้สักไฟล์ → หน้าเว็บแจ้ง error ในภาษาที่ผู้ใช้เลือก
+pub const EVENT_DROP_ERROR: &str = "pubpab:drop-error";
 
 /// ไฟล์จากหน้าเว็บ (วางจากคลิปบอร์ด) ใหญ่กว่านี้ไม่รับ — ไฟล์ใหญ่ให้ลากเข้าแอปหรือกดแนบแทน
 const MAX_SHARE_BYTES: usize = 256 * 1024 * 1024;
@@ -139,10 +142,10 @@ impl AppState {
     }
 
     /// แชร์ไฟล์บนดิสก์ให้เครื่องอื่นโหลด — เปิด server ตอนแชร์ไฟล์แรก (Windows ถามเรื่อง firewall ตอนนี้)
-    pub fn share_path(&self, path: PathBuf, mime: Option<String>) -> Result<NativeFile, String> {
-        let meta = fs::metadata(&path).map_err(|e| format!("เปิดไฟล์ไม่ได้: {e}"))?;
+    pub fn share_path(&self, path: PathBuf, mime: Option<String>) -> Result<NativeFile, AppError> {
+        let meta = fs::metadata(&path).map_err(|e| AppError::with("open-file", e))?;
         if !meta.is_file() {
-            return Err("ส่งได้เฉพาะไฟล์ ยังส่งทั้งโฟลเดอร์ไม่ได้".into());
+            return Err(AppError::new("folder-not-supported"));
         }
         let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "file".into());
         let mime = mime.unwrap_or_else(|| files::mime_of(&name).to_owned());
@@ -160,7 +163,7 @@ impl AppState {
     }
 
     /// แชร์หลายไฟล์ ข้ามอันที่ส่งไม่ได้ — ถ้าไม่ได้สักไฟล์คืน error แรก
-    pub fn share_paths(&self, paths: Vec<PathBuf>) -> Result<Vec<NativeFile>, String> {
+    pub fn share_paths(&self, paths: Vec<PathBuf>) -> Result<Vec<NativeFile>, AppError> {
         let mut shared = Vec::new();
         let mut first_error = None;
         for path in paths {
@@ -184,10 +187,11 @@ impl AppState {
         SavedFile { saved_id, name }
     }
 
-    fn create_part(&self) -> Result<(PathBuf, File), String> {
-        fs::create_dir_all(&self.save_dir).map_err(|e| format!("สร้างโฟลเดอร์ {} ไม่ได้: {e}", self.save_dir.display()))?;
+    fn create_part(&self) -> Result<(PathBuf, File), AppError> {
+        fs::create_dir_all(&self.save_dir)
+            .map_err(|e| AppError::with("create-folder", format!("{}: {e}", self.save_dir.display())))?;
         let part = self.save_dir.join(format!(".{}{PART_SUFFIX}", lan::random_id(12)));
-        let file = File::create(&part).map_err(|e| format!("บันทึกไฟล์ลงเครื่องไม่ได้: {e}"))?;
+        let file = File::create(&part).map_err(|e| AppError::with("save-file", e))?;
         Ok((part, file))
     }
 }
@@ -196,24 +200,32 @@ fn header<'a>(request: &'a Request<'_>, name: &str) -> Option<&'a str> {
     request.headers().get(name).and_then(|v| v.to_str().ok())
 }
 
-fn raw_body<'a>(request: &'a Request<'_>) -> Result<&'a [u8], String> {
+fn raw_body<'a>(request: &'a Request<'_>) -> Result<&'a [u8], AppError> {
     match request.body() {
         InvokeBody::Raw(bytes) => Ok(bytes),
-        InvokeBody::Json(_) => Err("ข้อมูลที่ส่งมาไม่ถูกต้อง".into()),
+        InvokeBody::Json(_) => Err(AppError::new("bad-data")),
     }
 }
 
-fn finish_part(dir: &Path, part: &Path, name: &str) -> Result<PathBuf, String> {
+fn finish_part(dir: &Path, part: &Path, name: &str) -> Result<PathBuf, AppError> {
     files::finish(part, dir, &files::sanitize(name)).map_err(|e| {
         let _ = fs::remove_file(part);
-        format!("บันทึกไฟล์ลงเครื่องไม่ได้: {e}")
+        AppError::with("save-file", e)
     })
 }
 
 /// หน้าต่างเลือกไฟล์ของระบบ — กดยกเลิก = []
+/// title = หัวหน้าต่างในภาษาที่ผู้ใช้เลือก (หน้าเว็บรุ่นเก่าไม่ส่งมา → ให้ระบบใช้หัวข้อของมันเอง)
 #[tauri::command]
-pub async fn pick_files<R: Runtime>(app: AppHandle<R>, state: State<'_, AppState>) -> Result<Vec<NativeFile>, String> {
-    let mut dialog = app.dialog().file().set_title("เลือกไฟล์ที่จะส่ง");
+pub async fn pick_files<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+    title: Option<String>,
+) -> Result<Vec<NativeFile>, AppError> {
+    let mut dialog = app.dialog().file();
+    if let Some(title) = title.filter(|t| !t.trim().is_empty()) {
+        dialog = dialog.set_title(title.chars().take(200).collect::<String>());
+    }
     if let Some(window) = app.get_webview_window("main") {
         dialog = dialog.set_parent(&window);
     }
@@ -225,30 +237,30 @@ pub async fn pick_files<R: Runtime>(app: AppHandle<R>, state: State<'_, AppState
 /// ไฟล์จากหน้าเว็บ (เช่นวางรูปจากคลิปบอร์ด) → เก็บชั่วคราวแล้วแชร์
 /// body = ตัวไฟล์, header x-name (encodeURIComponent) และ x-mime
 #[tauri::command]
-pub async fn share_bytes(request: Request<'_>, state: State<'_, AppState>) -> Result<NativeFile, String> {
+pub async fn share_bytes(request: Request<'_>, state: State<'_, AppState>) -> Result<NativeFile, AppError> {
     let bytes = raw_body(&request)?;
     if bytes.len() > MAX_SHARE_BYTES {
-        return Err("ไฟล์ใหญ่เกินไป ลากไฟล์เข้าแอปหรือกดปุ่มแนบไฟล์แทน".into());
+        return Err(AppError::new("too-big"));
     }
     let name = files::sanitize(&files::percent_decode(header(&request, "x-name").unwrap_or("file")));
     let mime = header(&request, "x-mime").filter(|m| files::valid_mime(m)).map(str::to_owned);
     let dir = state.shares_dir.join(lan::random_id(12));
     let path = dir.join(&name);
-    fs::create_dir_all(&dir).and_then(|_| fs::write(&path, bytes)).map_err(|e| format!("เก็บไฟล์ชั่วคราวไม่ได้: {e}"))?;
+    fs::create_dir_all(&dir).and_then(|_| fs::write(&path, bytes)).map_err(|e| AppError::with("temp-file", e))?;
     state.share_path(path, mime)
 }
 
 /// อ่านไฟล์ที่แชร์ไว้ทีละก้อน (ส่งผ่าน WebRTC ให้คนที่ใช้ LAN ไม่ได้) → ArrayBuffer ในหน้าเว็บ
 #[tauri::command]
-pub async fn read_chunk(id: String, offset: u64, len: u64, state: State<'_, AppState>) -> Result<Response, String> {
-    let shared = state.server.get(&id).ok_or("ไฟล์นี้ไม่ได้แชร์อยู่แล้ว ส่งใหม่อีกครั้ง")?;
+pub async fn read_chunk(id: String, offset: u64, len: u64, state: State<'_, AppState>) -> Result<Response, AppError> {
+    let shared = state.server.get(&id).ok_or(AppError::new("not-shared"))?;
     let len = len.min(MAX_CHUNK);
     let mut buf = Vec::with_capacity(len as usize);
     shared
         .source
         .open(offset)
         .and_then(|r| r.take(len).read_to_end(&mut buf))
-        .map_err(|e| format!("อ่านไฟล์ไม่ได้: {e}"))?;
+        .map_err(|e| AppError::with("read-file", e))?;
     Ok(Response::new(buf))
 }
 
@@ -261,12 +273,12 @@ pub async fn download_lan<R: Runtime>(
     urls: Vec<String>,
     name: String,
     size: u64,
-) -> Result<SavedFile, String> {
+) -> Result<SavedFile, AppError> {
     let cancel = Arc::new(Cancel::new());
     {
         let mut downloads = state.downloads.lock().unwrap();
         if downloads.contains_key(&file_id) {
-            return Err("กำลังโหลดไฟล์นี้อยู่แล้ว".into());
+            return Err(AppError::new("already-downloading"));
         }
         downloads.insert(file_id.clone(), cancel.clone());
     }
@@ -288,12 +300,12 @@ pub async fn download_lan<R: Runtime>(
                     Ok(()) => finish_part(&dir, &part, &name),
                     Err(e) => {
                         let _ = fs::remove_file(&part);
-                        Err(e.to_string())
+                        Err(AppError::from(e))
                     }
                 }
             })
             .await
-            .unwrap_or_else(|e| Err(format!("โหลดไม่สำเร็จ: {e}")))
+            .unwrap_or_else(|e| Err(AppError::with("download-failed", e)))
         }
         Err(e) => Err(e),
     };
@@ -310,7 +322,7 @@ pub fn download_cancel(file_id: String, state: State<'_, AppState>) {
 
 /// เริ่มบันทึกไฟล์ที่รับผ่าน WebRTC ลง Downloads\PubPab — คืน handle ให้ save_chunk/save_end
 #[tauri::command]
-pub async fn save_begin(name: String, state: State<'_, AppState>) -> Result<String, String> {
+pub async fn save_begin(name: String, state: State<'_, AppState>) -> Result<String, AppError> {
     let (part, file) = state.create_part()?;
     let handle = lan::random_id(16);
     let job = SaveJob { out: BufWriter::with_capacity(WRITE_BUFFER, file), part, name };
@@ -320,28 +332,29 @@ pub async fn save_begin(name: String, state: State<'_, AppState>) -> Result<Stri
 
 /// body = ข้อมูลก้อนถัดไป, header x-handle
 #[tauri::command]
-pub async fn save_chunk(request: Request<'_>, state: State<'_, AppState>) -> Result<(), String> {
+pub async fn save_chunk(request: Request<'_>, state: State<'_, AppState>) -> Result<(), AppError> {
     let bytes = raw_body(&request)?;
     let handle = header(&request, "x-handle").unwrap_or_default();
-    let job = state.saves.lock().unwrap().get(handle).cloned().ok_or("ยกเลิกการบันทึกไปแล้ว")?;
+    let job = state.saves.lock().unwrap().get(handle).cloned().ok_or(AppError::new("save-canceled"))?;
     let mut job = job.lock().unwrap();
-    job.out.write_all(bytes).map_err(|e| format!("บันทึกไฟล์ลงเครื่องไม่ได้: {e}"))
+    job.out.write_all(bytes).map_err(|e| AppError::with("save-file", e))
 }
 
 #[tauri::command]
-pub async fn save_end(handle: String, state: State<'_, AppState>) -> Result<SavedFile, String> {
-    let job = state.saves.lock().unwrap().remove(&handle).ok_or("ยกเลิกการบันทึกไปแล้ว")?;
-    let SaveJob { out, part, name } = Arc::try_unwrap(job).map_err(|_| "ยังบันทึกไม่เสร็จ")?.into_inner().unwrap();
+pub async fn save_end(handle: String, state: State<'_, AppState>) -> Result<SavedFile, AppError> {
+    let job = state.saves.lock().unwrap().remove(&handle).ok_or(AppError::new("save-canceled"))?;
+    let SaveJob { out, part, name } =
+        Arc::try_unwrap(job).map_err(|_| AppError::new("save-busy"))?.into_inner().unwrap();
     out.into_inner().map_err(|e| {
         let _ = fs::remove_file(&part);
-        format!("บันทึกไฟล์ลงเครื่องไม่ได้: {}", e.error())
+        AppError::with("save-file", e.error())
     })?;
     let path = finish_part(&state.save_dir, &part, &name)?;
     Ok(state.remember(path))
 }
 
 #[tauri::command]
-pub async fn save_abort(handle: String, state: State<'_, AppState>) -> Result<(), String> {
+pub async fn save_abort(handle: String, state: State<'_, AppState>) -> Result<(), AppError> {
     let job = state.saves.lock().unwrap().remove(&handle);
     if let Some(job) = job {
         let part = job.lock().unwrap().part.clone();
@@ -353,10 +366,10 @@ pub async fn save_abort(handle: String, state: State<'_, AppState>) -> Result<()
 
 /// เปิด File Explorer แล้วเลือกไฟล์ที่บันทึกไว้
 #[tauri::command]
-pub fn reveal<R: Runtime>(saved_id: String, app: AppHandle<R>, state: State<'_, AppState>) -> Result<(), String> {
-    let path = state.saved.lock().unwrap().get(&saved_id).cloned().ok_or("ไม่พบไฟล์นี้แล้ว")?;
+pub fn reveal<R: Runtime>(saved_id: String, app: AppHandle<R>, state: State<'_, AppState>) -> Result<(), AppError> {
+    let path = state.saved.lock().unwrap().get(&saved_id).cloned().ok_or(AppError::new("file-gone"))?;
     if !path.exists() {
-        return Err("ไฟล์ถูกย้ายหรือลบไปแล้ว".into());
+        return Err(AppError::new("file-moved"));
     }
-    app.opener().reveal_item_in_dir(path).map_err(|e| format!("เปิดโฟลเดอร์ไม่ได้: {e}"))
+    app.opener().reveal_item_in_dir(path).map_err(|e| AppError::with("open-folder", e))
 }

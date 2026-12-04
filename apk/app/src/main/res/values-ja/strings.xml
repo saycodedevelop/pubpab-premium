@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 日本語 (wording follows pubpab client/src/locales/ja.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">ルーム %1$s</string>
+    <string name="status_auto_room">自動ルーム · 同じ Wi-Fi</string>
+    <string name="status_connecting">接続中…</string>
+    <string name="status_offline">オフライン</string>
+    <string name="room">ルーム</string>
+    <string name="edit_name">名前を変更</string>
+
+    <string name="retry">再試行</string>
+    <string name="go_auto_room">自動ルームへ移動</string>
+
+    <plurals name="peers_online">
+        <item quantity="other">%1$d 台がオンライン</item>
+    </plurals>
+    <string name="peers_not_joined">まだルームに入っていません</string>
+    <string name="peers_empty_auto">同じ Wi-Fi のほかのデバイスで PubPab を開くと、お互いが表示されます</string>
+    <string name="peers_empty_code">ルームコードを友だちに送り（「%1$s」ボタン）、同じルームに入ってください</string>
+
+    <string name="chat_empty_title">まだメッセージはありません</string>
+    <string name="chat_empty_hint">入力してチャット、または + でファイルを送信</string>
+
+    <string name="file_not_in_app">このファイルはもうアプリにありません</string>
+    <plurals name="file_sending_to">
+        <item quantity="other">%1$d 台に送信中</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="other">%1$d 回送信済み · まだ受信できます</item>
+    </plurals>
+    <string name="file_waiting">受信待ち · アプリを開いたままにしてください</string>
+
+    <string name="file_from_web">Web 版から · ブラウザで受信してください</string>
+    <string name="file_not_receivable">アプリでは受信できません</string>
+    <string name="open_website">サイトを開く</string>
+    <string name="file_tap_to_receive">タップして Wi-Fi で受信</string>
+    <string name="file_sender_offline">送信者がオフラインのため受信できません</string>
+    <string name="file_saved">Download/PubPab に保存しました</string>
+    <string name="file_receive_failed">受信できませんでした</string>
+    <string name="file_receive">%1$s を受信</string>
+    <string name="file_retry">%1$s をもう一度受信</string>
+    <string name="file_cancel_receive">%1$s の受信をキャンセル</string>
+    <string name="file_open">%1$s を開く</string>
+
+    <string name="attach_files">ファイルを添付</string>
+    <string name="message_placeholder">メッセージを入力</string>
+    <string name="send_message">メッセージを送信</string>
+
+    <string name="room_current_code">現在ルーム %1$s にいます</string>
+    <string name="room_current_auto">現在は自動ルームです — 同じ Wi-Fi/自宅のネットワークのデバイス同士は自動的に表示されます</string>
+    <string name="room_code_label">6 桁のルームコード</string>
+    <string name="room_join">このルームに入る</string>
+    <string name="room_create">新しいルームを作成</string>
+    <string name="room_share_link">ルームのリンクを友だちに送る</string>
+    <string name="room_back_to_auto">自動ルームに戻る</string>
+    <string name="room_open_in_browser">このルームをブラウザで開く（Web 版からのファイルを受信）</string>
+    <string name="close">閉じる</string>
+
+    <string name="name_title">ほかの人に表示される名前</string>
+    <string name="name_random">ランダム</string>
+    <string name="save">保存</string>
+    <string name="cancel">キャンセル</string>
+
+    <string name="notice_not_connected">まだ接続されていません — 少し待ってからもう一度お試しください</string>
+    <plurals name="notice_share_pending">
+        <item quantity="other">ルームに接続したらファイル %1$d 件を送信します</item>
+    </plurals>
+    <string name="notice_no_wifi">まず Wi-Fi に接続してください — このアプリは同じ Wi-Fi 内のデバイス間で直接ファイルを送ります</string>
+    <string name="notice_share_unavailable">ファイルをダウンロードできるようにできませんでした</string>
+    <string name="notice_read_failed">ファイルを読み込めません</string>
+    <string name="notice_send_failed">「%1$s」を送信できません: まだ接続されていません</string>
+    <string name="notice_no_app_to_open">このファイルを開けるアプリがありません — Download/PubPab フォルダで確認できます</string>
+    <string name="notice_no_browser">このデバイスにブラウザがありません</string>
+
+    <string name="share_room_text">一緒に PubPab のルームに入ろう: %1$s</string>
+    <string name="share_room_title">ルームのリンクを送る</string>
+
+    <string name="error_save_file">ファイルをこのデバイスに保存できません</string>
+    <string name="error_lan_interrupted">LAN でのダウンロードが途中で切れました</string>
+    <string name="error_lan_unreachable">LAN で送信者に接続できません — 同じ Wi-Fi にいる必要があります</string>
+
+    <string name="error_bad_request">無効なリクエストです</string>
+    <string name="error_rate_limited">送信が速すぎます。少し待ってください</string>
+    <string name="error_room_full">ルームが満員です</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="other">ルームが満員です（最大 %1$d 人）</item>
+    </plurals>
+    <string name="error_too_long">メッセージが長すぎます</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="other">メッセージは %1$d 文字までです</item>
+    </plurals>
+    <string name="error_not_ready">まだ接続中です。もう一度お試しください</string>
+    <string name="error_join_limited">新しいコードルームへの入室が多すぎます — しばらく待ってからお試しください</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="other">新しいコードルームへの入室が多すぎます — 約 %1$d 分待ってからお試しください</item>
+    </plurals>
+    <string name="error_unknown">エラーが発生しました。もう一度お試しください</string>
+
+    <string name="device_app">PubPab アプリ</string>
+    <string name="file_untitled">ファイル</string>
+</resources>

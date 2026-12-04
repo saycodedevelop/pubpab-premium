@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- हिन्दी (wording follows pubpab client/src/locales/hi.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">रूम %1$s</string>
+    <string name="status_auto_room">ऑटो रूम · एक ही Wi-Fi</string>
+    <string name="status_connecting">कनेक्ट हो रहा है…</string>
+    <string name="status_offline">ऑफ़लाइन</string>
+    <string name="room">रूम</string>
+    <string name="edit_name">नाम बदलें</string>
+
+    <string name="retry">फिर से कोशिश करें</string>
+    <string name="go_auto_room">ऑटो रूम में जाएँ</string>
+
+    <plurals name="peers_online">
+        <item quantity="one">%1$d डिवाइस ऑनलाइन</item>
+        <item quantity="other">%1$d डिवाइस ऑनलाइन</item>
+    </plurals>
+    <string name="peers_not_joined">अभी किसी रूम में नहीं हैं</string>
+    <string name="peers_empty_auto">उसी Wi-Fi वाले दूसरे डिवाइस पर PubPab खोलें, फिर दोनों अपने-आप एक-दूसरे को दिखेंगे</string>
+    <string name="peers_empty_code">दोस्त को रूम कोड भेजें (\"%1$s\" बटन), फिर दोनों एक ही रूम में जुड़ें</string>
+
+    <string name="chat_empty_title">अभी कोई मैसेज नहीं</string>
+    <string name="chat_empty_hint">चैट करने के लिए लिखें, या फ़ाइलें भेजने के लिए + दबाएँ</string>
+
+    <string name="file_not_in_app">यह फ़ाइल अब ऐप में नहीं है</string>
+    <plurals name="file_sending_to">
+        <item quantity="one">%1$d डिवाइस को भेज रहे हैं</item>
+        <item quantity="other">%1$d डिवाइस को भेज रहे हैं</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="one">%1$d बार भेजी गई · अभी भी उपलब्ध</item>
+        <item quantity="other">%1$d बार भेजी गई · अभी भी उपलब्ध</item>
+    </plurals>
+    <string name="file_waiting">किसी के लेने का इंतज़ार · ऐप खुला रखें</string>
+
+    <string name="file_from_web">वेबसाइट से · ब्राउज़र में पाएँ</string>
+    <string name="file_not_receivable">ऐप में नहीं ले सकते</string>
+    <string name="open_website">वेबसाइट खोलें</string>
+    <string name="file_tap_to_receive">Wi-Fi पर पाने के लिए दबाएँ</string>
+    <string name="file_sender_offline">भेजने वाला ऑफ़लाइन है</string>
+    <string name="file_saved">Download/PubPab में सेव हो गई</string>
+    <string name="file_receive_failed">नहीं मिल सकी</string>
+    <string name="file_receive">%1$s पाएँ</string>
+    <string name="file_retry">%1$s फिर से पाएँ</string>
+    <string name="file_cancel_receive">%1$s पाना रद्द करें</string>
+    <string name="file_open">%1$s खोलें</string>
+
+    <string name="attach_files">फ़ाइल जोड़ें</string>
+    <string name="message_placeholder">मैसेज लिखें</string>
+    <string name="send_message">मैसेज भेजें</string>
+
+    <string name="room_current_code">अभी आप रूम %1$s में हैं</string>
+    <string name="room_current_auto">अभी आप ऑटो रूम में हैं — एक ही Wi-Fi या घर के इंटरनेट वाले डिवाइस अपने-आप एक-दूसरे को दिखते हैं</string>
+    <string name="room_code_label">6 अंकों का रूम कोड</string>
+    <string name="room_join">इस रूम में जुड़ें</string>
+    <string name="room_create">नया रूम बनाएँ</string>
+    <string name="room_share_link">रूम का लिंक दोस्तों को भेजें</string>
+    <string name="room_back_to_auto">ऑटो रूम में वापस जाएँ</string>
+    <string name="room_open_in_browser">इस रूम को ब्राउज़र में खोलें (वेबसाइट से भेजी फ़ाइलें पाने के लिए)</string>
+    <string name="close">बंद करें</string>
+
+    <string name="name_title">दूसरों को दिखने वाला नाम</string>
+    <string name="name_random">रैंडम</string>
+    <string name="save">सेव करें</string>
+    <string name="cancel">रद्द करें</string>
+
+    <string name="notice_not_connected">अभी कनेक्ट नहीं हुआ — थोड़ा रुककर फिर कोशिश करें</string>
+    <plurals name="notice_share_pending">
+        <item quantity="one">रूम से कनेक्ट होते ही %1$d फ़ाइल भेजी जाएगी</item>
+        <item quantity="other">रूम से कनेक्ट होते ही %1$d फ़ाइलें भेजी जाएँगी</item>
+    </plurals>
+    <string name="notice_no_wifi">पहले Wi-Fi से जुड़ें — ऐप एक ही Wi-Fi वाले डिवाइस के बीच सीधे फ़ाइलें भेजता है</string>
+    <string name="notice_share_unavailable">फ़ाइलें डाउनलोड के लिए उपलब्ध नहीं कर सके</string>
+    <string name="notice_read_failed">फ़ाइल पढ़ी नहीं जा सकी</string>
+    <string name="notice_send_failed">\"%1$s\" नहीं भेज सके — अभी कनेक्ट नहीं हुआ</string>
+    <string name="notice_no_app_to_open">इस फ़ाइल को खोलने वाला कोई ऐप नहीं है — इसे Download/PubPab फ़ोल्डर में देखें</string>
+    <string name="notice_no_browser">इस डिवाइस पर कोई ब्राउज़र नहीं है</string>
+
+    <string name="share_room_text">मेरे PubPab रूम में जुड़ें: %1$s</string>
+    <string name="share_room_title">रूम का लिंक भेजें</string>
+
+    <string name="error_save_file">फ़ाइल इस डिवाइस पर सेव नहीं हो सकी</string>
+    <string name="error_lan_interrupted">LAN डाउनलोड बीच में रुक गया</string>
+    <string name="error_lan_unreachable">LAN से भेजने वाले तक नहीं पहुँच सके — एक ही Wi-Fi पर रहें</string>
+
+    <string name="error_bad_request">गलत अनुरोध</string>
+    <string name="error_rate_limited">बहुत तेज़ी से भेज रहे हैं — थोड़ा रुकें</string>
+    <string name="error_room_full">रूम भर गया है</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="one">रूम भर गया है (ज़्यादा से ज़्यादा %1$d लोग)</item>
+        <item quantity="other">रूम भर गया है (ज़्यादा से ज़्यादा %1$d लोग)</item>
+    </plurals>
+    <string name="error_too_long">मैसेज बहुत लंबा है</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="one">मैसेज ज़्यादा से ज़्यादा %1$d अक्षर का हो सकता है</item>
+        <item quantity="other">मैसेज ज़्यादा से ज़्यादा %1$d अक्षर का हो सकता है</item>
+    </plurals>
+    <string name="error_not_ready">अभी कनेक्ट हो रहा है — फिर से कोशिश करें</string>
+    <string name="error_join_limited">नए कोड रूम में बहुत बार जुड़े — थोड़ी देर रुककर फिर कोशिश करें</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="one">नए कोड रूम में बहुत बार जुड़े — लगभग %1$d मिनट रुककर फिर कोशिश करें</item>
+        <item quantity="other">नए कोड रूम में बहुत बार जुड़े — लगभग %1$d मिनट रुककर फिर कोशिश करें</item>
+    </plurals>
+    <string name="error_unknown">कुछ गड़बड़ हो गई — फिर से कोशिश करें</string>
+
+    <string name="device_app">PubPab ऐप</string>
+    <string name="file_untitled">फ़ाइल</string>
+</resources>
