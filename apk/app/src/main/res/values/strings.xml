@@ -175,4 +175,18 @@
     <string name="device_app">PubPab app</string>
     <!-- name for a shared file whose real name can't be read -->
     <string name="file_untitled">file</string>
+
+    <!-- About dialog (tap the logo on the top bar); company name and email are in ui/About.kt, not translated -->
+    <!-- web: about.title -->
+    <string name="about_title">About PubPab</string>
+    <!-- web: about.tagline -->
+    <string name="about_tagline">Chat and send files between devices — instantly</string>
+    <!-- web: about.madeBy -->
+    <string name="about_made_by">Made by</string>
+    <!-- web: about.contact -->
+    <string name="about_contact">Contact us</string>
+    <!-- %1$s = app version, e.g. 0.2.0 -->
+    <string name="about_version">Version %1$s</string>
+    <!-- tapping the email address when no email app is installed -->
+    <string name="about_email_copied">No email app found — email address copied</string>
 </resources>

@@ -15,8 +15,8 @@
   "bundle": {
     "active": true,
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.icns", "icons/icon.png"],
-    "publisher": "saycode development",
-    "copyright": "Copyright (c) 2026 saycode development",
+    "publisher": "Saycode Development",
+    "copyright": "Copyright (c) 2026 Saycode Development",
     "license": "MIT",
     "category": "Utility",
     "shortDescription": "แชทและส่งไฟล์ในวง Wi-Fi ด้วยความเร็วเต็มที่",

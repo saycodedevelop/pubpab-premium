@@ -100,4 +100,11 @@
 
     <string name="device_app">PubPab アプリ</string>
     <string name="file_untitled">ファイル</string>
+
+    <string name="about_title">PubPab について</string>
+    <string name="about_tagline">デバイス間でチャットとファイル送信 — すぐに届く</string>
+    <string name="about_made_by">開発</string>
+    <string name="about_contact">お問い合わせ</string>
+    <string name="about_version">バージョン %1$s</string>
+    <string name="about_email_copied">メールアプリがありません — メールアドレスをコピーしました</string>
 </resources>

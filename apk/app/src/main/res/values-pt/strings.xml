@@ -114,4 +114,11 @@
 
     <string name="device_app">App PubPab</string>
     <string name="file_untitled">arquivo</string>
+
+    <string name="about_title">Sobre o PubPab</string>
+    <string name="about_tagline">Converse e envie arquivos entre dispositivos — na hora</string>
+    <string name="about_made_by">Desenvolvido por</string>
+    <string name="about_contact">Fale conosco</string>
+    <string name="about_version">Versão %1$s</string>
+    <string name="about_email_copied">Nenhum app de e-mail — endereço de e-mail copiado</string>
 </resources>

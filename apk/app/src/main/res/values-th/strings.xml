@@ -100,4 +100,11 @@
 
     <string name="device_app">แอป PubPab</string>
     <string name="file_untitled">ไฟล์</string>
+
+    <string name="about_title">เกี่ยวกับ PubPab</string>
+    <string name="about_tagline">แชทและส่งไฟล์ระหว่างเครื่อง — ส่งปุ๊บ ได้ปั๊บ</string>
+    <string name="about_made_by">พัฒนาโดย</string>
+    <string name="about_contact">ติดต่อเรา</string>
+    <string name="about_version">เวอร์ชัน %1$s</string>
+    <string name="about_email_copied">ไม่มีแอปอีเมลในเครื่อง — คัดลอกที่อยู่อีเมลไว้ให้แล้ว</string>
 </resources>
