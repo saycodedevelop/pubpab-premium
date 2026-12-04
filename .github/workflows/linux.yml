@@ -2,9 +2,9 @@ name: Linux
 on:
   push:
     branches: [main]
-    paths: ['desktop/**', '.github/workflows/linux.yml']
+    paths: ['desktop/**', 'scripts/fixtures/**', '.github/workflows/linux.yml']
   pull_request:
-    paths: ['desktop/**', '.github/workflows/linux.yml']
+    paths: ['desktop/**', 'scripts/fixtures/**', '.github/workflows/linux.yml']
   workflow_dispatch:
 
 permissions:
@@ -63,6 +63,9 @@ jobs:
             ls -R "$bundle" >&2
             exit 1
           fi
+          # ตัวอัปเดตในแอปรู้ว่าลงแบบไหน (.deb → dpkg) จากเครื่องหมายที่ Tauri CLI ฝังในไฟล์แอป
+          dpkg-deb -x "${files[0]}" deb-root
+          grep -q __TAURI_BUNDLE_TYPE_VAR_DEB deb-root/usr/bin/pubpab || { echo "deb binary is not marked as deb" >&2; exit 1; }
           mkdir -p release
           cp -- "${files[@]}" release/
           cd release

@@ -21,5 +21,12 @@
     "category": "Utility",
     "shortDescription": "แชทและส่งไฟล์ในวง Wi-Fi ด้วยความเร็วเต็มที่",
     "longDescription": "แอป PubPab (ปุ๊บปั๊บ) แชทในห้องเดียวกับเว็บ pubpab.olilo.online และส่งไฟล์ถึงกันในวง Wi-Fi ด้วยความเร็วเต็ม Wi-Fi"
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBCMTcwRTZCOTM3MkU1MjUKUldRbDVYS1RhdzRYQzYrdW9MdHNWeGhuc3JEREY0N2JsMStZMmlYbVk5T3ZKRzRxVjVTMDYzVHAK",
+      "endpoints": ["https://github.com/saycodedevelop/pubpab-premium/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
   }
 }

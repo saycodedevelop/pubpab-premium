@@ -107,4 +107,22 @@
     <string name="about_contact">Liên hệ</string>
     <string name="about_version">Phiên bản %1$s</string>
     <string name="about_email_copied">Không có ứng dụng email — đã sao chép địa chỉ email</string>
+
+    <string name="update_available">Đã có PubPab %1$s</string>
+    <string name="update_whats_new">Xem có gì mới</string>
+    <string name="update_title">Có gì mới trong PubPab %1$s</string>
+    <string name="update_current">Bạn đang dùng phiên bản %1$s</string>
+    <string name="update_install">Cập nhật ngay</string>
+    <string name="update_later">Để sau</string>
+    <string name="update_downloading">Đang tải bản cập nhật…</string>
+    <string name="update_installing">Đang cài đặt… ứng dụng sẽ tự đóng khi xong, chỉ cần mở lại</string>
+    <string name="update_check">Kiểm tra cập nhật</string>
+    <string name="update_checking">Đang kiểm tra…</string>
+    <string name="update_up_to_date">Bạn đang dùng phiên bản mới nhất</string>
+    <string name="update_no_notes">Phiên bản này không có mô tả</string>
+    <string name="update_check_failed">Không kiểm tra được bản cập nhật — hãy thử lại</string>
+    <string name="update_download_failed">Không tải được bản cập nhật — hãy thử lại</string>
+    <string name="update_bad_file">Bản cập nhật vừa tải không vượt qua bước kiểm tra nên chưa được cài</string>
+    <string name="update_allow_install">Hãy cho phép PubPab cài đặt ứng dụng trước, rồi nhấn Cập nhật ngay lần nữa</string>
+    <string name="update_install_failed">Không cài đặt được bản cập nhật</string>
 </resources>

@@ -7,6 +7,7 @@
 pub mod commands;
 pub mod error;
 mod files;
+pub mod update;
 
 use commands::{AppState, EVENT_DRAG, EVENT_DROP, EVENT_DROP_ERROR};
 use serde_json::json;
@@ -36,6 +37,8 @@ pub const WEB_PERMISSIONS: &[&str] = &[
     "allow-save-end",
     "allow-save-abort",
     "allow-reveal",
+    "allow-check-update",
+    "allow-install-update",
 ];
 
 /// ใช้ห้องแชทอื่นได้ด้วย PUBPAB_SERVER (เช่น http://127.0.0.1:8787 ตอนพัฒนาเว็บ)
@@ -126,7 +129,10 @@ pub fn builder<R: Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<R> {
             commands::save_end,
             commands::save_abort,
             commands::reveal,
+            update::check_update,
+            update::install_update,
         ])
+        .manage(update::UpdateState::default())
         .on_window_event(|window, event| {
             if let WindowEvent::DragDrop(e) = event {
                 on_drag_drop(window.app_handle(), e);
@@ -156,6 +162,8 @@ pub fn allow_server<R: Runtime, M: Manager<R>>(app: &M, server: &Url) -> tauri::
 pub fn run() {
     let app = builder(tauri::Builder::default())
         // เปิดซ้ำ → กลับไปที่หน้าต่างเดิม (server LAN มีได้ตัวเดียว)
+        // อัปเดตจาก release บน GitHub (ตั้งค่าใน tauri.conf.json → plugins.updater)
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(window) = app.get_webview_window("main") {
                 let _ = window.unminimize();
@@ -165,6 +173,7 @@ pub fn run() {
         }))
         .setup(|app| {
             app.manage(AppState::new(app.handle())?);
+            app.state::<update::UpdateState>().enable();
             let server = server_url();
             allow_server(app, &server)?;
 

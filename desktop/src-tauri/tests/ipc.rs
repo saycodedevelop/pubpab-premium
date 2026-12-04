@@ -139,6 +139,13 @@ fn web_page_can_share_read_and_save() {
     );
     let listen = json!({ "event": "pubpab:serve", "target": { "kind": "Any" }, "handler": 3 });
     invoke(&h, WEB, "plugin:event|listen", listen.into(), &[]).expect("web page may listen to app events");
+
+    // อัปเดต: หน้าเว็บเรียกได้ (ในเทสไม่มี plugin updater → error เป็น code ให้หน้าเว็บแปล)
+    let check = invoke(&h, WEB, "check_update", json!({}).into(), &[]).unwrap_err();
+    assert_eq!(check["code"], "update-check");
+    let install = invoke(&h, WEB, "install_update", json!({}).into(), &[]).unwrap_err();
+    let code = install["code"].as_str().unwrap();
+    assert!(code == "update-none" || code == "update-manual", "{install}");
 }
 
 #[test]
@@ -154,10 +161,12 @@ fn other_pages_cannot_call_the_app() {
         "tauri://localhost/index.html",
     ];
     for from in others {
-        let calls: [(&str, InvokeBody); 4] = [
+        let calls: [(&str, InvokeBody); 6] = [
             ("read_chunk", json!({ "id": "x", "offset": 0, "len": 1 }).into()),
             ("save_begin", json!({ "name": "x" }).into()),
             ("share_bytes", InvokeBody::Raw(vec![1, 2, 3])),
+            ("check_update", json!({}).into()),
+            ("install_update", json!({}).into()),
             (
                 "plugin:event|listen",
                 json!({ "event": "pubpab:serve", "target": { "kind": "Any" }, "handler": 3 }).into(),
@@ -166,7 +175,8 @@ fn other_pages_cannot_call_the_app() {
         for (cmd, body) in calls {
             let err = invoke(&h, from, cmd, body, &[]).expect_err(&format!("{from} must not call {cmd}"));
             let text = err.to_string();
-            assert!(!text.contains("not-shared"), "{from} reached {cmd}: {text}");
+            // ถึงคำสั่งจริง = ได้ error ของแอป (not-shared / update-*) แทนที่จะถูกปฏิเสธสิทธิ์
+            assert!(!text.contains("not-shared") && !text.contains("update-"), "{from} reached {cmd}: {text}");
         }
     }
     assert_eq!(std::fs::read_dir(&h.root).map(|d| d.count()).unwrap_or(0), 0, "nothing written");

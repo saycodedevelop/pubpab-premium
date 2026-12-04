@@ -2,9 +2,9 @@ name: macOS
 on:
   push:
     branches: [main]
-    paths: ['desktop/**', '.github/workflows/macos.yml']
+    paths: ['desktop/**', 'scripts/fixtures/**', '.github/workflows/macos.yml']
   pull_request:
-    paths: ['desktop/**', '.github/workflows/macos.yml']
+    paths: ['desktop/**', 'scripts/fixtures/**', '.github/workflows/macos.yml']
   workflow_dispatch:
 
 permissions:
@@ -77,8 +77,18 @@ jobs:
           lipo -archs target/release/bundle/macos/PubPab.app/Contents/MacOS/pubpab
           mkdir -p release
           cp -- "${images[0]}" release/
+          # ไฟล์สำหรับอัปเดตในแอป: PubPab.app ใน tar.gz (ตัวอัปเดตข้ามชื่อโฟลเดอร์ชั้นแรกตอนแตก)
+          # ลายเซ็นของตัวอัปเดตทำทีหลังบนเครื่องผู้ออก release (scripts/release.mjs) — CI ไม่มีกุญแจ
+          base=$(basename "${images[0]}" .dmg)
+          COPYFILE_DISABLE=1 tar -czf "release/$base.app.tar.gz" -C target/release/bundle/macos PubPab.app
+          tar -tzf "release/$base.app.tar.gz" > entries.txt
+          if grep -qv '^PubPab\.app/' entries.txt || ! grep -qx 'PubPab.app/Contents/MacOS/pubpab' entries.txt; then
+            echo "Unexpected updater archive layout" >&2
+            head -20 entries.txt >&2
+            exit 1
+          fi
           cd release
-          shasum -a 256 -- *.dmg > SHA256SUMS.txt
+          shasum -a 256 -- *.dmg *.app.tar.gz > SHA256SUMS.txt
           cat SHA256SUMS.txt
           ls -l
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

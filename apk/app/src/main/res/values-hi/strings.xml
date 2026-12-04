@@ -114,4 +114,22 @@
     <string name="about_contact">संपर्क करें</string>
     <string name="about_version">वर्शन %1$s</string>
     <string name="about_email_copied">कोई ईमेल ऐप नहीं मिला — ईमेल पता कॉपी कर लिया गया</string>
+
+    <string name="update_available">PubPab %1$s आ गया है</string>
+    <string name="update_whats_new">देखें क्या नया है</string>
+    <string name="update_title">PubPab %1$s में क्या नया है</string>
+    <string name="update_current">अभी आपका वर्ज़न %1$s है</string>
+    <string name="update_install">अभी अपडेट करें</string>
+    <string name="update_later">बाद में</string>
+    <string name="update_downloading">अपडेट डाउनलोड हो रहा है…</string>
+    <string name="update_installing">इंस्टॉल हो रहा है… पूरा होने पर ऐप बंद हो जाएगा, बस इसे फिर से खोलें</string>
+    <string name="update_check">अपडेट देखें</string>
+    <string name="update_checking">देख रहे हैं…</string>
+    <string name="update_up_to_date">आपके पास सबसे नया वर्ज़न है</string>
+    <string name="update_no_notes">इस वर्ज़न का कोई विवरण नहीं है</string>
+    <string name="update_check_failed">अपडेट नहीं देख सके — फिर से कोशिश करें</string>
+    <string name="update_download_failed">अपडेट डाउनलोड नहीं हो सका — फिर से कोशिश करें</string>
+    <string name="update_bad_file">डाउनलोड किया गया अपडेट जाँच में पास नहीं हुआ, इसलिए इंस्टॉल नहीं किया गया</string>
+    <string name="update_allow_install">पहले PubPab को ऐप इंस्टॉल करने की अनुमति दें, फिर \"अभी अपडेट करें\" पर दोबारा टैप करें</string>
+    <string name="update_install_failed">अपडेट इंस्टॉल नहीं हो सका</string>
 </resources>

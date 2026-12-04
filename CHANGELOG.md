@@ -1,0 +1,81 @@
+# Changelog
+
+ทุกเวอร์ชันของแอป PubPab (Android, Windows, macOS, Linux) — ใหม่สุดอยู่บน
+
+แต่ละเวอร์ชันต้องมีทั้ง `### ไทย` และ `### English` เพราะ `scripts/release.mjs` เอาข้อความในนี้ไปใช้ต่อ:
+release notes บน GitHub, `latest.json` (หน้าต่าง "มีอะไรใหม่" ตอนแอปเจอเวอร์ชันใหม่) และ CI เช็กว่าเลขเวอร์ชันในแอปมีหัวข้อในไฟล์นี้แล้ว
+
+Every version needs both a `### ไทย` and an `### English` section: `scripts/release.mjs` turns them into the GitHub
+release notes and `latest.json` (the "What's new" window the apps show when they find an update).
+
+## 0.4.0 — 2026-12-04
+
+### ไทย
+
+- **อัปเดตในแอป** แอปเช็กเวอร์ชันใหม่เอง แล้วขึ้นแถบ "มีเวอร์ชันใหม่" พร้อมหน้าต่างบอกว่ามีอะไรใหม่ตามภาษาที่เลือก
+  - **Windows / Mac / Linux:** กดอัปเดต แอปโหลด ติดตั้ง และเปิดใหม่ให้เอง (Linux แบบ .deb/.rpm ถามรหัสผ่านเครื่องก่อนติดตั้ง)
+  - **Android:** กดอัปเดต แอปโหลดไฟล์ ตรวจว่าถูกต้อง แล้วติดตั้งให้ เสร็จแล้วแอปปิด ให้เปิดใหม่ (ครั้งแรกต้องอนุญาตให้ PubPab ติดตั้งแอปและกดยืนยัน ครั้งต่อไปบน Android 12 ขึ้นไปไม่ต้องกดยืนยันแล้ว)
+  - ตรวจเองได้ที่ปุ่ม **ตรวจหาอัปเดต** ในหน้า "เกี่ยวกับ PubPab"
+- ไฟล์อัปเดตทุกไฟล์มีลายเซ็น แอปไม่ติดตั้งไฟล์ที่ลายเซ็นไม่ตรง
+- แอปเวอร์ชัน 0.3.0 หรือเก่ากว่ายังอัปเดตเองไม่ได้ ให้โหลดเวอร์ชันนี้ไปติดตั้งทับครั้งเดียว ครั้งต่อไปแอปอัปเดตเองได้
+
+### English
+
+- **In-app updates** — the apps check for new versions and show a "new version" bar with what's new, in your language
+  - **Windows / Mac / Linux:** tap Update and the app downloads, installs and restarts itself (Linux .deb/.rpm asks for your password first)
+  - **Android:** tap Update — the app downloads the file, verifies it and installs it, then closes so you can reopen it (the first time, allow PubPab to install apps and confirm; after that, Android 12 and newer won't ask again)
+  - Check any time with **Check for updates** in "About PubPab"
+- Every update file is signed, and the apps refuse files whose signature doesn't match
+- Apps on 0.3.0 or older can't update themselves yet: install this version over them once, and later versions arrive in the app
+
+## 0.3.0 — 2026-12-04
+
+### ไทย
+
+- **หน้า "เกี่ยวกับ PubPab"** บอกผู้พัฒนา (Saycode Development) และช่องทางติดต่อ saycode.develop@gmail.com
+  - **Android:** แตะโลโก้บนแถบด้านบน ในหน้านี้มีเลขเวอร์ชันของแอปด้วย
+  - **Windows / Mac / Linux:** กดโลโก้มุมบนซ้าย หรือกดลิงก์ "เกี่ยวกับ PubPab" ท้ายรายชื่อเครื่อง
+- ตัวติดตั้ง Windows แสดงผู้เผยแพร่เป็น Saycode Development
+
+### English
+
+- **"About PubPab" page** with the developer (Saycode Development) and the contact address saycode.develop@gmail.com
+  - **Android:** tap the logo on the top bar — the page also shows the app version
+  - **Windows / Mac / Linux:** click the logo at the top left, or "About PubPab" below the device list
+- The Windows installer shows Saycode Development as the publisher
+
+## 0.2.0 — 2026-12-04
+
+### ไทย
+
+- **15 ภาษา** ไทย, English, 简体中文, 繁體中文, 日本語, 한국어, Tiếng Việt, Bahasa Indonesia, Español, Français, Deutsch, Português, Русский, हिन्दी, العربية
+  - แอปเลือกภาษาตามเครื่องให้เอง
+  - แอปคอมเปลี่ยนภาษาได้จากปุ่มภาษาบนแถบด้านบน เหมือนเว็บ
+  - Android 13 ขึ้นไปเลือกภาษาของแอปแยกจากเครื่องได้ที่ ตั้งค่า → แอป → PubPab → ภาษา
+  - ภาษาอาหรับแสดงจากขวาไปซ้าย
+- **แอปคอม** ข้อความแจ้งข้อผิดพลาดแสดงตามภาษาที่เลือก
+- **ทุกระบบอยู่ใน release เดียว** ไม่ต้องหาแยกตามระบบแล้ว
+
+### English
+
+- **15 languages:** ไทย, English, 简体中文, 繁體中文, 日本語, 한국어, Tiếng Việt, Bahasa Indonesia, Español, Français, Deutsch, Português, Русский, हिन्दी, العربية
+  - The apps follow your device language
+  - The desktop apps have a language button on the top bar, like the website
+  - On Android 13 and later you can pick the app language in Settings → Apps → PubPab → Language
+  - Arabic reads right to left
+- **Desktop apps:** error messages follow the chosen language
+- **Every platform in one release** — no more separate downloads per system
+
+## 0.1.0 — 2026-12-03
+
+### ไทย
+
+- แอปแรกของ PubPab: Android, Windows, macOS (ชิป Apple และ Intel) และ Linux (.deb, .rpm, .AppImage)
+- เข้าห้องแชทเดียวกับเว็บ [pubpab.olilo.online](https://pubpab.olilo.online)
+- ส่งไฟล์ในวง Wi-Fi/LAN เดียวกันตรงจากเครื่อง เร็วเต็ม Wi-Fi
+
+### English
+
+- The first PubPab apps: Android, Windows, macOS (Apple silicon and Intel) and Linux (.deb, .rpm, .AppImage)
+- Join the same chat rooms as the website [pubpab.olilo.online](https://pubpab.olilo.online)
+- Send files straight from your device over the same Wi-Fi/LAN, at full Wi-Fi speed

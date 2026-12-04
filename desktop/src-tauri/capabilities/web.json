@@ -19,6 +19,8 @@
     "allow-save-chunk",
     "allow-save-end",
     "allow-save-abort",
-    "allow-reveal"
+    "allow-reveal",
+    "allow-check-update",
+    "allow-install-update"
   ]
 }

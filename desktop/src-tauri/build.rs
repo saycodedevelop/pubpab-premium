@@ -11,6 +11,8 @@ fn main() {
         "save_end",
         "save_abort",
         "reveal",
+        "check_update",
+        "install_update",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest)).expect("tauri build");
 }

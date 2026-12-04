@@ -22,16 +22,28 @@ import online.olilo.pubpab.ui.ChatActions
 import online.olilo.pubpab.ui.CONTACT_EMAIL
 import online.olilo.pubpab.ui.ChatScreen
 import online.olilo.pubpab.ui.PubPabTheme
+import online.olilo.pubpab.ui.UpdateActions
+import online.olilo.pubpab.update.Updater
 
 class PubPabApplication : Application() {
     val controller: ChatController by lazy { ChatController(this) }
+
+    /** อัปเดตตัวเองจาก GitHub (แอปจาก store: ไม่ทำอะไร) */
+    val updater: Updater by lazy { Updater(this) }
 }
 
-class MainActivity : ComponentActivity(), ChatActions {
+class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
     private val controller get() = (application as PubPabApplication).controller
+    private val updater get() = (application as PubPabApplication).updater
 
     private val picker = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         controller.share(uris)
+    }
+
+    /** กลับมาจากหน้า "ติดตั้งแอปที่ไม่รู้จัก" ของระบบ — อนุญาตแล้วอัปเดตต่อเลย */
+    private val allowInstall = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (updater.installPermissionIntent() == null) updater.install()
+        else updater.fail(uiText(R.string.update_allow_install))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,6 +57,7 @@ class MainActivity : ComponentActivity(), ChatActions {
                 val incoming by controller.incoming.collectAsState()
                 val outgoing by controller.outgoing.collectAsState()
                 val draft by controller.draft.collectAsState()
+                val update by updater.state.collectAsState()
                 // ระหว่างรับ/ส่งไฟล์ อย่าให้จอดับ (Wi-Fi ช้าลงหรือหลุดตอนจอดับ)
                 val busy = incoming.values.any { it.status == TransferStatus.Connecting || it.status == TransferStatus.Transferring } ||
                     outgoing.values.any { it.active > 0 }
@@ -60,6 +73,8 @@ class MainActivity : ComponentActivity(), ChatActions {
                     onDraft = { controller.draft.value = it },
                     notices = controller.notices,
                     actions = this,
+                    update = update,
+                    updates = this.takeIf { updater.supported },
                 )
             }
         }
@@ -68,6 +83,13 @@ class MainActivity : ComponentActivity(), ChatActions {
     override fun onStart() {
         super.onStart()
         controller.start() // กลับเข้าแอป → ต่อห้องใหม่ทันทีถ้าหลุดไป
+        updater.launcher = { startActivity(it) } // หน้ายืนยันการติดตั้งของระบบที่ค้างไว้ตอนอยู่เบื้องหลัง
+        updater.checkInBackground()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        updater.launcher = null
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -137,6 +159,29 @@ class MainActivity : ComponentActivity(), ChatActions {
             controller.notice(uiText(R.string.about_email_copied))
         }
     }
+
+    // --- UpdateActions ---
+
+    override fun checkUpdate() = updater.checkNow()
+
+    override fun installUpdate() {
+        val allow = updater.installPermissionIntent()
+        if (allow == null) {
+            updater.install()
+            return
+        }
+        try {
+            allowInstall.launch(allow)
+        } catch (_: ActivityNotFoundException) {
+            updater.fail(uiText(R.string.update_allow_install))
+        }
+    }
+
+    override fun showUpdate() = updater.show()
+
+    override fun hideUpdate() = updater.hide()
+
+    override fun dismissUpdate() = updater.dismiss()
 
     override fun shareRoomLink() {
         val send = Intent(Intent.ACTION_SEND)

@@ -12,6 +12,14 @@ val distributionCode = versionParts[0] * 1_000_000 + versionParts[1] * 1000 + ve
 /** เว็บ PubPab ที่แอปเข้าห้องด้วย — เปลี่ยนตอน build ได้: -PserverUrl=https://... */
 val serverUrl = providers.gradleProperty("serverUrl").orElse("https://pubpab.olilo.online").get().trimEnd('/')
 
+/**
+ * latest.json ที่แอป (flavor github) ใช้เช็กอัปเดต — release ใช้ของ GitHub เสมอ
+ * เปลี่ยนได้ตอน build เพื่อเทสบน emulator เท่านั้น: -PupdateFeed=http://10.0.2.2:8765/latest.json
+ * (แอปโหลด APK ได้เฉพาะจากที่เดียวกับไฟล์นี้)
+ */
+val updateFeed = providers.gradleProperty("updateFeed")
+    .orElse("https://github.com/saycodedevelop/pubpab-premium/releases/latest/download/latest.json").get()
+
 android {
     namespace = "online.olilo.pubpab"
     compileSdk = 35
@@ -35,6 +43,15 @@ android {
         versionCode = providers.gradleProperty("releaseVersionCode").orNull?.toInt() ?: distributionCode
         versionName = distributionVersion
         buildConfigField("String", "SERVER_URL", "\"$serverUrl\"")
+        buildConfigField("String", "UPDATE_FEED", "\"$updateFeed\"")
+    }
+
+    // github = ไฟล์ .apk ใน GitHub release (อัปเดตตัวเองจาก release ล่าสุด)
+    // store  = สำหรับ F-Droid / store อื่น (store อัปเดตให้ — ไม่มีโค้ดโหลด/ติดตั้งแอป ไม่มีสิทธิ์ REQUEST_INSTALL_PACKAGES)
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("github") { dimension = "distribution" }
+        create("store") { dimension = "distribution" }
     }
 
     buildTypes {

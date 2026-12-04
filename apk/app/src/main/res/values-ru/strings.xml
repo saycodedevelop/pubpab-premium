@@ -128,4 +128,22 @@
     <string name="about_contact">Связаться с нами</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_email_copied">Нет почтового приложения — адрес почты скопирован</string>
+
+    <string name="update_available">Вышел PubPab %1$s</string>
+    <string name="update_whats_new">Что нового</string>
+    <string name="update_title">Что нового в PubPab %1$s</string>
+    <string name="update_current">Текущая версия: %1$s</string>
+    <string name="update_install">Обновить</string>
+    <string name="update_later">Позже</string>
+    <string name="update_downloading">Загрузка обновления…</string>
+    <string name="update_installing">Установка… после неё приложение закроется — просто откройте его снова</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_checking">Проверка…</string>
+    <string name="update_up_to_date">У вас последняя версия</string>
+    <string name="update_no_notes">Для этой версии нет описания</string>
+    <string name="update_check_failed">Не удалось проверить обновления — попробуйте ещё раз</string>
+    <string name="update_download_failed">Не удалось скачать обновление — попробуйте ещё раз</string>
+    <string name="update_bad_file">Скачанное обновление не прошло проверку, поэтому не установлено</string>
+    <string name="update_allow_install">Сначала разрешите PubPab устанавливать приложения, затем снова нажмите «Обновить»</string>
+    <string name="update_install_failed">Не удалось установить обновление</string>
 </resources>

@@ -107,4 +107,22 @@
     <string name="about_contact">ติดต่อเรา</string>
     <string name="about_version">เวอร์ชัน %1$s</string>
     <string name="about_email_copied">ไม่มีแอปอีเมลในเครื่อง — คัดลอกที่อยู่อีเมลไว้ให้แล้ว</string>
+
+    <string name="update_available">PubPab %1$s มาแล้ว</string>
+    <string name="update_whats_new">ดูว่ามีอะไรใหม่</string>
+    <string name="update_title">มีอะไรใหม่ใน PubPab %1$s</string>
+    <string name="update_current">ตอนนี้ใช้เวอร์ชัน %1$s</string>
+    <string name="update_install">อัปเดตเลย</string>
+    <string name="update_later">ไว้ทีหลัง</string>
+    <string name="update_downloading">กำลังโหลดอัปเดต…</string>
+    <string name="update_installing">กำลังติดตั้ง… แอปจะปิดเองเมื่อเสร็จ แล้วเปิดใหม่ได้เลย</string>
+    <string name="update_check">ตรวจหาอัปเดต</string>
+    <string name="update_checking">กำลังตรวจ…</string>
+    <string name="update_up_to_date">ใช้เวอร์ชันล่าสุดอยู่แล้ว</string>
+    <string name="update_no_notes">เวอร์ชันนี้ไม่มีรายละเอียด</string>
+    <string name="update_check_failed">ตรวจหาอัปเดตไม่ได้ ลองใหม่อีกครั้ง</string>
+    <string name="update_download_failed">โหลดอัปเดตไม่สำเร็จ ลองใหม่อีกครั้ง</string>
+    <string name="update_bad_file">ไฟล์อัปเดตที่โหลดมาตรวจสอบไม่ผ่าน เลยไม่ได้ติดตั้ง</string>
+    <string name="update_allow_install">อนุญาตให้ PubPab ติดตั้งแอปก่อน แล้วกด \"อัปเดตเลย\" อีกครั้ง</string>
+    <string name="update_install_failed">ติดตั้งอัปเดตไม่สำเร็จ</string>
 </resources>
