@@ -1,0 +1,24 @@
+name: Release check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # เลขเวอร์ชันของ Android กับแอปคอมตรงกัน, CHANGELOG.md มีหัวข้อของเวอร์ชันนี้ทั้งไทยและอังกฤษ,
+    # และสคริปต์ออก release (latest.json, ลายเซ็นไฟล์อัปเดต) ยังทำงานถูก
+    name: Check versions, changelog and release script
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: node scripts/release.mjs check
+      - run: node --test scripts/release.test.mjs

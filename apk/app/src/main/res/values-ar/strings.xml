@@ -142,4 +142,22 @@
     <string name="about_contact">تواصل معنا</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_email_copied">لا يوجد تطبيق بريد — تم نسخ عنوان البريد الإلكتروني</string>
+
+    <string name="update_available">PubPab %1$s متاح الآن</string>
+    <string name="update_whats_new">اطّلع على الجديد</string>
+    <string name="update_title">الجديد في PubPab %1$s</string>
+    <string name="update_current">الإصدار الحالي %1$s</string>
+    <string name="update_install">حدّث الآن</string>
+    <string name="update_later">لاحقًا</string>
+    <string name="update_downloading">جارٍ تنزيل التحديث…</string>
+    <string name="update_installing">جارٍ التثبيت… سيُغلق التطبيق عند الانتهاء، افتحه من جديد فقط</string>
+    <string name="update_check">البحث عن تحديثات</string>
+    <string name="update_checking">جارٍ البحث…</string>
+    <string name="update_up_to_date">لديك أحدث إصدار</string>
+    <string name="update_no_notes">لا توجد تفاصيل لهذا الإصدار</string>
+    <string name="update_check_failed">تعذّر البحث عن تحديثات — حاول مرة أخرى</string>
+    <string name="update_download_failed">تعذّر تنزيل التحديث — حاول مرة أخرى</string>
+    <string name="update_bad_file">لم يجتز التحديث الذي نُزّل التحقق، لذلك لم يُثبَّت</string>
+    <string name="update_allow_install">اسمح أولًا لـ PubPab بتثبيت التطبيقات، ثم اضغط «حدّث الآن» مرة أخرى</string>
+    <string name="update_install_failed">تعذّر تثبيت التحديث</string>
 </resources>

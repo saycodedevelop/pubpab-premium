@@ -121,4 +121,22 @@
     <string name="about_contact">Fale conosco</string>
     <string name="about_version">Versão %1$s</string>
     <string name="about_email_copied">Nenhum app de e-mail — endereço de e-mail copiado</string>
+
+    <string name="update_available">PubPab %1$s já está disponível</string>
+    <string name="update_whats_new">Ver novidades</string>
+    <string name="update_title">Novidades do PubPab %1$s</string>
+    <string name="update_current">Você está na versão %1$s</string>
+    <string name="update_install">Atualizar agora</string>
+    <string name="update_later">Mais tarde</string>
+    <string name="update_downloading">Baixando a atualização…</string>
+    <string name="update_installing">Instalando… o app vai fechar quando terminar, é só abrir de novo</string>
+    <string name="update_check">Procurar atualizações</string>
+    <string name="update_checking">Procurando…</string>
+    <string name="update_up_to_date">Você já está na versão mais recente</string>
+    <string name="update_no_notes">Esta versão não tem detalhes</string>
+    <string name="update_check_failed">Não foi possível procurar atualizações — tente de novo</string>
+    <string name="update_download_failed">Não foi possível baixar a atualização — tente de novo</string>
+    <string name="update_bad_file">A atualização baixada não passou na verificação, então não foi instalada</string>
+    <string name="update_allow_install">Primeiro permita que o PubPab instale apps e depois toque em Atualizar agora de novo</string>
+    <string name="update_install_failed">Não foi possível instalar a atualização</string>
 </resources>

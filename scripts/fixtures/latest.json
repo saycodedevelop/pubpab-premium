@@ -1,0 +1,45 @@
+{
+  "version": "9.8.7",
+  "notes": "- **In-app** updates\n  - Android",
+  "notes_i18n": {
+    "th": "- **อัปเดต** ในแอป\n  - Android",
+    "en": "- **In-app** updates\n  - Android"
+  },
+  "pub_date": "2026-01-31T12:00:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "SIG-PubPab-9.8.7-windows-setup.exe",
+      "url": "https://github.com/saycodedevelop/pubpab-premium/releases/download/v9.8.7/PubPab-9.8.7-windows-setup.exe"
+    },
+    "darwin-aarch64": {
+      "signature": "SIG-PubPab_9.8.7_aarch64.app.tar.gz",
+      "url": "https://github.com/saycodedevelop/pubpab-premium/releases/download/v9.8.7/PubPab_9.8.7_aarch64.app.tar.gz"
+    },
+    "darwin-x86_64": {
+      "signature": "SIG-PubPab_9.8.7_x64.app.tar.gz",
+      "url": "https://github.com/saycodedevelop/pubpab-premium/releases/download/v9.8.7/PubPab_9.8.7_x64.app.tar.gz"
+    },
+    "linux-x86_64": {
+      "signature": "SIG-PubPab_9.8.7_amd64.AppImage",
+      "url": "https://github.com/saycodedevelop/pubpab-premium/releases/download/v9.8.7/PubPab_9.8.7_amd64.AppImage"
+    },
+    "linux-x86_64-appimage": {
+      "signature": "SIG-PubPab_9.8.7_amd64.AppImage",
+      "url": "https://github.com/saycodedevelop/pubpab-premium/releases/download/v9.8.7/PubPab_9.8.7_amd64.AppImage"
+    },
+    "linux-x86_64-deb": {
+      "signature": "SIG-PubPab_9.8.7_amd64.deb",
+      "url": "https://github.com/saycodedevelop/pubpab-premium/releases/download/v9.8.7/PubPab_9.8.7_amd64.deb"
+    },
+    "linux-x86_64-rpm": {
+      "signature": "SIG-PubPab-9.8.7-1.x86_64.rpm",
+      "url": "https://github.com/saycodedevelop/pubpab-premium/releases/download/v9.8.7/PubPab-9.8.7-1.x86_64.rpm"
+    }
+  },
+  "android": {
+    "version": "9.8.7",
+    "versionCode": 9008007,
+    "url": "https://github.com/saycodedevelop/pubpab-premium/releases/download/v9.8.7/PubPab-9.8.7-android.apk",
+    "sha256": "abababababababababababababababababababababababababababababababab"
+  }
+}

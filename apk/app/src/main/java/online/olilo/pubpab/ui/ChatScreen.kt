@@ -95,6 +95,7 @@ import online.olilo.pubpab.protocol.ChatMessage
 import online.olilo.pubpab.protocol.FileMessage
 import online.olilo.pubpab.protocol.Peer
 import online.olilo.pubpab.protocol.TextMessage
+import online.olilo.pubpab.update.UpdateState
 
 /** สิ่งที่หน้าจอสั่งได้ (MainActivity เป็นคนทำ) */
 interface ChatActions {
@@ -128,11 +129,16 @@ fun ChatScreen(
     onDraft: (String) -> Unit,
     notices: SharedFlow<UiText>,
     actions: ChatActions,
+    update: UpdateState = UpdateState(),
+    /** null = แอปจาก store (ไม่มีอัปเดตในแอป) */
+    updates: UpdateActions? = null,
 ) {
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalContext.current.resources
     LaunchedEffect(notices) { notices.collect { snackbar.showSnackbar(it.resolve(resources)) } }
     var dialog by rememberSaveable { mutableStateOf<Dialog?>(null) }
+    // ตรวจจากหน้าเกี่ยวกับแล้วเจอ → ปิดหน้าเกี่ยวกับ ให้หน้าต่าง "มีอะไรใหม่" ขึ้นแทน
+    LaunchedEffect(update.open) { if (update.open && dialog == Dialog.About) dialog = null }
 
     Scaffold(
         topBar = { TopBar(state, onRoom = { dialog = Dialog.Room }, onName = { dialog = Dialog.Name }, onAbout = { dialog = Dialog.About }) },
@@ -147,6 +153,8 @@ fun ChatScreen(
                 .imePadding(),
         ) {
             state.fatal?.let { FatalBanner(it, state.roomCode != null, actions) }
+            val release = update.release
+            if (updates != null && release != null && !update.dismissed && !update.open) UpdateBanner(release, updates)
             PeerStrip(state)
             HorizontalDivider(color = MaterialTheme.colorScheme.outline)
             MessageList(Modifier.weight(1f), state, incoming, outgoing, actions)
@@ -163,9 +171,17 @@ fun ChatScreen(
     when (dialog) {
         Dialog.Room -> RoomDialog(state.roomCode, actions, onClose = { dialog = null })
         Dialog.Name -> NameDialog(state.you?.name.orEmpty(), state.config.maxNameLength, actions::rename, onClose = { dialog = null })
-        Dialog.About -> AboutDialog(onEmail = actions::contactEmail, onClose = { dialog = null })
+        Dialog.About -> AboutDialog(
+            onEmail = actions::contactEmail,
+            onClose = { dialog = null },
+            onCheckUpdate = updates?.let { it::checkUpdate },
+            checking = update.checking,
+            checkResult = update.checkResult?.resolve(resources),
+        )
         null -> Unit
     }
+    val release = update.release
+    if (updates != null && release != null && update.open) UpdateDialog(update, release, updates)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
