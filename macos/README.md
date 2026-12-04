@@ -10,7 +10,7 @@
 1. ดูว่า Mac ใช้ชิปอะไร: เมนู  → **About This Mac** (เกี่ยวกับ Mac เครื่องนี้)
    - ขึ้นว่า **Chip Apple M…** → โหลด `PubPab_<เวอร์ชัน>_aarch64.dmg`
    - ขึ้นว่า **Processor … Intel** → โหลด `PubPab_<เวอร์ชัน>_x64.dmg`
-2. โหลดไฟล์จากหน้า [Releases](https://github.com/saycodedevelop/pubpab-premium/releases) เปิดไฟล์ `.dmg` แล้วลาก **PubPab** ไปไว้ในโฟลเดอร์ **Applications**
+2. โหลดไฟล์จากหน้า [Release ล่าสุด](https://github.com/saycodedevelop/pubpab-premium/releases/latest) เปิดไฟล์ `.dmg` แล้วลาก **PubPab** ไปไว้ในโฟลเดอร์ **Applications**
 3. เปิดแอปครั้งแรก macOS จะไม่ยอมเปิด เพราะแอปยังไม่ได้ผ่านการตรวจของ Apple (notarize)
    - **macOS 15 Sequoia ขึ้นไป** กด **Done** แล้วไปที่ **System Settings → Privacy & Security** เลื่อนลงไปจะเห็น "PubPab was blocked…" กด **Open Anyway** ใส่รหัสผ่าน แล้วกด **Open Anyway** อีกครั้ง
    - **macOS 14 หรือเก่ากว่า** กด Control ค้างแล้วคลิกที่แอป เลือก **Open** แล้วกด **Open**

@@ -7,7 +7,7 @@
 
 ## ติดตั้ง
 
-1. โหลดไฟล์ `PubPab-<เวอร์ชัน>-windows-setup.exe` จากหน้า [Releases](https://github.com/saycodedevelop/pubpab-premium/releases)
+1. โหลดไฟล์ `PubPab-<เวอร์ชัน>-windows-setup.exe` จากหน้า [Release ล่าสุด](https://github.com/saycodedevelop/pubpab-premium/releases/latest)
 2. เปิดไฟล์ ถ้า Windows ขึ้นว่า "Windows protected your PC" ให้กด **More info** แล้วกด **Run anyway** (ตัวติดตั้งยังไม่ได้เซ็นชื่อผู้พัฒนา)
 3. ติดตั้งให้ผู้ใช้คนเดียว ไม่ต้องใช้สิทธิ์ admin
 4. ครั้งแรกที่ส่งไฟล์ Windows จะถามเรื่อง firewall ให้ติ๊ก **Private networks** แล้วกด **Allow** ไม่งั้นเครื่องอื่นจะโหลดผ่าน Wi-Fi ตรง ๆ ไม่ได้
