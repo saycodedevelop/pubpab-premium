@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Français (wording follows pubpab client/src/locales/fr.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">Salon %1$s</string>
+    <string name="status_auto_room">Salon automatique · même Wi-Fi</string>
+    <string name="status_connecting">Connexion…</string>
+    <string name="status_offline">Hors ligne</string>
+    <string name="room">Salon</string>
+    <string name="edit_name">Changer de nom</string>
+
+    <string name="retry">Réessayer</string>
+    <string name="go_auto_room">Aller au salon automatique</string>
+
+    <plurals name="peers_online">
+        <item quantity="one">%1$d appareil en ligne</item>
+        <item quantity="many">%1$d appareils en ligne</item>
+        <item quantity="other">%1$d appareils en ligne</item>
+    </plurals>
+    <string name="peers_not_joined">Pas encore dans un salon</string>
+    <string name="peers_empty_auto">Ouvrez PubPab sur un autre appareil du même Wi-Fi et vous vous verrez</string>
+    <string name="peers_empty_code">Envoyez le code du salon à un ami (bouton « %1$s ») et rejoignez le même salon</string>
+
+    <string name="chat_empty_title">Aucun message pour l\'instant</string>
+    <string name="chat_empty_hint">Écrivez pour discuter ou touchez + pour envoyer des fichiers</string>
+
+    <string name="file_not_in_app">Ce fichier n\'est plus dans l\'appli</string>
+    <plurals name="file_sending_to">
+        <item quantity="one">Envoi vers %1$d appareil</item>
+        <item quantity="many">Envoi vers %1$d appareils</item>
+        <item quantity="other">Envoi vers %1$d appareils</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="one">Envoyé %1$d fois · toujours disponible</item>
+        <item quantity="many">Envoyé %1$d fois · toujours disponible</item>
+        <item quantity="other">Envoyé %1$d fois · toujours disponible</item>
+    </plurals>
+    <string name="file_waiting">En attente de réception · gardez l\'appli ouverte</string>
+
+    <string name="file_from_web">Depuis le site web · recevoir dans un navigateur</string>
+    <string name="file_not_receivable">Réception impossible dans l\'appli</string>
+    <string name="open_website">Ouvrir le site</string>
+    <string name="file_tap_to_receive">Touchez pour recevoir via Wi-Fi</string>
+    <string name="file_sender_offline">L\'expéditeur est hors ligne</string>
+    <string name="file_saved">Enregistré dans Download/PubPab</string>
+    <string name="file_receive_failed">Réception impossible</string>
+    <string name="file_receive">Recevoir %1$s</string>
+    <string name="file_retry">Recevoir %1$s à nouveau</string>
+    <string name="file_cancel_receive">Annuler la réception de %1$s</string>
+    <string name="file_open">Ouvrir %1$s</string>
+
+    <string name="attach_files">Joindre des fichiers</string>
+    <string name="message_placeholder">Écrivez un message</string>
+    <string name="send_message">Envoyer le message</string>
+
+    <string name="room_current_code">Vous êtes dans le salon %1$s</string>
+    <string name="room_current_auto">Vous êtes dans le salon automatique — les appareils sur le même Wi-Fi ou la même box internet se voient automatiquement</string>
+    <string name="room_code_label">Code du salon à 6 chiffres</string>
+    <string name="room_join">Rejoindre ce salon</string>
+    <string name="room_create">Créer un nouveau salon</string>
+    <string name="room_share_link">Envoyer le lien du salon à des amis</string>
+    <string name="room_back_to_auto">Revenir au salon automatique</string>
+    <string name="room_open_in_browser">Ouvrir ce salon dans un navigateur (pour recevoir les fichiers du site web)</string>
+    <string name="close">Fermer</string>
+
+    <string name="name_title">Votre nom affiché</string>
+    <string name="name_random">Aléatoire</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+
+    <string name="notice_not_connected">Pas encore connecté — patientez un instant puis réessayez</string>
+    <plurals name="notice_share_pending">
+        <item quantity="one">%1$d fichier sera envoyé une fois connecté au salon</item>
+        <item quantity="many">%1$d fichiers seront envoyés une fois connecté au salon</item>
+        <item quantity="other">%1$d fichiers seront envoyés une fois connecté au salon</item>
+    </plurals>
+    <string name="notice_no_wifi">Connectez-vous d\'abord au Wi-Fi — l\'appli envoie les fichiers directement entre appareils du même Wi-Fi</string>
+    <string name="notice_share_unavailable">Impossible de rendre les fichiers disponibles au téléchargement</string>
+    <string name="notice_read_failed">Impossible de lire le fichier</string>
+    <string name="notice_send_failed">Impossible d\'envoyer %1$s — pas encore connecté</string>
+    <string name="notice_no_app_to_open">Aucune appli ne peut ouvrir ce fichier — retrouvez-le dans le dossier Download/PubPab</string>
+    <string name="notice_no_browser">Aucun navigateur sur cet appareil</string>
+
+    <string name="share_room_text">Rejoignez mon salon PubPab : %1$s</string>
+    <string name="share_room_title">Envoyer le lien du salon</string>
+
+    <string name="error_save_file">Impossible d\'enregistrer le fichier sur cet appareil</string>
+    <string name="error_lan_interrupted">Le téléchargement via le réseau local a été interrompu</string>
+    <string name="error_lan_unreachable">Impossible de joindre l\'expéditeur via le réseau local — soyez sur le même Wi-Fi</string>
+
+    <string name="error_bad_request">Requête invalide</string>
+    <string name="error_rate_limited">Envoi trop rapide — patientez un instant</string>
+    <string name="error_room_full">Le salon est plein</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="one">Le salon est plein (%1$d personne max.)</item>
+        <item quantity="many">Le salon est plein (%1$d personnes max.)</item>
+        <item quantity="other">Le salon est plein (%1$d personnes max.)</item>
+    </plurals>
+    <string name="error_too_long">Le message est trop long</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="one">Les messages sont limités à %1$d caractère</item>
+        <item quantity="many">Les messages sont limités à %1$d caractères</item>
+        <item quantity="other">Les messages sont limités à %1$d caractères</item>
+    </plurals>
+    <string name="error_not_ready">Connexion en cours — réessayez</string>
+    <string name="error_join_limited">Trop de nouveaux salons rejoints — patientez un instant puis réessayez</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="one">Trop de nouveaux salons rejoints — patientez environ %1$d minute puis réessayez</item>
+        <item quantity="many">Trop de nouveaux salons rejoints — patientez environ %1$d minutes puis réessayez</item>
+        <item quantity="other">Trop de nouveaux salons rejoints — patientez environ %1$d minutes puis réessayez</item>
+    </plurals>
+    <string name="error_unknown">Une erreur s\'est produite — réessayez</string>
+
+    <string name="device_app">Appli PubPab</string>
+    <string name="file_untitled">fichier</string>
+</resources>

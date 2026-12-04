@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา zh-Hant (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "PubPab 會直接與同一個 Wi-Fi 中的其他裝置收發檔案。";
+"NSDownloadsFolderUsageDescription" = "PubPab 會把收到的檔案儲存到「下載項目/PubPab」資料夾。";
+"NSDesktopFolderUsageDescription" = "PubPab 會開啟你選擇傳送的檔案，讓同一個 Wi-Fi 中的其他裝置下載。";
+"NSDocumentsFolderUsageDescription" = "PubPab 會開啟你選擇傳送的檔案，讓同一個 Wi-Fi 中的其他裝置下載。";

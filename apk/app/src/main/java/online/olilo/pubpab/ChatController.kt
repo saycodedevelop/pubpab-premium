@@ -43,7 +43,7 @@ data class ChatState(
     val messages: List<ChatMessage> = emptyList(),
     val config: ClientConfig = ClientConfig.DEFAULT,
     /** เข้าห้องไม่ได้ (ห้องเต็ม / เดารหัสถี่เกิน) — หยุดต่อใหม่จนผู้ใช้เลือก */
-    val fatal: String? = null,
+    val fatal: UiText? = null,
 )
 
 enum class TransferStatus { Connecting, Transferring, Done, Failed, Canceled }
@@ -55,7 +55,7 @@ data class Incoming(
     val size: Long,
     /** ไบต์/วินาที */
     val speed: Long = 0,
-    val error: String? = null,
+    val error: UiText? = null,
     val uri: Uri? = null,
 )
 
@@ -82,9 +82,9 @@ class ChatController(private val app: Application) {
     private val _outgoing = MutableStateFlow<Map<String, Outgoing>>(emptyMap())
     val outgoing: StateFlow<Map<String, Outgoing>> = _outgoing.asStateFlow()
 
-    /** ข้อความแจ้งเตือนสั้น ๆ (snackbar) */
-    private val _notices = MutableSharedFlow<String>(extraBufferCapacity = 8)
-    val notices: SharedFlow<String> = _notices.asSharedFlow()
+    /** ข้อความแจ้งเตือนสั้น ๆ (snackbar) — หน้าจอแปลงเป็นข้อความตามภาษาตอนแสดง */
+    private val _notices = MutableSharedFlow<UiText>(extraBufferCapacity = 8)
+    val notices: SharedFlow<UiText> = _notices.asSharedFlow()
 
     /** ข้อความที่แชร์มาจากแอปอื่น — ใส่รอในช่องพิมพ์ */
     val draft = MutableStateFlow("")
@@ -137,13 +137,13 @@ class ChatController(private val app: Application) {
         val text = raw.replace("\r\n", "\n").trim()
         if (text.isEmpty()) return false
         val max = _state.value.config.maxTextLength
-        if (text.length > max) return notice("ข้อความยาวเกิน $max ตัวอักษร").let { false }
-        if (!socket.send(Protocol.chat(text))) return notice("ยังไม่ได้เชื่อมต่อ ลองใหม่อีกที").let { false }
+        if (text.length > max) return notice(serverErrorText("too-long", max)).let { false }
+        if (!socket.send(Protocol.chat(text))) return notice(uiText(R.string.notice_not_connected)).let { false }
         return true
     }
 
     fun rename(raw: String) {
-        val name = raw.trim().take(_state.value.config.maxNameLength).ifEmpty { Identity.randomName() }
+        val name = raw.trim().take(_state.value.config.maxNameLength).ifEmpty { Identity.randomName(identity.locale) }
         identity.name = name
         socket.send(Protocol.rename(name))
     }
@@ -153,21 +153,22 @@ class ChatController(private val app: Application) {
         if (uris.isEmpty()) return
         if (_state.value.connection != Connection.Online) {
             pendingShares += uris
-            return notice("จะส่ง ${uris.size} ไฟล์เมื่อเชื่อมต่อห้องแล้ว")
+            return notice(UiText.Plural(R.plurals.notice_share_pending, uris.size))
         }
         val ips = LanFetcher.localAddresses()
-        if (ips.isEmpty()) return notice("ต่อ Wi-Fi ก่อนนะ — แอปส่งไฟล์ตรงถึงกันในวง Wi-Fi")
-        val port = runCatching { server.start() }.getOrElse { return notice("เปิดให้โหลดไฟล์ไม่ได้") }
+        if (ips.isEmpty()) return notice(uiText(R.string.notice_no_wifi))
+        val port = runCatching { server.start() }.getOrElse { return notice(uiText(R.string.notice_share_unavailable)) }
+        val untitled = app.getString(R.string.file_untitled)
         scope.launch {
             uris.forEachIndexed { i, uri ->
                 if (i > 0) delay(OFFER_GAP_MS) // server จำกัดความถี่ข้อความต่อคน
-                val source = withContext(Dispatchers.IO) { runCatching { UriSource.from(app.contentResolver, uri) }.getOrNull() }
-                if (source == null) return@forEachIndexed notice("อ่านไฟล์ไม่ได้")
+                val source = withContext(Dispatchers.IO) { runCatching { UriSource.from(app.contentResolver, uri, untitled) }.getOrNull() }
+                if (source == null) return@forEachIndexed notice(uiText(R.string.notice_read_failed))
                 val shared = server.share(source)
                 val urls = ips.map { LanUrl.build(it, port, shared.id, shared.key) }
                 if (!socket.send(Protocol.fileOffer(shared.id, source.name, source.size, source.mime, urls))) {
                     server.unshare(shared.id)
-                    notice("ส่ง ${source.name} ไม่สำเร็จ — ยังไม่ได้เชื่อมต่อ")
+                    notice(uiText(R.string.notice_send_failed, source.name))
                 }
             }
             refreshOutgoing()
@@ -185,7 +186,7 @@ class ChatController(private val app: Application) {
             val target = try {
                 withContext(Dispatchers.IO) { DownloadTarget.create(app.contentResolver, f.name, f.mime) }
             } catch (e: Exception) {
-                return@launch setIncoming(f.id) { it.copy(status = TransferStatus.Failed, error = "บันทึกไฟล์ลงเครื่องไม่ได้") }
+                return@launch setIncoming(f.id) { it.copy(status = TransferStatus.Failed, error = uiText(R.string.error_save_file)) }
             }
             val started = SystemClock.elapsedRealtime()
             var lastUi = 0L
@@ -209,7 +210,7 @@ class ChatController(private val app: Application) {
                 throw e
             } catch (e: Exception) {
                 target.discard()
-                val error = if (e is LanUnreachable) e.message else "การโหลดผ่าน LAN ขาดกลางทาง"
+                val error = uiText(if (e is LanUnreachable) R.string.error_lan_unreachable else R.string.error_lan_interrupted)
                 setIncoming(f.id) { it.copy(status = TransferStatus.Failed, error = error) }
             }
         }
@@ -247,12 +248,13 @@ class ChatController(private val app: Application) {
             }
             is ServerMsg.Message -> _state.update { s -> s.copy(messages = (s.messages + msg.message).takeLast(MAX_MESSAGES)) }
             is ServerMsg.Error -> {
+                val text = serverErrorText(msg.code, msg.limit)
                 if (msg.code in Protocol.FATAL_ERRORS) {
                     socket.stop()
                     running = false
-                    _state.update { it.copy(connection = Connection.Offline, fatal = msg.message) }
+                    _state.update { it.copy(connection = Connection.Offline, fatal = text) }
                 } else {
-                    notice(msg.message)
+                    notice(text)
                 }
             }
         }
@@ -288,7 +290,7 @@ class ChatController(private val app: Application) {
         _incoming.update { map -> map[fileId]?.let { map + (fileId to change(it)) } ?: map }
     }
 
-    fun notice(text: String) {
+    fun notice(text: UiText) {
         _notices.tryEmit(text)
     }
 

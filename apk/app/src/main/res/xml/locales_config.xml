@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ภาษาที่แอปมี (ตรงกับ res/values-xx) — Android 13+ ให้เลือกภาษาของแอปนี้แยกจากเครื่องได้ -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="th" />
+    <locale android:name="zh-CN" />
+    <locale android:name="zh-TW" />
+    <locale android:name="ja" />
+    <locale android:name="ko" />
+    <locale android:name="vi" />
+    <locale android:name="in" /> <!-- อินโดนีเซีย: Android ใช้รหัสเก่า in (ตรงกับ values-in) -->
+    <locale android:name="es" />
+    <locale android:name="fr" />
+    <locale android:name="de" />
+    <locale android:name="pt-BR" />
+    <locale android:name="ru" />
+    <locale android:name="hi" />
+    <locale android:name="ar" />
+</locale-config>

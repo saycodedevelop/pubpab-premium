@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tiếng Việt (wording follows pubpab client/src/locales/vi.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">Phòng %1$s</string>
+    <string name="status_auto_room">Phòng tự động · cùng Wi-Fi</string>
+    <string name="status_connecting">Đang kết nối…</string>
+    <string name="status_offline">Ngoại tuyến</string>
+    <string name="room">Phòng</string>
+    <string name="edit_name">Đổi tên</string>
+
+    <string name="retry">Thử lại</string>
+    <string name="go_auto_room">Vào phòng tự động</string>
+
+    <plurals name="peers_online">
+        <item quantity="other">%1$d thiết bị trực tuyến</item>
+    </plurals>
+    <string name="peers_not_joined">Chưa vào phòng</string>
+    <string name="peers_empty_auto">Mở PubPab trên thiết bị khác dùng chung Wi-Fi là sẽ thấy nhau</string>
+    <string name="peers_empty_code">Gửi mã phòng cho bạn bè (nút “%1$s”) rồi vào cùng phòng</string>
+
+    <string name="chat_empty_title">Chưa có tin nhắn</string>
+    <string name="chat_empty_hint">Nhập để trò chuyện, hoặc bấm + để gửi tệp</string>
+
+    <string name="file_not_in_app">Tệp không còn trong ứng dụng</string>
+    <plurals name="file_sending_to">
+        <item quantity="other">Đang gửi cho %1$d thiết bị</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="other">Đã gửi %1$d lần · vẫn nhận được</item>
+    </plurals>
+    <string name="file_waiting">Đang chờ nhận · hãy để ứng dụng mở</string>
+
+    <string name="file_from_web">Gửi từ trang web · nhận trong trình duyệt</string>
+    <string name="file_not_receivable">Không nhận được trong ứng dụng</string>
+    <string name="open_website">Mở trang web</string>
+    <string name="file_tap_to_receive">Bấm để nhận qua Wi-Fi</string>
+    <string name="file_sender_offline">Người gửi đã ngoại tuyến, không nhận được</string>
+    <string name="file_saved">Đã lưu vào Download/PubPab</string>
+    <string name="file_receive_failed">Nhận không thành công</string>
+    <string name="file_receive">Nhận %1$s</string>
+    <string name="file_retry">Nhận lại %1$s</string>
+    <string name="file_cancel_receive">Hủy nhận %1$s</string>
+    <string name="file_open">Mở %1$s</string>
+
+    <string name="attach_files">Đính kèm tệp</string>
+    <string name="message_placeholder">Nhập tin nhắn</string>
+    <string name="send_message">Gửi tin nhắn</string>
+
+    <string name="room_current_code">Bạn đang ở phòng %1$s</string>
+    <string name="room_current_auto">Bạn đang ở phòng tự động — thiết bị dùng chung Wi-Fi/mạng nhà sẽ thấy nhau</string>
+    <string name="room_code_label">Mã phòng 6 số</string>
+    <string name="room_join">Vào phòng này</string>
+    <string name="room_create">Tạo phòng mới</string>
+    <string name="room_share_link">Gửi liên kết phòng cho bạn bè</string>
+    <string name="room_back_to_auto">Quay lại phòng tự động</string>
+    <string name="room_open_in_browser">Mở phòng này trong trình duyệt (để nhận tệp từ trang web)</string>
+    <string name="close">Đóng</string>
+
+    <string name="name_title">Tên người khác nhìn thấy</string>
+    <string name="name_random">Ngẫu nhiên</string>
+    <string name="save">Lưu</string>
+    <string name="cancel">Hủy</string>
+
+    <string name="notice_not_connected">Chưa kết nối — chờ một chút rồi thử lại</string>
+    <plurals name="notice_share_pending">
+        <item quantity="other">Sẽ gửi %1$d tệp khi đã kết nối phòng</item>
+    </plurals>
+    <string name="notice_no_wifi">Hãy kết nối Wi-Fi trước — ứng dụng gửi tệp trực tiếp giữa các thiết bị dùng chung Wi-Fi</string>
+    <string name="notice_share_unavailable">Không chia sẻ được tệp để tải xuống</string>
+    <string name="notice_read_failed">Không đọc được tệp</string>
+    <string name="notice_send_failed">Không gửi được %1$s — chưa kết nối</string>
+    <string name="notice_no_app_to_open">Không có ứng dụng nào mở được tệp này — xem trong thư mục Download/PubPab</string>
+    <string name="notice_no_browser">Máy này không có trình duyệt</string>
+
+    <string name="share_room_text">Vào phòng PubPab của mình nhé: %1$s</string>
+    <string name="share_room_title">Gửi liên kết phòng</string>
+
+    <string name="error_save_file">Không lưu được tệp vào máy</string>
+    <string name="error_lan_interrupted">Tải qua LAN bị gián đoạn</string>
+    <string name="error_lan_unreachable">Không kết nối được người gửi qua LAN — cần dùng chung Wi-Fi</string>
+
+    <string name="error_bad_request">Yêu cầu không hợp lệ</string>
+    <string name="error_rate_limited">Gửi quá nhanh — chờ một chút</string>
+    <string name="error_room_full">Phòng đã đầy</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="other">Phòng đã đầy (tối đa %1$d người)</item>
+    </plurals>
+    <string name="error_too_long">Tin nhắn quá dài</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="other">Tin nhắn tối đa %1$d ký tự</item>
+    </plurals>
+    <string name="error_not_ready">Vẫn đang kết nối — hãy thử lại</string>
+    <string name="error_join_limited">Vào phòng mã mới quá thường xuyên — chờ một lát rồi thử lại</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="other">Vào phòng mã mới quá thường xuyên — chờ khoảng %1$d phút rồi thử lại</item>
+    </plurals>
+    <string name="error_unknown">Đã xảy ra lỗi — hãy thử lại</string>
+
+    <string name="device_app">Ứng dụng PubPab</string>
+    <string name="file_untitled">tệp</string>
+</resources>

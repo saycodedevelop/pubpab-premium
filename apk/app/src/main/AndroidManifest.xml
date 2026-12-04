@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -7,6 +8,8 @@
     <!--
       usesCleartextTraffic: ลิงก์ไฟล์ในวง LAN เป็น http://192.168.x.x (ไม่มีใบรับรอง https ในบ้าน)
       ห้องแชทยังเป็น wss:// เหมือนเดิม และแอปโหลดเฉพาะลิงก์ที่เป็น IP ในวง LAN เท่านั้น (LanUrl.isValid)
+      localeConfig: Android 13+ เลือกภาษาแยกให้แอปนี้ได้ใน ตั้งค่า > แอป > ภาษา (รายการภาษาใน xml/locales_config)
+      supportsRtl: ภาษาอาหรับวางจากขวาไปซ้าย
     -->
     <application
         android:name=".PubPabApplication"
@@ -14,10 +17,12 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.PubPab"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="true"
+        tools:targetApi="33">
 
         <activity
             android:name=".MainActivity"

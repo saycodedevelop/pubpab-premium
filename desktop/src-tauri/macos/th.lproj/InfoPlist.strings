@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา th (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "PubPab ส่งและรับไฟล์ตรงกับเครื่องอื่นใน Wi-Fi เดียวกัน";
+"NSDownloadsFolderUsageDescription" = "PubPab บันทึกไฟล์ที่ได้รับลงโฟลเดอร์ Downloads/PubPab";
+"NSDesktopFolderUsageDescription" = "PubPab เปิดไฟล์ที่คุณเลือกส่ง ให้เครื่องอื่นใน Wi-Fi เดียวกันโหลดได้";
+"NSDocumentsFolderUsageDescription" = "PubPab เปิดไฟล์ที่คุณเลือกส่ง ให้เครื่องอื่นใน Wi-Fi เดียวกันโหลดได้";

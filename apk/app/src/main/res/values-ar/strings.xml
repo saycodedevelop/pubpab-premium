@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- العربية (wording follows pubpab client/src/locales/ar.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">غرفة %1$s</string>
+    <string name="status_auto_room">الغرفة التلقائية · شبكة Wi-Fi نفسها</string>
+    <string name="status_connecting">جارٍ الاتصال…</string>
+    <string name="status_offline">غير متصل</string>
+    <string name="room">الغرفة</string>
+    <string name="edit_name">تغيير الاسم</string>
+
+    <string name="retry">إعادة المحاولة</string>
+    <string name="go_auto_room">الذهاب إلى الغرفة التلقائية</string>
+
+    <plurals name="peers_online">
+        <item quantity="zero">متصل الآن: %1$d جهاز</item>
+        <item quantity="one">متصل الآن: جهاز واحد</item>
+        <item quantity="two">متصل الآن: جهازان</item>
+        <item quantity="few">متصل الآن: %1$d أجهزة</item>
+        <item quantity="many">متصل الآن: %1$d جهازًا</item>
+        <item quantity="other">متصل الآن: %1$d جهاز</item>
+    </plurals>
+    <string name="peers_not_joined">لم تدخل أي غرفة بعد</string>
+    <string name="peers_empty_auto">افتح PubPab على جهاز آخر متصل بشبكة Wi-Fi نفسها وستظهر الأجهزة لبعضها تلقائيًا</string>
+    <string name="peers_empty_code">أرسل رمز الغرفة إلى صديقك (زر «%1$s») ليدخل الغرفة نفسها</string>
+
+    <string name="chat_empty_title">لا توجد رسائل بعد</string>
+    <string name="chat_empty_hint">اكتب للدردشة، أو اضغط + لإرسال ملفات</string>
+
+    <string name="file_not_in_app">هذا الملف لم يعد في التطبيق</string>
+    <plurals name="file_sending_to">
+        <item quantity="zero">جارٍ الإرسال إلى %1$d جهاز</item>
+        <item quantity="one">جارٍ الإرسال إلى جهاز واحد</item>
+        <item quantity="two">جارٍ الإرسال إلى جهازين</item>
+        <item quantity="few">جارٍ الإرسال إلى %1$d أجهزة</item>
+        <item quantity="many">جارٍ الإرسال إلى %1$d جهازًا</item>
+        <item quantity="other">جارٍ الإرسال إلى %1$d جهاز</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="zero">أُرسل %1$d مرة · لا يزال متاحًا</item>
+        <item quantity="one">أُرسل مرة واحدة · لا يزال متاحًا</item>
+        <item quantity="two">أُرسل مرتين · لا يزال متاحًا</item>
+        <item quantity="few">أُرسل %1$d مرات · لا يزال متاحًا</item>
+        <item quantity="many">أُرسل %1$d مرة · لا يزال متاحًا</item>
+        <item quantity="other">أُرسل %1$d مرة · لا يزال متاحًا</item>
+    </plurals>
+    <string name="file_waiting">بانتظار الاستلام · أبقِ التطبيق مفتوحًا</string>
+
+    <string name="file_from_web">من الموقع · الاستلام في المتصفح</string>
+    <string name="file_not_receivable">لا يمكن الاستلام في التطبيق</string>
+    <string name="open_website">فتح الموقع</string>
+    <string name="file_tap_to_receive">اضغط للاستلام عبر شبكة Wi-Fi</string>
+    <string name="file_sender_offline">المُرسِل غير متصل</string>
+    <string name="file_saved">تم الحفظ في Download/PubPab</string>
+    <string name="file_receive_failed">تعذّر الاستلام</string>
+    <string name="file_receive">استلام %1$s</string>
+    <string name="file_retry">إعادة استلام %1$s</string>
+    <string name="file_cancel_receive">إلغاء استلام %1$s</string>
+    <string name="file_open">فتح %1$s</string>
+
+    <string name="attach_files">إرفاق ملفات</string>
+    <string name="message_placeholder">اكتب رسالة</string>
+    <string name="send_message">إرسال الرسالة</string>
+
+    <string name="room_current_code">أنت الآن في غرفة %1$s</string>
+    <string name="room_current_auto">أنت الآن في الغرفة التلقائية — الأجهزة المتصلة بشبكة Wi-Fi نفسها أو بإنترنت المنزل نفسه تظهر لبعضها تلقائيًا</string>
+    <string name="room_code_label">رمز الغرفة من 6 أرقام</string>
+    <string name="room_join">دخول هذه الغرفة</string>
+    <string name="room_create">إنشاء غرفة جديدة</string>
+    <string name="room_share_link">إرسال رابط الغرفة إلى الأصدقاء</string>
+    <string name="room_back_to_auto">العودة إلى الغرفة التلقائية</string>
+    <string name="room_open_in_browser">فتح هذه الغرفة في المتصفح (لاستلام الملفات من الموقع)</string>
+    <string name="close">إغلاق</string>
+
+    <string name="name_title">اسمك الظاهر للآخرين</string>
+    <string name="name_random">عشوائي</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+
+    <string name="notice_not_connected">غير متصل بعد — انتظر قليلًا ثم أعد المحاولة</string>
+    <plurals name="notice_share_pending">
+        <item quantity="zero">سيتم إرسال %1$d ملف بمجرد الاتصال بالغرفة</item>
+        <item quantity="one">سيتم إرسال ملف واحد بمجرد الاتصال بالغرفة</item>
+        <item quantity="two">سيتم إرسال ملفين بمجرد الاتصال بالغرفة</item>
+        <item quantity="few">سيتم إرسال %1$d ملفات بمجرد الاتصال بالغرفة</item>
+        <item quantity="many">سيتم إرسال %1$d ملفًا بمجرد الاتصال بالغرفة</item>
+        <item quantity="other">سيتم إرسال %1$d ملف بمجرد الاتصال بالغرفة</item>
+    </plurals>
+    <string name="notice_no_wifi">اتصل بشبكة Wi-Fi أولًا — يرسل التطبيق الملفات مباشرة بين الأجهزة على شبكة Wi-Fi نفسها</string>
+    <string name="notice_share_unavailable">تعذّر إتاحة الملفات للتنزيل</string>
+    <string name="notice_read_failed">تعذّرت قراءة الملف</string>
+    <string name="notice_send_failed">تعذّر إرسال «%1$s» — غير متصل بعد</string>
+    <string name="notice_no_app_to_open">لا يوجد تطبيق يمكنه فتح هذا الملف — تجده في مجلد Download/PubPab</string>
+    <string name="notice_no_browser">لا يوجد متصفح على هذا الجهاز</string>
+
+    <string name="share_room_text">انضم إلى غرفتي على PubPab: %1$s</string>
+    <string name="share_room_title">إرسال رابط الغرفة</string>
+
+    <string name="error_save_file">تعذّر حفظ الملف على هذا الجهاز</string>
+    <string name="error_lan_interrupted">انقطع التنزيل عبر الشبكة المحلية</string>
+    <string name="error_lan_unreachable">تعذّر الوصول إلى المُرسِل عبر الشبكة المحلية — يجب أن تكونا على شبكة Wi-Fi نفسها</string>
+
+    <string name="error_bad_request">طلب غير صالح</string>
+    <string name="error_rate_limited">الإرسال سريع جدًا — انتظر قليلًا</string>
+    <string name="error_room_full">الغرفة ممتلئة</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="zero">الغرفة ممتلئة (الحد الأقصى %1$d شخص)</item>
+        <item quantity="one">الغرفة ممتلئة (الحد الأقصى شخص واحد)</item>
+        <item quantity="two">الغرفة ممتلئة (الحد الأقصى شخصان)</item>
+        <item quantity="few">الغرفة ممتلئة (الحد الأقصى %1$d أشخاص)</item>
+        <item quantity="many">الغرفة ممتلئة (الحد الأقصى %1$d شخصًا)</item>
+        <item quantity="other">الغرفة ممتلئة (الحد الأقصى %1$d شخص)</item>
+    </plurals>
+    <string name="error_too_long">الرسالة طويلة جدًا</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="zero">الحد الأقصى للرسالة %1$d حرف</item>
+        <item quantity="one">الحد الأقصى للرسالة حرف واحد</item>
+        <item quantity="two">الحد الأقصى للرسالة حرفان</item>
+        <item quantity="few">الحد الأقصى للرسالة %1$d أحرف</item>
+        <item quantity="many">الحد الأقصى للرسالة %1$d حرفًا</item>
+        <item quantity="other">الحد الأقصى للرسالة %1$d حرف</item>
+    </plurals>
+    <string name="error_not_ready">لا يزال الاتصال جاريًا — أعد المحاولة</string>
+    <string name="error_join_limited">دخلت غرفًا جديدة مرات كثيرة — انتظر قليلًا ثم أعد المحاولة</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="zero">دخلت غرفًا جديدة مرات كثيرة — انتظر نحو %1$d دقيقة ثم أعد المحاولة</item>
+        <item quantity="one">دخلت غرفًا جديدة مرات كثيرة — انتظر نحو دقيقة واحدة ثم أعد المحاولة</item>
+        <item quantity="two">دخلت غرفًا جديدة مرات كثيرة — انتظر نحو دقيقتين ثم أعد المحاولة</item>
+        <item quantity="few">دخلت غرفًا جديدة مرات كثيرة — انتظر نحو %1$d دقائق ثم أعد المحاولة</item>
+        <item quantity="many">دخلت غرفًا جديدة مرات كثيرة — انتظر نحو %1$d دقيقة ثم أعد المحاولة</item>
+        <item quantity="other">دخلت غرفًا جديدة مرات كثيرة — انتظر نحو %1$d دقيقة ثم أعد المحاولة</item>
+    </plurals>
+    <string name="error_unknown">حدث خطأ ما — أعد المحاولة</string>
+
+    <string name="device_app">تطبيق PubPab</string>
+    <string name="file_untitled">ملف</string>
+</resources>

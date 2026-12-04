@@ -58,7 +58,7 @@ pub fn finish(part: &Path, dir: &Path, name: &str) -> io::Result<PathBuf> {
             Err(e) => return Err(e),
         }
     }
-    Err(io::Error::new(io::ErrorKind::AlreadyExists, "มีไฟล์ชื่อนี้อยู่แล้วเยอะเกินไป"))
+    Err(io::Error::new(io::ErrorKind::AlreadyExists, "too many files with this name"))
 }
 
 /// ลบไฟล์ที่โหลดค้างจากครั้งก่อน (แอปปิดกลางทาง)

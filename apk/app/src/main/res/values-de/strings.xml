@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deutsch (wording follows pubpab client/src/locales/de.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">Raum %1$s</string>
+    <string name="status_auto_room">Automatischer Raum · selbes WLAN</string>
+    <string name="status_connecting">Verbinden…</string>
+    <string name="status_offline">Offline</string>
+    <string name="room">Raum</string>
+    <string name="edit_name">Namen ändern</string>
+
+    <string name="retry">Erneut versuchen</string>
+    <string name="go_auto_room">Zum automatischen Raum</string>
+
+    <plurals name="peers_online">
+        <item quantity="one">%1$d Gerät online</item>
+        <item quantity="other">%1$d Geräte online</item>
+    </plurals>
+    <string name="peers_not_joined">Noch in keinem Raum</string>
+    <string name="peers_empty_auto">Öffne PubPab auf einem anderen Gerät im selben WLAN, dann seht ihr euch gegenseitig</string>
+    <string name="peers_empty_code">Schick einem Freund den Raumcode (Schaltfläche „%1$s“) und tretet demselben Raum bei</string>
+
+    <string name="chat_empty_title">Noch keine Nachrichten</string>
+    <string name="chat_empty_hint">Schreib eine Nachricht oder tippe auf +, um Dateien zu senden</string>
+
+    <string name="file_not_in_app">Diese Datei ist nicht mehr in der App</string>
+    <plurals name="file_sending_to">
+        <item quantity="one">Wird an %1$d Gerät gesendet</item>
+        <item quantity="other">Wird an %1$d Geräten gesendet</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="one">%1$d× gesendet · weiterhin verfügbar</item>
+        <item quantity="other">%1$d× gesendet · weiterhin verfügbar</item>
+    </plurals>
+    <string name="file_waiting">Wartet auf Empfang · App geöffnet lassen</string>
+
+    <string name="file_from_web">Von der Website · im Browser empfangen</string>
+    <string name="file_not_receivable">In der App nicht empfangbar</string>
+    <string name="open_website">Website öffnen</string>
+    <string name="file_tap_to_receive">Tippen, um per WLAN zu empfangen</string>
+    <string name="file_sender_offline">Der Absender ist offline</string>
+    <string name="file_saved">In Download/PubPab gespeichert</string>
+    <string name="file_receive_failed">Empfang fehlgeschlagen</string>
+    <string name="file_receive">%1$s empfangen</string>
+    <string name="file_retry">%1$s erneut empfangen</string>
+    <string name="file_cancel_receive">Empfang von %1$s abbrechen</string>
+    <string name="file_open">%1$s öffnen</string>
+
+    <string name="attach_files">Dateien anhängen</string>
+    <string name="message_placeholder">Nachricht schreiben</string>
+    <string name="send_message">Nachricht senden</string>
+
+    <string name="room_current_code">Du bist im Raum %1$s</string>
+    <string name="room_current_auto">Du bist im automatischen Raum — Geräte im selben WLAN oder Heimnetz sehen sich gegenseitig</string>
+    <string name="room_code_label">6-stelliger Raumcode</string>
+    <string name="room_join">Diesem Raum beitreten</string>
+    <string name="room_create">Neuen Raum erstellen</string>
+    <string name="room_share_link">Raumlink an Freunde senden</string>
+    <string name="room_back_to_auto">Zurück zum automatischen Raum</string>
+    <string name="room_open_in_browser">Diesen Raum im Browser öffnen (um Dateien von der Website zu empfangen)</string>
+    <string name="close">Schließen</string>
+
+    <string name="name_title">Dein angezeigter Name</string>
+    <string name="name_random">Zufällig</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+
+    <string name="notice_not_connected">Noch nicht verbunden — kurz warten und erneut versuchen</string>
+    <plurals name="notice_share_pending">
+        <item quantity="one">%1$d Datei wird gesendet, sobald die Verbindung zum Raum steht</item>
+        <item quantity="other">%1$d Dateien werden gesendet, sobald die Verbindung zum Raum steht</item>
+    </plurals>
+    <string name="notice_no_wifi">Verbinde dich zuerst mit dem WLAN — die App sendet Dateien direkt zwischen Geräten im selben WLAN</string>
+    <string name="notice_share_unavailable">Dateien konnten nicht zum Download bereitgestellt werden</string>
+    <string name="notice_read_failed">Datei konnte nicht gelesen werden</string>
+    <string name="notice_send_failed">„%1$s“ konnte nicht gesendet werden — noch nicht verbunden</string>
+    <string name="notice_no_app_to_open">Keine App kann diese Datei öffnen — du findest sie im Ordner Download/PubPab</string>
+    <string name="notice_no_browser">Kein Browser auf diesem Gerät</string>
+
+    <string name="share_room_text">Komm in meinen PubPab-Raum: %1$s</string>
+    <string name="share_room_title">Raumlink senden</string>
+
+    <string name="error_save_file">Datei konnte nicht auf diesem Gerät gespeichert werden</string>
+    <string name="error_lan_interrupted">Der LAN-Download wurde unterbrochen</string>
+    <string name="error_lan_unreachable">Absender per LAN nicht erreichbar — ihr müsst im selben WLAN sein</string>
+
+    <string name="error_bad_request">Ungültige Anfrage</string>
+    <string name="error_rate_limited">Zu schnell gesendet — kurz warten</string>
+    <string name="error_room_full">Der Raum ist voll</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="one">Der Raum ist voll (max. %1$d Person)</item>
+        <item quantity="other">Der Raum ist voll (max. %1$d Personen)</item>
+    </plurals>
+    <string name="error_too_long">Die Nachricht ist zu lang</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="one">Nachrichten dürfen höchstens %1$d Zeichen haben</item>
+        <item quantity="other">Nachrichten dürfen höchstens %1$d Zeichen haben</item>
+    </plurals>
+    <string name="error_not_ready">Verbindung wird noch aufgebaut — erneut versuchen</string>
+    <string name="error_join_limited">Zu oft neue Code-Räume betreten — einen Moment warten und erneut versuchen</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="one">Zu oft neue Code-Räume betreten — etwa %1$d Minute warten und erneut versuchen</item>
+        <item quantity="other">Zu oft neue Code-Räume betreten — etwa %1$d Minuten warten und erneut versuchen</item>
+    </plurals>
+    <string name="error_unknown">Etwas ist schiefgelaufen — erneut versuchen</string>
+
+    <string name="device_app">PubPab-App</string>
+    <string name="file_untitled">Datei</string>
+</resources>

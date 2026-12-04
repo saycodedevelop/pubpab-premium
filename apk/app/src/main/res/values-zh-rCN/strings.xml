@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简体中文 (wording follows pubpab client/src/locales/zh-CN.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">房间 %1$s</string>
+    <string name="status_auto_room">自动房间 · 同一 Wi-Fi</string>
+    <string name="status_connecting">正在连接…</string>
+    <string name="status_offline">离线</string>
+    <string name="room">房间</string>
+    <string name="edit_name">修改名字</string>
+
+    <string name="retry">重试</string>
+    <string name="go_auto_room">前往自动房间</string>
+
+    <plurals name="peers_online">
+        <item quantity="other">%1$d 台设备在线</item>
+    </plurals>
+    <string name="peers_not_joined">尚未进入房间</string>
+    <string name="peers_empty_auto">在连接同一 Wi-Fi 的其他设备上打开 PubPab，就能互相看到</string>
+    <string name="peers_empty_code">把房间密码发给朋友（「%1$s」按钮），然后进入同一个房间</string>
+
+    <string name="chat_empty_title">还没有消息</string>
+    <string name="chat_empty_hint">输入文字聊天，或点 + 发送文件</string>
+
+    <string name="file_not_in_app">文件已不在应用中</string>
+    <plurals name="file_sending_to">
+        <item quantity="other">正在发送给 %1$d 台设备</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="other">已发送 %1$d 次 · 仍可接收</item>
+    </plurals>
+    <string name="file_waiting">等待对方接收 · 请保持应用打开</string>
+
+    <string name="file_from_web">来自网页 · 请在浏览器中接收</string>
+    <string name="file_not_receivable">无法在应用中接收</string>
+    <string name="open_website">打开网站</string>
+    <string name="file_tap_to_receive">点击通过 Wi-Fi 接收</string>
+    <string name="file_sender_offline">发送者已离线，无法接收</string>
+    <string name="file_saved">已保存到 Download/PubPab</string>
+    <string name="file_receive_failed">接收失败</string>
+    <string name="file_receive">接收 %1$s</string>
+    <string name="file_retry">重新接收 %1$s</string>
+    <string name="file_cancel_receive">取消接收 %1$s</string>
+    <string name="file_open">打开 %1$s</string>
+
+    <string name="attach_files">添加文件</string>
+    <string name="message_placeholder">输入消息</string>
+    <string name="send_message">发送消息</string>
+
+    <string name="room_current_code">你现在在房间 %1$s</string>
+    <string name="room_current_auto">你现在在自动房间 — 连接同一 Wi-Fi/家庭网络的设备会自动互相看到</string>
+    <string name="room_code_label">6 位房间密码</string>
+    <string name="room_join">进入此房间</string>
+    <string name="room_create">创建新房间</string>
+    <string name="room_share_link">把房间链接发给朋友</string>
+    <string name="room_back_to_auto">返回自动房间</string>
+    <string name="room_open_in_browser">在浏览器中打开此房间（接收网页发送的文件）</string>
+    <string name="close">关闭</string>
+
+    <string name="name_title">别人看到的名字</string>
+    <string name="name_random">随机</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+
+    <string name="notice_not_connected">尚未连接 — 请稍等后重试</string>
+    <plurals name="notice_share_pending">
+        <item quantity="other">连接到房间后将发送 %1$d 个文件</item>
+    </plurals>
+    <string name="notice_no_wifi">请先连接 Wi-Fi — 此应用在同一 Wi-Fi 内的设备之间直接发送文件</string>
+    <string name="notice_share_unavailable">无法提供文件下载</string>
+    <string name="notice_read_failed">无法读取文件</string>
+    <string name="notice_send_failed">无法发送「%1$s」：尚未连接</string>
+    <string name="notice_no_app_to_open">没有可以打开此文件的应用 — 可在 Download/PubPab 文件夹中找到</string>
+    <string name="notice_no_browser">本机没有浏览器</string>
+
+    <string name="share_room_text">一起进入我的 PubPab 房间：%1$s</string>
+    <string name="share_room_title">发送房间链接</string>
+
+    <string name="error_save_file">无法将文件保存到本机</string>
+    <string name="error_lan_interrupted">局域网下载中断</string>
+    <string name="error_lan_unreachable">无法通过局域网连接发送者 — 需要在同一 Wi-Fi</string>
+
+    <string name="error_bad_request">请求无效</string>
+    <string name="error_rate_limited">发送太快了，请稍等</string>
+    <string name="error_room_full">房间已满</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="other">房间已满（最多 %1$d 人）</item>
+    </plurals>
+    <string name="error_too_long">消息太长了</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="other">消息不能超过 %1$d 个字符</item>
+    </plurals>
+    <string name="error_not_ready">仍在连接中，请重试</string>
+    <string name="error_join_limited">加入新密码房间过于频繁 — 请等待片刻后重试</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="other">加入新密码房间过于频繁 — 请等待约 %1$d 分钟后重试</item>
+    </plurals>
+    <string name="error_unknown">出现错误，请重试</string>
+
+    <string name="device_app">PubPab 应用</string>
+    <string name="file_untitled">文件</string>
+</resources>

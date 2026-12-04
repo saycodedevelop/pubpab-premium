@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Português (Brasil; wording follows pubpab client/src/locales/pt-BR.ts) -->
+<resources>
+    <string name="app_name">PubPab</string>
+
+    <string name="status_room">Sala %1$s</string>
+    <string name="status_auto_room">Sala automática · mesmo Wi-Fi</string>
+    <string name="status_connecting">Conectando…</string>
+    <string name="status_offline">Offline</string>
+    <string name="room">Sala</string>
+    <string name="edit_name">Mudar nome</string>
+
+    <string name="retry">Tentar de novo</string>
+    <string name="go_auto_room">Ir para a sala automática</string>
+
+    <plurals name="peers_online">
+        <item quantity="one">%1$d dispositivo online</item>
+        <item quantity="many">%1$d dispositivos online</item>
+        <item quantity="other">%1$d dispositivos online</item>
+    </plurals>
+    <string name="peers_not_joined">Ainda não entrou em uma sala</string>
+    <string name="peers_empty_auto">Abra o PubPab em outro dispositivo no mesmo Wi-Fi e vocês vão se ver</string>
+    <string name="peers_empty_code">Envie o código da sala para um amigo (botão “%1$s”) e entrem na mesma sala</string>
+
+    <string name="chat_empty_title">Nenhuma mensagem ainda</string>
+    <string name="chat_empty_hint">Digite para conversar ou toque em + para enviar arquivos</string>
+
+    <string name="file_not_in_app">Este arquivo não está mais no app</string>
+    <plurals name="file_sending_to">
+        <item quantity="one">Enviando para %1$d dispositivo</item>
+        <item quantity="many">Enviando para %1$d dispositivos</item>
+        <item quantity="other">Enviando para %1$d dispositivos</item>
+    </plurals>
+    <plurals name="file_sent_times">
+        <item quantity="one">Enviado %1$d vez · ainda disponível</item>
+        <item quantity="many">Enviado %1$d vezes · ainda disponível</item>
+        <item quantity="other">Enviado %1$d vezes · ainda disponível</item>
+    </plurals>
+    <string name="file_waiting">Aguardando alguém receber · mantenha o app aberto</string>
+
+    <string name="file_from_web">Do site · receber no navegador</string>
+    <string name="file_not_receivable">Não é possível receber no app</string>
+    <string name="open_website">Abrir site</string>
+    <string name="file_tap_to_receive">Toque para receber pelo Wi-Fi</string>
+    <string name="file_sender_offline">Quem enviou está offline</string>
+    <string name="file_saved">Salvo em Download/PubPab</string>
+    <string name="file_receive_failed">Não foi possível receber</string>
+    <string name="file_receive">Receber %1$s</string>
+    <string name="file_retry">Receber %1$s de novo</string>
+    <string name="file_cancel_receive">Cancelar recebimento de %1$s</string>
+    <string name="file_open">Abrir %1$s</string>
+
+    <string name="attach_files">Anexar arquivos</string>
+    <string name="message_placeholder">Digite uma mensagem</string>
+    <string name="send_message">Enviar mensagem</string>
+
+    <string name="room_current_code">Você está na sala %1$s</string>
+    <string name="room_current_auto">Você está na sala automática — dispositivos no mesmo Wi-Fi ou na mesma internet de casa se veem automaticamente</string>
+    <string name="room_code_label">Código da sala de 6 dígitos</string>
+    <string name="room_join">Entrar nesta sala</string>
+    <string name="room_create">Criar uma sala nova</string>
+    <string name="room_share_link">Enviar o link da sala para amigos</string>
+    <string name="room_back_to_auto">Voltar para a sala automática</string>
+    <string name="room_open_in_browser">Abrir esta sala no navegador (para receber arquivos do site)</string>
+    <string name="close">Fechar</string>
+
+    <string name="name_title">Seu nome visível</string>
+    <string name="name_random">Aleatório</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="notice_not_connected">Ainda não conectado — aguarde um pouco e tente de novo</string>
+    <plurals name="notice_share_pending">
+        <item quantity="one">%1$d arquivo será enviado assim que conectar à sala</item>
+        <item quantity="many">%1$d arquivos serão enviados assim que conectar à sala</item>
+        <item quantity="other">%1$d arquivos serão enviados assim que conectar à sala</item>
+    </plurals>
+    <string name="notice_no_wifi">Conecte-se ao Wi-Fi primeiro — o app envia arquivos direto entre dispositivos no mesmo Wi-Fi</string>
+    <string name="notice_share_unavailable">Não foi possível disponibilizar os arquivos para download</string>
+    <string name="notice_read_failed">Não foi possível ler o arquivo</string>
+    <string name="notice_send_failed">Não foi possível enviar %1$s — ainda não conectado</string>
+    <string name="notice_no_app_to_open">Nenhum app consegue abrir este arquivo — procure na pasta Download/PubPab</string>
+    <string name="notice_no_browser">Nenhum navegador neste dispositivo</string>
+
+    <string name="share_room_text">Entre na minha sala do PubPab: %1$s</string>
+    <string name="share_room_title">Enviar link da sala</string>
+
+    <string name="error_save_file">Não foi possível salvar o arquivo neste dispositivo</string>
+    <string name="error_lan_interrupted">O download pela rede local foi interrompido</string>
+    <string name="error_lan_unreachable">Não foi possível alcançar quem enviou pela rede local — fiquem no mesmo Wi-Fi</string>
+
+    <string name="error_bad_request">Solicitação inválida</string>
+    <string name="error_rate_limited">Enviando rápido demais — aguarde um pouco</string>
+    <string name="error_room_full">A sala está cheia</string>
+    <plurals name="error_room_full_limit">
+        <item quantity="one">A sala está cheia (máximo de %1$d pessoa)</item>
+        <item quantity="many">A sala está cheia (máximo de %1$d pessoas)</item>
+        <item quantity="other">A sala está cheia (máximo de %1$d pessoas)</item>
+    </plurals>
+    <string name="error_too_long">A mensagem é longa demais</string>
+    <plurals name="error_too_long_limit">
+        <item quantity="one">As mensagens podem ter no máximo %1$d caractere</item>
+        <item quantity="many">As mensagens podem ter no máximo %1$d caracteres</item>
+        <item quantity="other">As mensagens podem ter no máximo %1$d caracteres</item>
+    </plurals>
+    <string name="error_not_ready">Ainda conectando — tente de novo</string>
+    <string name="error_join_limited">Muitas entradas em salas novas — aguarde um pouco e tente de novo</string>
+    <plurals name="error_join_limited_limit">
+        <item quantity="one">Muitas entradas em salas novas — aguarde cerca de %1$d minuto e tente de novo</item>
+        <item quantity="many">Muitas entradas em salas novas — aguarde cerca de %1$d minutos e tente de novo</item>
+        <item quantity="other">Muitas entradas em salas novas — aguarde cerca de %1$d minutos e tente de novo</item>
+    </plurals>
+    <string name="error_unknown">Algo deu errado — tente de novo</string>
+
+    <string name="device_app">App PubPab</string>
+    <string name="file_untitled">arquivo</string>
+</resources>

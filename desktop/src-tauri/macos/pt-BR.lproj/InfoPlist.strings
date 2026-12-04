@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา pt-BR (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "O PubPab envia e recebe arquivos diretamente com outros dispositivos no mesmo Wi-Fi.";
+"NSDownloadsFolderUsageDescription" = "O PubPab salva os arquivos recebidos em Downloads/PubPab.";
+"NSDesktopFolderUsageDescription" = "O PubPab abre os arquivos que você escolhe enviar para que outros dispositivos no mesmo Wi-Fi possam baixá-los.";
+"NSDocumentsFolderUsageDescription" = "O PubPab abre os arquivos que você escolhe enviar para que outros dispositivos no mesmo Wi-Fi possam baixá-los.";

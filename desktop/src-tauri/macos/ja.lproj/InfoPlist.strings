@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา ja (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "PubPab は同じ Wi-Fi 内のほかのデバイスと直接ファイルを送受信します。";
+"NSDownloadsFolderUsageDescription" = "PubPab は受信したファイルを「ダウンロード/PubPab」に保存します。";
+"NSDesktopFolderUsageDescription" = "PubPab は送信するファイルを開いて、同じ Wi-Fi 内のほかのデバイスがダウンロードできるようにします。";
+"NSDocumentsFolderUsageDescription" = "PubPab は送信するファイルを開いて、同じ Wi-Fi 内のほかのデバイスがダウンロードできるようにします。";

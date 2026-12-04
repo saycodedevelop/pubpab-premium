@@ -59,7 +59,11 @@ sealed interface ServerMsg {
     data class PeerLeave(val id: String) : ServerMsg
     data class PeerUpdate(val peer: Peer) : ServerMsg
     data class Message(val message: ChatMessage) : ServerMsg
-    data class Error(val code: String, val message: String) : ServerMsg
+    /**
+     * message = ข้อความภาษาไทยจาก server (แอปแปลเองตาม code)
+     * limit = ตัวเลขประกอบ (ถ้ามี): room-full = คนสูงสุด, too-long = ตัวอักษรสูงสุด, join-limited = นาทีที่ต้องรอ
+     */
+    data class Error(val code: String, val message: String, val limit: Int? = null) : ServerMsg
 }
 
 object Protocol {
@@ -93,7 +97,7 @@ object Protocol {
             "peer-leave" -> ServerMsg.PeerLeave(o.getString("id"))
             "peer-update" -> ServerMsg.PeerUpdate(peer(o.getJSONObject("peer")))
             "message" -> message(o.getJSONObject("message"))?.let(ServerMsg::Message)
-            "error" -> ServerMsg.Error(o.getString("code"), o.optString("message"))
+            "error" -> ServerMsg.Error(o.getString("code"), o.optString("message"), o.positiveIntOrNull("limit"))
             else -> null
         }
     } catch (_: JSONException) {
@@ -164,4 +168,7 @@ object Protocol {
     private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map { getJSONObject(it) }
 
     private fun JSONObject.optStringOrNull(key: String): String? = if (has(key) && !isNull(key)) getString(key) else null
+
+    /** ตัวเลขที่ไม่ใช่ตัวเลข / 0 / ติดลบ = ไม่มี (เว็บก็ถือว่าไม่มีเหมือนกัน) */
+    private fun JSONObject.positiveIntOrNull(key: String): Int? = (opt(key) as? Number)?.toInt()?.takeIf { it > 0 }
 }

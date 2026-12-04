@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา hi (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "PubPab उसी Wi-Fi पर मौजूद दूसरे डिवाइस के साथ सीधे फ़ाइलें भेजता और पाता है।";
+"NSDownloadsFolderUsageDescription" = "PubPab मिली हुई फ़ाइलें Downloads/PubPab फ़ोल्डर में सेव करता है।";
+"NSDesktopFolderUsageDescription" = "PubPab आपकी चुनी हुई फ़ाइलें खोलता है ताकि उसी Wi-Fi पर मौजूद दूसरे डिवाइस उन्हें डाउनलोड कर सकें।";
+"NSDocumentsFolderUsageDescription" = "PubPab आपकी चुनी हुई फ़ाइलें खोलता है ताकि उसी Wi-Fi पर मौजूद दूसरे डिवाइस उन्हें डाउनलोड कर सकें।";

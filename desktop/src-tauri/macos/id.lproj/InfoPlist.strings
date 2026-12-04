@@ -1,0 +1,5 @@
+/* ข้อความที่ macOS แสดงตอนขออนุญาตผู้ใช้ — ภาษา id (ต้นฉบับอยู่ใน src-tauri/Info.plist) */
+"NSLocalNetworkUsageDescription" = "PubPab mengirim dan menerima file langsung dengan perangkat lain di Wi-Fi yang sama.";
+"NSDownloadsFolderUsageDescription" = "PubPab menyimpan file yang Anda terima ke folder Downloads/PubPab.";
+"NSDesktopFolderUsageDescription" = "PubPab membuka file yang Anda pilih untuk dikirim agar perangkat lain di Wi-Fi yang sama bisa mengunduhnya.";
+"NSDocumentsFolderUsageDescription" = "PubPab membuka file yang Anda pilih untuk dikirim agar perangkat lain di Wi-Fi yang sama bisa mengunduhnya.";
