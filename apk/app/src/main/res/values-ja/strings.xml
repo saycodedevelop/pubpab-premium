@@ -107,6 +107,7 @@
     <string name="about_contact">お問い合わせ</string>
     <string name="about_version">バージョン %1$s</string>
     <string name="about_email_copied">メールアプリがありません — メールアドレスをコピーしました</string>
+    <string name="about_privacy">プライバシーポリシー</string>
 
     <string name="update_available">PubPab %1$s が利用できます</string>
     <string name="update_whats_new">新機能を見る</string>

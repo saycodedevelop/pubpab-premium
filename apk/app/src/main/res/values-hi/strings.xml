@@ -114,6 +114,7 @@
     <string name="about_contact">संपर्क करें</string>
     <string name="about_version">वर्शन %1$s</string>
     <string name="about_email_copied">कोई ईमेल ऐप नहीं मिला — ईमेल पता कॉपी कर लिया गया</string>
+    <string name="about_privacy">गोपनीयता नीति</string>
 
     <string name="update_available">PubPab %1$s आ गया है</string>
     <string name="update_whats_new">देखें क्या नया है</string>

@@ -114,6 +114,7 @@
     <string name="about_contact">Kontakt</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_email_copied">Keine E-Mail-App gefunden — E-Mail-Adresse kopiert</string>
+    <string name="about_privacy">Datenschutzerklärung</string>
 
     <string name="update_available">PubPab %1$s ist da</string>
     <string name="update_whats_new">Neuerungen ansehen</string>

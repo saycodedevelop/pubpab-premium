@@ -107,6 +107,7 @@
     <string name="about_contact">聯絡我們</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_email_copied">找不到郵件 App — 已複製電子郵件地址</string>
+    <string name="about_privacy">隱私權政策</string>
 
     <string name="update_available">PubPab %1$s 已推出</string>
     <string name="update_whats_new">查看新功能</string>

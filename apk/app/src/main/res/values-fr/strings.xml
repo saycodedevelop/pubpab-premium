@@ -121,6 +121,7 @@
     <string name="about_contact">Nous contacter</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_email_copied">Aucune appli de messagerie — adresse e-mail copiée</string>
+    <string name="about_privacy">Politique de confidentialité</string>
 
     <string name="update_available">PubPab %1$s est disponible</string>
     <string name="update_whats_new">Voir les nouveautés</string>

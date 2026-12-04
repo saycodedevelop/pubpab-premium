@@ -25,6 +25,7 @@ import online.olilo.pubpab.background.Notifier
 import online.olilo.pubpab.protocol.FileMessage
 import online.olilo.pubpab.ui.ChatActions
 import online.olilo.pubpab.ui.CONTACT_EMAIL
+import online.olilo.pubpab.ui.PRIVACY_URL
 import online.olilo.pubpab.ui.ChatScreen
 import online.olilo.pubpab.ui.PubPabTheme
 import online.olilo.pubpab.ui.UpdateActions
@@ -38,7 +39,7 @@ class PubPabApplication : Application() {
     /** ทำงานเบื้องหลัง: อยู่ในห้องต่อหลังปิดแอป + เด้งแจ้งเตือน */
     val background: Background by lazy { Background(this) }
 
-    /** อัปเดตตัวเองจาก GitHub (แอปจาก store: ไม่ทำอะไร) */
+    /** อัปเดต: แอปจาก GitHub อัปเดตตัวเอง, จาก Google Play ให้ Play อัปเดต, จาก F-Droid ไม่ทำอะไร (F-Droid อัปเดตให้) */
     val updater: Updater by lazy { Updater(this) }
 
     override fun onCreate() {
@@ -117,13 +118,13 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
         controller.start() // กลับเข้าแอป → ต่อห้องใหม่ทันทีถ้าหลุดไป
         background.refresh() // อาจเพิ่งกลับมาจากหน้าตั้งค่าการแจ้งเตือนของระบบ
         background.start()
-        updater.launcher = { startActivity(it) } // หน้ายืนยันการติดตั้งของระบบที่ค้างไว้ตอนอยู่เบื้องหลัง
+        updater.attach(this) // หน้ายืนยันการติดตั้งที่ค้างไว้ตอนอยู่เบื้องหลัง / หน้าอัปเดตของ Play
         updater.checkInBackground()
     }
 
     override fun onStop() {
         super.onStop()
-        updater.launcher = null
+        updater.detach()
         if (!isChangingConfigurations) controller.uiVisible = false
     }
 
@@ -193,6 +194,16 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
             // ไม่มีแอปอีเมล → คัดลอกที่อยู่ไว้ให้ไปวางในแอปอื่นเอง
             getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("email", CONTACT_EMAIL))
             controller.notice(uiText(R.string.about_email_copied))
+        }
+    }
+
+    override fun openPrivacy() {
+        try {
+            // หน้านโยบายมีภาษาอังกฤษ (บน) กับไทย (#th) — ภาษาอื่นอ่านภาษาอังกฤษ
+            val thai = resources.configuration.locales[0].language == "th"
+            startActivity(Intent(Intent.ACTION_VIEW, (if (thai) "$PRIVACY_URL#th" else PRIVACY_URL).toUri()))
+        } catch (_: ActivityNotFoundException) {
+            controller.notice(uiText(R.string.notice_no_browser))
         }
     }
 

@@ -107,6 +107,7 @@
     <string name="about_contact">문의하기</string>
     <string name="about_version">버전 %1$s</string>
     <string name="about_email_copied">이메일 앱이 없습니다 — 이메일 주소를 복사했습니다</string>
+    <string name="about_privacy">개인정보처리방침</string>
 
     <string name="update_available">PubPab %1$s 출시</string>
     <string name="update_whats_new">새로운 기능 보기</string>

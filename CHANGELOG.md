@@ -8,6 +8,20 @@ release notes บน GitHub, `latest.json` (หน้าต่าง "มีอ�
 Every version needs both a `### ไทย` and an `### English` section: `scripts/release.mjs` turns them into the GitHub
 release notes and `latest.json` (the "What's new" window the apps show when they find an update).
 
+## 0.6.0 — 2026-12-04
+
+### ไทย
+
+- **นโยบายความเป็นส่วนตัว** บอกว่า PubPab ใช้ข้อมูลอะไรบ้าง (แทบไม่เก็บอะไรเลย) เปิดได้จากหน้า "เกี่ยวกับ PubPab" หรือที่ [pubpab.olilo.online/privacy](https://pubpab.olilo.online/privacy)
+- **Android:** รองรับ Android 16 และเตรียมพร้อมสำหรับ Google Play กับ F-Droid
+  - แอปที่ลงจาก Google Play อัปเดตผ่าน Play ส่วนแอปจาก F-Droid ให้แอป F-Droid อัปเดตให้ แอปจาก GitHub อัปเดตตัวเองเหมือนเดิม
+
+### English
+
+- **Privacy policy** explaining what PubPab does with your data (it keeps almost nothing). Open it from "About PubPab" or at [pubpab.olilo.online/privacy](https://pubpab.olilo.online/privacy)
+- **Android:** supports Android 16 and is ready for Google Play and F-Droid
+  - The app from Google Play updates through Play, and the app from F-Droid is updated by the F-Droid app. The app from GitHub keeps updating itself as before
+
 ## 0.5.0 — 2026-12-04
 
 ### ไทย

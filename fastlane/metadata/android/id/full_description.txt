@@ -1,0 +1,17 @@
+PubPab adalah cara tercepat untuk memindahkan foto, dokumen, atau beberapa baris teks dari satu perangkat ke perangkat lain.
+
+Buka PubPab di ponsel dan komputer Anda. Perangkat di jaringan yang sama otomatis masuk ke ruang yang sama. Ketik pesan atau kirim file, dan semua orang di ruang itu akan menerimanya.
+
+• Satu chat untuk semua perangkat Anda: Android, Windows, Mac, Linux, dan browser web apa pun di pubpab.olilo.online
+• Kirim file jenis apa pun. Di antara aplikasi PubPab di Wi-Fi yang sama, file berpindah langsung dari perangkat ke perangkat dengan kecepatan penuh Wi-Fi
+• Tidak di jaringan yang sama? Buat kode ruang dan masuk dari mana saja
+• Berjalan di latar belakang: dapatkan notifikasi saat seseorang mengirim pesan atau file, lalu balas langsung dari notifikasi. Anda bisa mematikannya di Setelan
+• Bagikan ke PubPab dari aplikasi apa pun
+• Tanpa akun, tanpa pendaftaran, tanpa iklan
+• 15 bahasa
+
+Privasi
+PubPab tidak pernah meminta nama, nomor telepon, atau email Anda. Anda mendapat nama acak, dan bisa menggantinya. File tidak melewati server kami, tetapi dikirim langsung antarperangkat. Server hanya menyimpan 50 pesan terakhir di setiap ruang, dan menghapusnya 10 menit setelah semua orang keluar.
+Kebijakan privasi: https://pubpab.olilo.online/privacy
+
+Aplikasi PubPab bersifat open source (lisensi MIT): https://github.com/saycodedevelop/pubpab-premium

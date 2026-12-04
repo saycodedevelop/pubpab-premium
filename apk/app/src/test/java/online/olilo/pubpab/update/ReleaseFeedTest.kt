@@ -16,6 +16,14 @@ class ReleaseFeedTest {
         """{ "version": "0.4.0", "versionCode": $code, "url": "$url", "sha256": "$sha" }"""
 
     @Test
+    fun versionNameFromCode() {
+        // แอปจาก Google Play รู้แค่ versionCode ของเวอร์ชันใหม่ — ต้องแปลงกลับเป็นเลขที่คนอ่านได้
+        assertEquals("0.6.0", ReleaseFeed.versionName(6000))
+        assertEquals("1.2.3", ReleaseFeed.versionName(1_002_003))
+        assertEquals("10.0.12", ReleaseFeed.versionName(10_000_012))
+    }
+
+    @Test
     fun parsesAndroidRelease() {
         val r = ReleaseFeed.parse(feed(android()))!!
         assertEquals("0.4.0", r.version)

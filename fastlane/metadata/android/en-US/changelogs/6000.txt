@@ -1,0 +1,3 @@
+• Privacy policy explaining what PubPab does with your data (it keeps almost nothing). Open it from "About PubPab" or at pubpab.olilo.online/privacy
+• supports Android 16 and is ready for Google Play and F-Droid
+  ◦ The app from Google Play updates through Play, and the app from F-Droid is updated by the F-Droid app. The app from GitHub keeps updating itself as before

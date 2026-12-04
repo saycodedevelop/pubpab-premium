@@ -11,6 +11,7 @@ permissions:
 jobs:
   check:
     # เลขเวอร์ชันของ Android กับแอปคอมตรงกัน, CHANGELOG.md มีหัวข้อของเวอร์ชันนี้ทั้งไทยและอังกฤษ,
+    # ข้อมูลหน้าร้าน Google Play / F-Droid (fastlane/) ครบและไม่ยาวเกิน,
     # และสคริปต์ออก release (latest.json, ลายเซ็นไฟล์อัปเดต) ยังทำงานถูก
     name: Check versions, changelog and release script
     runs-on: ubuntu-latest

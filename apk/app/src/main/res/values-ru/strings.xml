@@ -128,6 +128,7 @@
     <string name="about_contact">Связаться с нами</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_email_copied">Нет почтового приложения — адрес почты скопирован</string>
+    <string name="about_privacy">Политика конфиденциальности</string>
 
     <string name="update_available">Вышел PubPab %1$s</string>
     <string name="update_whats_new">Что нового</string>

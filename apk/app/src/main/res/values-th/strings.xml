@@ -107,6 +107,7 @@
     <string name="about_contact">ติดต่อเรา</string>
     <string name="about_version">เวอร์ชัน %1$s</string>
     <string name="about_email_copied">ไม่มีแอปอีเมลในเครื่อง — คัดลอกที่อยู่อีเมลไว้ให้แล้ว</string>
+    <string name="about_privacy">นโยบายความเป็นส่วนตัว</string>
 
     <string name="update_available">PubPab %1$s มาแล้ว</string>
     <string name="update_whats_new">ดูว่ามีอะไรใหม่</string>

@@ -114,6 +114,8 @@ interface ChatActions {
     fun isShared(fileId: String): Boolean
     /** เปิดแอปอีเมลส่งหาผู้พัฒนา (หน้า "เกี่ยวกับ") */
     fun contactEmail()
+    /** เปิดนโยบายความเป็นส่วนตัวในเบราว์เซอร์ (หน้า "เกี่ยวกับ") */
+    fun openPrivacy()
 
     /** หน้าตั้งค่า: เปิด/ปิดทำงานเบื้องหลัง */
     fun setBackground(on: Boolean)
@@ -190,6 +192,7 @@ fun ChatScreen(
         Dialog.Name -> NameDialog(state.you?.name.orEmpty(), state.config.maxNameLength, actions::rename, onClose = { dialog = null })
         Dialog.About -> AboutDialog(
             onEmail = actions::contactEmail,
+            onPrivacy = actions::openPrivacy,
             onClose = { dialog = null },
             onCheckUpdate = updates?.let { it::checkUpdate },
             checking = update.checking,

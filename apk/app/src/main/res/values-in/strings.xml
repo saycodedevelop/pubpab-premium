@@ -107,6 +107,7 @@
     <string name="about_contact">Hubungi kami</string>
     <string name="about_version">Versi %1$s</string>
     <string name="about_email_copied">Tidak ada aplikasi email — alamat email sudah disalin</string>
+    <string name="about_privacy">Kebijakan privasi</string>
 
     <string name="update_available">PubPab %1$s sudah tersedia</string>
     <string name="update_whats_new">Lihat yang baru</string>

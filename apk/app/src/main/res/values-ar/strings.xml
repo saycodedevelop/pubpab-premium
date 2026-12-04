@@ -142,6 +142,7 @@
     <string name="about_contact">تواصل معنا</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_email_copied">لا يوجد تطبيق بريد — تم نسخ عنوان البريد الإلكتروني</string>
+    <string name="about_privacy">سياسة الخصوصية</string>
 
     <string name="update_available">PubPab %1$s متاح الآن</string>
     <string name="update_whats_new">اطّلع على الجديد</string>

@@ -189,9 +189,12 @@
     <string name="about_version">Version %1$s</string>
     <!-- tapping the email address when no email app is installed -->
     <string name="about_email_copied">No email app found — email address copied</string>
+    <!-- link to the privacy policy web page (web: about.privacy) -->
+    <string name="about_privacy">Privacy policy</string>
 
-    <!-- App update (GitHub build only; store builds are updated by the store). Changelog text comes from latest.json.
-         tools:ignore=UnusedResources: those strings are used only by src/github (update/Updater.kt) -->
+    <!-- App update. GitHub build: downloads and installs the APK itself. Google Play build: the same banner and dialog,
+         but Play downloads and installs. F-Droid build: none of this (F-Droid updates the app). Changelog text comes from latest.json.
+         tools:ignore=UnusedResources: some of these strings are used only by src/github or src/play (update/Updater.kt) -->
     <!-- banner under the top bar; %1$s = new version, e.g. 0.4.0 (web: update.available) -->
     <string name="update_available">PubPab %1$s is available</string>
     <!-- banner link that opens the changelog (web: update.whatsNew) -->

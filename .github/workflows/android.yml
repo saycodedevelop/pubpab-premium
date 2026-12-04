@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   build:
+    # 3 แบบตามช่องทาง: github (.apk ใน release), play (.aab ของ Google Play), fdroid (F-Droid build เองจาก tag)
     name: Build, lint and test the APK
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -36,10 +37,25 @@ jobs:
         with:
           cache-provider: basic
       - name: Install Android build tools
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
       - run: chmod +x gradlew
       - name: Build and validate
-        run: ./gradlew :app:assembleGithubDebug :app:assembleStoreDebug :app:lintGithubDebug :app:lintStoreDebug :app:testGithubDebugUnitTest :app:testStoreDebugUnitTest --no-daemon
+        run: >-
+          ./gradlew --no-daemon
+          :app:assembleGithubDebug :app:assemblePlayDebug :app:assembleFdroidDebug
+          :app:lintGithubDebug :app:lintPlayDebug :app:lintFdroidDebug
+          :app:testGithubDebugUnitTest :app:testPlayDebugUnitTest :app:testFdroidDebugUnitTest
+      # release แบบไม่เซ็น: R8 ย่อโค้ดผ่านทั้ง .aab ของ Play และ .apk ที่ F-Droid จะ build
+      - name: Build release variants (unsigned)
+        run: ./gradlew --no-daemon :app:bundlePlayRelease :app:assembleFdroidRelease
+      # แอปจาก F-Droid ต้องไม่มีโค้ดของ Google (F-Droid ไม่รับ)
+      - name: F-Droid build has no Google libraries
+        run: |
+          apk=app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk
+          unzip -o -q "$apk" 'classes*.dex' -d fdroid-dex
+          if cat fdroid-dex/classes*.dex | grep -a -q -E 'com/google/android/(play|gms)/'; then
+            echo "::error::F-Droid build contains Google Play / GMS code"; exit 1
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pubpab-debug-apk

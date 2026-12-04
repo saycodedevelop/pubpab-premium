@@ -1,0 +1,17 @@
+PubPab là cách nhanh nhất để chuyển một bức ảnh, một tài liệu hay vài dòng chữ từ thiết bị này sang thiết bị khác.
+
+Mở PubPab trên điện thoại và máy tính. Các thiết bị dùng chung mạng sẽ tự vào cùng một phòng. Nhập tin nhắn hoặc gửi tệp, mọi người trong phòng đều nhận được.
+
+• Một cuộc trò chuyện cho mọi thiết bị: Android, Windows, Mac, Linux và mọi trình duyệt web tại pubpab.olilo.online
+• Gửi mọi loại tệp. Giữa các ứng dụng PubPab dùng chung Wi-Fi, tệp đi thẳng từ thiết bị này sang thiết bị kia với tốc độ tối đa của Wi-Fi
+• Không dùng chung mạng? Tạo mã phòng và vào từ bất cứ đâu
+• Chạy nền: nhận thông báo khi có người gửi tin nhắn hoặc tệp, và trả lời ngay từ thông báo. Bạn có thể tắt tính năng này trong Cài đặt
+• Chia sẻ vào PubPab từ bất kỳ ứng dụng nào
+• Không tài khoản, không đăng ký, không quảng cáo
+• 15 ngôn ngữ
+
+Quyền riêng tư
+PubPab không bao giờ hỏi tên, số điện thoại hay email của bạn. Bạn nhận được một tên ngẫu nhiên và có thể đổi tên. Tệp không đi qua máy chủ của chúng tôi mà đi thẳng giữa các thiết bị. Máy chủ chỉ giữ 50 tin nhắn gần nhất của mỗi phòng và xóa chúng 10 phút sau khi mọi người đã rời phòng.
+Chính sách quyền riêng tư: https://pubpab.olilo.online/privacy
+
+Các ứng dụng PubPab là mã nguồn mở (giấy phép MIT): https://github.com/saycodedevelop/pubpab-premium
