@@ -21,9 +21,12 @@ const SKIP: &[&str] = &[
     "tap-windows",
 ];
 
-/// ชื่อ interface เสมือนบน Linux (docker, libvirt, LXC, VPN) — เทียบเฉพาะต้นชื่อ
+/// ชื่อ interface เสมือน เทียบเฉพาะต้นชื่อ
+/// - Linux: docker, libvirt, LXC, VPN
+/// - macOS: utun (VPN) และ bridge100 ขึ้นไป (แชร์เน็ต/VM; bridge0 = Thunderbolt Bridge ยังใช้ได้)
 const SKIP_PREFIX: &[&str] = &[
     "docker", "br-", "virbr", "veth", "lxcbr", "lxdbr", "cni", "flannel", "podman", "tun", "tap", "wg", "zt", "vmnet",
+    "utun", "bridge1",
 ];
 
 /// IP ของวงที่ใช้ออกเน็ต — เปิด UDP socket แล้ว "connect" (ไม่มีข้อมูลออกจากเครื่องจริง)

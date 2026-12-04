@@ -1,7 +1,7 @@
-# PubPab สำหรับคอมพิวเตอร์ (Windows, Linux)
+# PubPab สำหรับคอมพิวเตอร์ (Windows, macOS, Linux)
 
-โค้ดแอป PubPab บน Windows 10/11 และ Linux ใช้ร่วมกันทั้งหมด สร้างด้วย [Tauri 2](https://tauri.app)
-วิธีติดตั้งสำหรับผู้ใช้อยู่ใน [`../windows/`](../windows/) และ [`../linux/`](../linux/)
+โค้ดแอป PubPab บน Windows 10/11, macOS 11 ขึ้นไป (Apple Silicon และ Intel) และ Linux ใช้ร่วมกันทั้งหมด สร้างด้วย [Tauri 2](https://tauri.app)
+วิธีติดตั้งสำหรับผู้ใช้อยู่ใน [`../windows/`](../windows/), [`../macos/`](../macos/) และ [`../linux/`](../linux/)
 
 หน้าต่างแอปเปิดหน้าเว็บ [pubpab.olilo.online](https://pubpab.olilo.online) ตัวจริง หน้าตาและฟีเจอร์จึงตรงกับเว็บเสมอ
 ฝั่ง Rust เพิ่มสิ่งที่ browser ทำไม่ได้ให้
@@ -10,14 +10,17 @@
 - **รับไฟล์จากแอปอื่น** แอปโหลดลิงก์ LAN เองลงโฟลเดอร์ `Downloads/PubPab`
 - **คุยกับคนที่ใช้เว็บได้ครบ** แชทในห้องเดียวกัน และคนใช้เว็บโหลดไฟล์จากแอปผ่าน LAN ได้
 
-## Windows กับ Linux ต่างกันตรงไหน
+## แต่ละระบบต่างกันตรงไหน
 
-| | Windows (WebView2) | Linux (WebKitGTK) |
-|---|---|---|
-| ส่งไฟล์ให้แอปอื่น / หน้าเว็บในวง Wi-Fi เดียวกัน | ได้ ผ่าน LAN | ได้ ผ่าน LAN |
-| ส่งไฟล์ให้คนที่ต่อ LAN ไม่ได้ | ได้ ผ่าน WebRTC (ช้ากว่า) | ไม่ได้ |
-| รับไฟล์จากแอปอื่น | ได้ ผ่าน LAN | ได้ ผ่าน LAN |
-| รับไฟล์จากคนที่ใช้หน้าเว็บ | ได้ ผ่าน WebRTC | ไม่ได้ การ์ดไฟล์มีปุ่ม "เปิดในเบราว์เซอร์" ให้ไปรับในเบราว์เซอร์ |
+| | Windows (WebView2) | macOS (WKWebView) | Linux (WebKitGTK) |
+|---|---|---|---|
+| ส่งไฟล์ให้แอปอื่น / หน้าเว็บในวง Wi-Fi เดียวกัน | ได้ ผ่าน LAN | ได้ ผ่าน LAN | ได้ ผ่าน LAN |
+| ส่งไฟล์ให้คนที่ต่อ LAN ไม่ได้ | ได้ ผ่าน WebRTC (ช้ากว่า) | ได้ ผ่าน WebRTC (ช้ากว่า) | ไม่ได้ |
+| รับไฟล์จากแอปอื่น | ได้ ผ่าน LAN | ได้ ผ่าน LAN | ได้ ผ่าน LAN |
+| รับไฟล์จากคนที่ใช้หน้าเว็บ | ได้ ผ่าน WebRTC | ได้ ผ่าน WebRTC | ไม่ได้ การ์ดไฟล์มีปุ่ม "เปิดในเบราว์เซอร์" ให้ไปรับในเบราว์เซอร์ |
+
+macOS ต้องขออนุญาตผู้ใช้ก่อนต่อเครื่องในวง LAN (macOS 15 ขึ้นไป) และก่อนเขียนลง Downloads ข้อความที่ขึ้นอยู่ใน [`src-tauri/Info.plist`](src-tauri/Info.plist)
+แอป macOS เซ็นแบบ ad-hoc (`signingIdentity: "-"`) เพราะยังไม่มีใบรับรอง Apple Developer ผู้ใช้จึงต้องกด Open Anyway ครั้งแรก
 
 WebKitGTK ของ Ubuntu/Debian build มาโดยไม่มี WebRTC (ตรวจแล้วกับ Ubuntu 24.04, WebKitGTK 2.52)
 แอปเปิด setting `enable-webrtc` ไว้เผื่อ distro ที่มี WebRTC
@@ -32,6 +35,7 @@ WebKitGTK ของ Ubuntu/Debian build มาโดยไม่มี WebRTC (�
 | [`src-tauri/`](src-tauri/) | ตัวแอป: หน้าต่าง, คำสั่งที่หน้าเว็บเรียก, ลากไฟล์, บันทึกไฟล์ |
 | [`src-tauri/capabilities/web.json`](src-tauri/capabilities/web.json) | สิทธิ์ของหน้าเว็บ PubPab เรียกได้แค่คำสั่งของแอปนี้ |
 | [`src-tauri/tauri.windows.conf.json`](src-tauri/tauri.windows.conf.json) | ตัวติดตั้ง NSIS ของ Windows |
+| [`src-tauri/tauri.macos.conf.json`](src-tauri/tauri.macos.conf.json) | `.app` และ `.dmg` ของ macOS (macOS 11 ขึ้นไป) |
 | [`src-tauri/tauri.linux.conf.json`](src-tauri/tauri.linux.conf.json) | แพ็กเกจ `.deb`, `.rpm` และ `.AppImage` ของ Linux |
 | [`web/`](web/) | หน้า "กำลังเชื่อมต่อ" ระหว่างรอเน็ต |
 
@@ -56,6 +60,7 @@ event ที่แอปส่งให้หน้าเว็บ: `pubpab:serv
 ต้องมี [Rust](https://rustup.rs) และ Node.js 20 ขึ้นไป
 
 - **Windows** ต้องมี Visual Studio Build Tools (C++)
+- **macOS** ต้องมี Xcode Command Line Tools (`xcode-select --install`)
 - **Linux** (Debian/Ubuntu) ต้องลง library ของ Tauri ก่อน:
 
   ```bash
@@ -68,13 +73,14 @@ cd desktop
 npm ci
 cargo test --workspace          # เทส LAN server/ตัวโหลดด้วย socket จริง และสิทธิ์ของหน้าเว็บ
 npm run build                   # Windows → target/release/bundle/nsis/*-setup.exe
+                                # macOS   → target/release/bundle/{macos,dmg}/ (ตามชิปของเครื่องที่ build)
                                 # Linux   → target/release/bundle/{deb,rpm,appimage}/
 ```
 
 ทดสอบกับห้องแชทที่รันในเครื่อง (`bun run dev:web` ใน repo pubpab):
 
 ```bash
-PUBPAB_SERVER=http://127.0.0.1:8787 npm run dev           # Linux
+PUBPAB_SERVER=http://127.0.0.1:8787 npm run dev           # Linux / macOS
 $env:PUBPAB_SERVER = "http://127.0.0.1:8787"; npm run dev  # Windows PowerShell
 ```
 
@@ -87,4 +93,5 @@ cargo run -p pubpab-lan --example serve -- 40   # ไฟล์ทดสอบ 40
 ทุก push และ PR ที่แก้ `desktop/` จะเทสและ build บน GitHub Actions แล้วเก็บไฟล์ไว้ใน artifacts ของ run นั้น
 
 - [`.github/workflows/windows.yml`](../.github/workflows/windows.yml) → ตัวติดตั้ง Windows
+- [`.github/workflows/macos.yml`](../.github/workflows/macos.yml) → `.dmg` สองตัว build บนเครื่อง Apple Silicon และ Intel แยกกัน
 - [`.github/workflows/linux.yml`](../.github/workflows/linux.yml) → `.deb`, `.rpm`, `.AppImage` (build บน Ubuntu 22.04 ให้ใช้กับ distro รุ่นเก่าได้)

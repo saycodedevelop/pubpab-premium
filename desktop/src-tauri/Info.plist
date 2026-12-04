@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Tauri รวมไฟล์นี้เข้ากับ Info.plist ของแอป macOS ให้เอง — ข้อความด้านล่างขึ้นตอน macOS ขออนุญาตผู้ใช้ -->
+<plist version="1.0">
+<dict>
+  <!-- macOS 15 ขึ้นไป: ต่อเครื่องอื่นในวง LAN (ตอนโหลดไฟล์จากแอปเครื่องอื่น) -->
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>PubPab ส่งและรับไฟล์ตรงกับเครื่องอื่นใน Wi-Fi เดียวกัน</string>
+  <!-- บันทึกไฟล์ที่ได้รับลง Downloads/PubPab -->
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>PubPab บันทึกไฟล์ที่ได้รับลงโฟลเดอร์ Downloads/PubPab</string>
+  <!-- เปิดไฟล์ที่ผู้ใช้เลือกส่งจาก Desktop/Documents ให้เครื่องอื่นโหลด -->
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>PubPab เปิดไฟล์ที่คุณเลือกส่ง ให้เครื่องอื่นใน Wi-Fi เดียวกันโหลดได้</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>PubPab เปิดไฟล์ที่คุณเลือกส่ง ให้เครื่องอื่นใน Wi-Fi เดียวกันโหลดได้</string>
+</dict>
+</plist>

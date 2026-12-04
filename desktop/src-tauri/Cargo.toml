@@ -1,6 +1,6 @@
 [package]
 name = "pubpab"
-description = "PubPab (ปุ๊บปั๊บ) สำหรับ Windows และ Linux — แชทและส่งไฟล์ในวง Wi-Fi ด้วยความเร็วเต็มที่"
+description = "PubPab (ปุ๊บปั๊บ) สำหรับ Windows, Linux และ macOS — แชทและส่งไฟล์ในวง Wi-Fi ด้วยความเร็วเต็มที่"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

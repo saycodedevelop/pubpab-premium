@@ -50,8 +50,8 @@ sudo firewall-cmd --permanent --add-port=47823/tcp && sudo firewall-cmd --reload
 ## ถอนการติดตั้ง
 
 ```bash
-sudo apt remove pubpab     # .deb
-sudo dnf remove pubpab     # .rpm
+sudo apt remove pub-pab    # .deb
+sudo dnf remove pub-pab    # .rpm
 ```
 
 AppImage ลบไฟล์ทิ้งได้เลย

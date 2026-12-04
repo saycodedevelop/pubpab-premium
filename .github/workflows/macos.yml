@@ -1,0 +1,81 @@
+name: macOS
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/macos.yml']
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/macos.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Test and build the macOS app (${{ matrix.name }})
+    # build บนเครื่องจริงของแต่ละแบบ เทสจึงรันได้ทั้งสองแบบ
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Apple Silicon
+            runner: macos-15
+            artifact: pubpab-macos-apple-silicon
+          - name: Intel
+            runner: macos-15-intel
+            artifact: pubpab-macos-intel
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Select Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+          rustup default stable
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Install Tauri CLI
+        run: npm ci
+      - name: Check formatting, lint and test
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo test --workspace --locked
+      - name: Build app
+        # signingIdentity "-" = เซ็นแบบ ad-hoc (ยังไม่มีใบรับรอง Apple) — --ci ข้ามการจัดหน้าต่าง DMG ผ่าน Finder
+        run: npm run build -- --ci -- --locked
+      - name: Stage disk image
+        run: |
+          shopt -s nullglob
+          images=(target/release/bundle/dmg/*.dmg)
+          if [ "${#images[@]}" -ne 1 ]; then
+            echo "Expected exactly one .dmg" >&2
+            ls -R target/release/bundle >&2
+            exit 1
+          fi
+          codesign --verify --deep --strict --verbose=2 target/release/bundle/macos/PubPab.app
+          /usr/libexec/PlistBuddy -c 'Print :NSLocalNetworkUsageDescription' target/release/bundle/macos/PubPab.app/Contents/Info.plist
+          lipo -archs target/release/bundle/macos/PubPab.app/Contents/MacOS/pubpab
+          mkdir -p release
+          cp -- "${images[0]}" release/
+          cd release
+          shasum -a 256 -- *.dmg > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          ls -l
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.artifact }}
+          path: desktop/release/
+          if-no-files-found: error
+          retention-days: 14
