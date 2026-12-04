@@ -8,10 +8,10 @@
 
 | โฟลเดอร์ | แพลตฟอร์ม | เทคโนโลยี | สถานะ |
 |---|---|---|---|
-| [`apk/`](apk/) | Android 10 ขึ้นไป | Kotlin + Jetpack Compose | v0.2 ใช้งานได้ |
-| [`windows/`](windows/) | Windows 10/11 | Tauri 2 (Rust) | v0.2 ใช้งานได้ |
-| [`macos/`](macos/) | macOS 11 ขึ้นไป (Apple Silicon, Intel) | Tauri 2 (Rust) | v0.2 ใช้งานได้ |
-| [`linux/`](linux/) | Linux x86_64 (.deb, .rpm, .AppImage) | Tauri 2 (Rust) | v0.2 ใช้งานได้ |
+| [`apk/`](apk/) | Android 10 ขึ้นไป | Kotlin + Jetpack Compose | v0.3 ใช้งานได้ |
+| [`windows/`](windows/) | Windows 10/11 | Tauri 2 (Rust) | v0.3 ใช้งานได้ |
+| [`macos/`](macos/) | macOS 11 ขึ้นไป (Apple Silicon, Intel) | Tauri 2 (Rust) | v0.3 ใช้งานได้ |
+| [`linux/`](linux/) | Linux x86_64 (.deb, .rpm, .AppImage) | Tauri 2 (Rust) | v0.3 ใช้งานได้ |
 | [`ios/`](ios/) | iPhone / iPad | – | ยังไม่เริ่ม |
 
 **โหลดแอปทุกระบบ (`.apk`, `.exe`, `.dmg`, `.deb`, `.rpm`, `.AppImage`) ได้ที่ [Release ล่าสุด](https://github.com/saycodedevelop/pubpab-premium/releases/latest)** แอปทุกตัวมี 15 ภาษาเหมือนหน้าเว็บ
