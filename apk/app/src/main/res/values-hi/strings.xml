@@ -132,4 +132,20 @@
     <string name="update_bad_file">डाउनलोड किया गया अपडेट जाँच में पास नहीं हुआ, इसलिए इंस्टॉल नहीं किया गया</string>
     <string name="update_allow_install">पहले PubPab को ऐप इंस्टॉल करने की अनुमति दें, फिर \"अभी अपडेट करें\" पर दोबारा टैप करें</string>
     <string name="update_install_failed">अपडेट इंस्टॉल नहीं हो सका</string>
+    <string name="settings_title">सेटिंग</string>
+    <string name="settings_background">बैकग्राउंड में चलाएँ</string>
+    <string name="settings_background_desc">ऐप बंद करने के बाद भी रूम में रहें, फ़ोन चालू होने पर अपने-आप शुरू हों, और नए मैसेज व फ़ाइलों की सूचना पाएँ</string>
+    <string name="settings_notifications_off">सूचनाएँ बंद हैं, इसलिए ऐप बंद होने पर नए मैसेज नहीं दिखेंगे</string>
+    <string name="settings_notifications_allow">सूचनाएँ चालू करें</string>
+    <string name="channel_messages">नए मैसेज</string>
+    <string name="channel_messages_desc">आपके रूम में दूसरों के मैसेज और फ़ाइलें</string>
+    <string name="channel_background">बैकग्राउंड में चल रहा है</string>
+    <string name="channel_background_desc">ऐप बंद करने के बाद जब तक PubPab रूम में रहता है, तब तक दिखता है</string>
+    <string name="channel_app">ऐप अपडेट</string>
+    <string name="service_title">PubPab बैकग्राउंड में चल रहा है</string>
+    <string name="service_stop">बंद करें</string>
+    <string name="notify_file">फ़ाइल भेजी: %1$s</string>
+    <string name="notify_reply">जवाब दें</string>
+    <string name="notify_updated_title">PubPab %1$s पर अपडेट हो गया</string>
+    <string name="notify_updated_text">ऐप खोलने के लिए टैप करें</string>
 </resources>

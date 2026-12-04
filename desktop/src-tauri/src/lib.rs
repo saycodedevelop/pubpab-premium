@@ -2,13 +2,16 @@
 //!
 //! หน้าต่างแอปเปิดหน้าเว็บ PubPab ตัวจริง (อัปเดตตามเว็บเสมอ) แล้วเพิ่มสิ่งที่ browser ทำไม่ได้:
 //! แชร์ไฟล์ผ่าน HTTP ในวง LAN (เร็วเต็ม Wi-Fi), โหลดไฟล์จากแอปอื่นลงโฟลเดอร์ Downloads/PubPab,
-//! ลากไฟล์เข้าหน้าต่าง และบันทึกไฟล์ที่รับผ่าน WebRTC ลงโฟลเดอร์เดียวกัน
+//! ลากไฟล์เข้าหน้าต่าง, บันทึกไฟล์ที่รับผ่าน WebRTC ลงโฟลเดอร์เดียวกัน และทำงานเบื้องหลัง
+//! (ปิดหน้าต่างแล้วยังอยู่ในห้อง, เปิดพร้อมเครื่อง, เด้งแจ้งเตือนข้อความใหม่)
 
+pub mod background;
 pub mod commands;
 pub mod error;
 mod files;
 pub mod update;
 
+use background::{Background, BACKGROUND_ARG, MAIN_WINDOW};
 use commands::{AppState, EVENT_DRAG, EVENT_DROP, EVENT_DROP_ERROR};
 use serde_json::json;
 use std::net::{TcpStream, ToSocketAddrs};
@@ -39,6 +42,11 @@ pub const WEB_PERMISSIONS: &[&str] = &[
     "allow-reveal",
     "allow-check-update",
     "allow-install-update",
+    "allow-background-state",
+    "allow-set-background",
+    "allow-notify",
+    "allow-set-labels",
+    "allow-quit-app",
 ];
 
 /// ใช้ห้องแชทอื่นได้ด้วย PUBPAB_SERVER (เช่น http://127.0.0.1:8787 ตอนพัฒนาเว็บ)
@@ -131,12 +139,25 @@ pub fn builder<R: Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<R> {
             commands::reveal,
             update::check_update,
             update::install_update,
+            background::background_state,
+            background::set_background,
+            background::notify,
+            background::set_labels,
+            background::quit_app,
         ])
         .manage(update::UpdateState::default())
-        .on_window_event(|window, event| {
-            if let WindowEvent::DragDrop(e) = event {
-                on_drag_drop(window.app_handle(), e);
+        .manage(Background::default())
+        .on_window_event(|window, event| match event {
+            WindowEvent::DragDrop(e) => on_drag_drop(window.app_handle(), e),
+            // ทำงานเบื้องหลัง: ปิดหน้าต่าง = ซ่อนไว้ หน้าเว็บยังอยู่ในห้องและเด้งแจ้งเตือนได้
+            WindowEvent::CloseRequested { api, .. } if window.label() == MAIN_WINDOW => {
+                let background = window.state::<Background>();
+                if background.keeps_running() {
+                    api.prevent_close();
+                    background.hide_window(window);
+                }
             }
+            _ => {}
         })
 }
 
@@ -164,24 +185,41 @@ pub fn run() {
         // เปิดซ้ำ → กลับไปที่หน้าต่างเดิม (server LAN มีได้ตัวเดียว)
         // อัปเดตจาก release บน GitHub (ตั้งค่าใน tauri.conf.json → plugins.updater)
         .plugin(tauri_plugin_updater::Builder::new().build())
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            if let Some(window) = app.get_webview_window("main") {
-                let _ = window.unminimize();
-                let _ = window.show();
-                let _ = window.set_focus();
+        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+            // เปิดพร้อมเครื่องซ้ำตอนแอปเปิดอยู่แล้ว ไม่ต้องเด้งหน้าต่าง
+            if !args.iter().any(|a| a == BACKGROUND_ARG) {
+                background::show_main(app);
             }
         }))
+        .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_autostart::Builder::new().args([BACKGROUND_ARG]).build())
         .setup(|app| {
             app.manage(AppState::new(app.handle())?);
             app.state::<update::UpdateState>().enable();
             let server = server_url();
             allow_server(app, &server)?;
 
+            let background = app.state::<Background>();
+            background.load(app.path().app_config_dir()?.join("settings.json"));
+            background.enable_native();
+            background.init_autostart(app.handle());
+            // สร้างไอคอนไม่ได้ (เช่น Explorer ไม่ทำงาน) ไม่เป็นไร — ปิดหน้าต่างแล้วย่อไว้แทน
+            let _ = background.create_tray(app.handle());
+            {
+                use tauri_plugin_notification::NotificationExt;
+                let handle = app.handle().clone();
+                // แตะแจ้งเตือน = เปิดหน้าต่างกลับมา
+                app.notification().on_action(move |_| background::show_main(&handle))?;
+            }
+            // เปิดพร้อมเครื่อง → อยู่ในห้องเงียบ ๆ ไม่เปิดหน้าต่าง
+            let hidden = std::env::args().any(|a| a == BACKGROUND_ARG) && background.settings().background;
+
             let origin = server.origin();
             let nav_app = app.handle().clone();
             let popup_app = app.handle().clone();
-            let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
+            let window = WebviewWindowBuilder::new(app, MAIN_WINDOW, WebviewUrl::App("index.html".into()))
                 .title("PubPab")
+                .visible(!hidden)
                 .inner_size(1100.0, 760.0)
                 .min_inner_size(380.0, 560.0)
                 .center()
@@ -213,12 +251,16 @@ pub fn run() {
         .build(context())
         .expect("เปิดแอป PubPab ไม่ได้");
 
-    app.run(|app, event| {
-        if let RunEvent::Exit = event {
+    app.run(|app, event| match event {
+        RunEvent::Exit => {
             if let Some(state) = app.try_state::<AppState>() {
                 state.shutdown();
             }
         }
+        // Mac: กดไอคอนใน Dock ตอนหน้าต่างถูกซ่อน
+        #[cfg(target_os = "macos")]
+        RunEvent::Reopen { .. } => background::show_main(app),
+        _ => {}
     });
 }
 

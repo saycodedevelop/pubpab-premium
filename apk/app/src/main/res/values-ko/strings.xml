@@ -125,4 +125,20 @@
     <string name="update_bad_file">다운로드한 업데이트가 검증을 통과하지 못해 설치하지 않았습니다</string>
     <string name="update_allow_install">먼저 PubPab의 앱 설치를 허용한 다음 \'지금 업데이트\'를 다시 누르세요</string>
     <string name="update_install_failed">업데이트를 설치하지 못했습니다</string>
+    <string name="settings_title">설정</string>
+    <string name="settings_background">백그라운드에서 실행</string>
+    <string name="settings_background_desc">앱을 닫아도 방에 남아 있고, 휴대폰을 켜면 자동으로 시작하며, 새 메시지와 파일을 알려 줍니다</string>
+    <string name="settings_notifications_off">알림이 꺼져 있어 앱을 닫은 동안에는 새 메시지를 볼 수 없습니다</string>
+    <string name="settings_notifications_allow">알림 켜기</string>
+    <string name="channel_messages">새 메시지</string>
+    <string name="channel_messages_desc">내 방에 있는 다른 사람의 메시지와 파일</string>
+    <string name="channel_background">백그라운드에서 실행 중</string>
+    <string name="channel_background_desc">앱을 닫은 뒤 PubPab이 방에 남아 있는 동안 표시됩니다</string>
+    <string name="channel_app">앱 업데이트</string>
+    <string name="service_title">PubPab이 백그라운드에서 실행 중입니다</string>
+    <string name="service_stop">끄기</string>
+    <string name="notify_file">파일을 보냈습니다: %1$s</string>
+    <string name="notify_reply">답장</string>
+    <string name="notify_updated_title">PubPab이 %1$s 버전으로 업데이트되었습니다</string>
+    <string name="notify_updated_text">탭하여 앱 열기</string>
 </resources>

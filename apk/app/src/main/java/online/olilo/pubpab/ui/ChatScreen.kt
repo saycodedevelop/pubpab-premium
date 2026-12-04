@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -95,6 +96,7 @@ import online.olilo.pubpab.protocol.ChatMessage
 import online.olilo.pubpab.protocol.FileMessage
 import online.olilo.pubpab.protocol.Peer
 import online.olilo.pubpab.protocol.TextMessage
+import online.olilo.pubpab.background.BackgroundState
 import online.olilo.pubpab.update.UpdateState
 
 /** สิ่งที่หน้าจอสั่งได้ (MainActivity เป็นคนทำ) */
@@ -112,9 +114,15 @@ interface ChatActions {
     fun isShared(fileId: String): Boolean
     /** เปิดแอปอีเมลส่งหาผู้พัฒนา (หน้า "เกี่ยวกับ") */
     fun contactEmail()
+
+    /** หน้าตั้งค่า: เปิด/ปิดทำงานเบื้องหลัง */
+    fun setBackground(on: Boolean)
+
+    /** หน้าตั้งค่า: ขอสิทธิ์แจ้งเตือน / เปิดหน้าตั้งค่าการแจ้งเตือนของระบบ */
+    fun allowNotifications()
 }
 
-private enum class Dialog { Room, Name, About }
+private enum class Dialog { Room, Name, About, Settings }
 
 /** ข้อความติดกันจากคนเดียวในช่วงนี้ รวมเป็นกลุ่ม (ไม่ซ้ำชื่อ/เวลา) */
 private const val GROUP_MS = 5 * 60 * 1000L
@@ -132,6 +140,7 @@ fun ChatScreen(
     update: UpdateState = UpdateState(),
     /** null = แอปจาก store (ไม่มีอัปเดตในแอป) */
     updates: UpdateActions? = null,
+    background: BackgroundState = BackgroundState(),
 ) {
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalContext.current.resources
@@ -141,7 +150,15 @@ fun ChatScreen(
     LaunchedEffect(update.open) { if (update.open && dialog == Dialog.About) dialog = null }
 
     Scaffold(
-        topBar = { TopBar(state, onRoom = { dialog = Dialog.Room }, onName = { dialog = Dialog.Name }, onAbout = { dialog = Dialog.About }) },
+        topBar = {
+            TopBar(
+                state,
+                onRoom = { dialog = Dialog.Room },
+                onName = { dialog = Dialog.Name },
+                onAbout = { dialog = Dialog.About },
+                onSettings = { dialog = Dialog.Settings },
+            )
+        },
         snackbarHost = { SnackbarHost(snackbar) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
@@ -178,6 +195,7 @@ fun ChatScreen(
             checking = update.checking,
             checkResult = update.checkResult?.resolve(resources),
         )
+        Dialog.Settings -> SettingsDialog(background, actions, onClose = { dialog = null })
         null -> Unit
     }
     val release = update.release
@@ -186,7 +204,7 @@ fun ChatScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TopBar(state: ChatState, onRoom: () -> Unit, onName: () -> Unit, onAbout: () -> Unit) {
+private fun TopBar(state: ChatState, onRoom: () -> Unit, onName: () -> Unit, onAbout: () -> Unit, onSettings: () -> Unit) {
     val sub = when (state.connection) {
         Connection.Online -> state.roomCode?.let { stringResource(R.string.status_room, formatRoomCode(it)) }
             ?: stringResource(R.string.status_auto_room)
@@ -212,7 +230,10 @@ private fun TopBar(state: ChatState, onRoom: () -> Unit, onName: () -> Unit, onA
             }
         },
         actions = {
-            TextButton(onClick = onRoom) { Text(stringResource(R.string.room)) }
+            IconButton(onClick = onSettings, modifier = Modifier.size(40.dp)) {
+                Icon(Icons.Outlined.Settings, stringResource(R.string.settings_title), Modifier.size(22.dp))
+            }
+            TextButton(onClick = onRoom, contentPadding = PaddingValues(horizontal = 8.dp)) { Text(stringResource(R.string.room)) }
             OutlinedButton(
                 onClick = onName,
                 contentPadding = PaddingValues(horizontal = 10.dp),

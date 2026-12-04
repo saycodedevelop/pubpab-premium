@@ -160,4 +160,20 @@
     <string name="update_bad_file">لم يجتز التحديث الذي نُزّل التحقق، لذلك لم يُثبَّت</string>
     <string name="update_allow_install">اسمح أولًا لـ PubPab بتثبيت التطبيقات، ثم اضغط «حدّث الآن» مرة أخرى</string>
     <string name="update_install_failed">تعذّر تثبيت التحديث</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_background">العمل في الخلفية</string>
+    <string name="settings_background_desc">ابقَ في الغرفة بعد إغلاق التطبيق، وابدأ تلقائيًا عند تشغيل الهاتف، واحصل على إشعارات بالرسائل والملفات الجديدة</string>
+    <string name="settings_notifications_off">الإشعارات متوقفة، لذا لن ترى الرسائل الجديدة عندما يكون التطبيق مغلقًا</string>
+    <string name="settings_notifications_allow">تفعيل الإشعارات</string>
+    <string name="channel_messages">رسائل جديدة</string>
+    <string name="channel_messages_desc">الرسائل والملفات من الآخرين في غرفتك</string>
+    <string name="channel_background">العمل في الخلفية</string>
+    <string name="channel_background_desc">يظهر أثناء بقاء PubPab في الغرفة بعد إغلاق التطبيق</string>
+    <string name="channel_app">تحديثات التطبيق</string>
+    <string name="service_title">يعمل PubPab في الخلفية</string>
+    <string name="service_stop">إيقاف</string>
+    <string name="notify_file">أرسل ملفًا: %1$s</string>
+    <string name="notify_reply">رد</string>
+    <string name="notify_updated_title">تم تحديث PubPab إلى %1$s</string>
+    <string name="notify_updated_text">اضغط لفتح التطبيق</string>
 </resources>

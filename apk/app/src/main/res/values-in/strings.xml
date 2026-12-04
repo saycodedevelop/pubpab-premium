@@ -125,4 +125,20 @@
     <string name="update_bad_file">Pembaruan yang diunduh gagal diverifikasi, jadi tidak diinstal</string>
     <string name="update_allow_install">Izinkan PubPab menginstal aplikasi dulu, lalu ketuk Perbarui sekarang lagi</string>
     <string name="update_install_failed">Gagal menginstal pembaruan</string>
+    <string name="settings_title">Setelan</string>
+    <string name="settings_background">Jalankan di latar belakang</string>
+    <string name="settings_background_desc">Tetap di ruang setelah aplikasi ditutup, mulai otomatis saat ponsel dinyalakan, dan dapatkan notifikasi pesan serta file baru</string>
+    <string name="settings_notifications_off">Notifikasi mati, jadi Anda tidak akan melihat pesan baru saat aplikasi ditutup</string>
+    <string name="settings_notifications_allow">Nyalakan notifikasi</string>
+    <string name="channel_messages">Pesan baru</string>
+    <string name="channel_messages_desc">Pesan dan file dari orang lain di ruang Anda</string>
+    <string name="channel_background">Berjalan di latar belakang</string>
+    <string name="channel_background_desc">Tampil selama PubPab tetap di ruang setelah aplikasi ditutup</string>
+    <string name="channel_app">Pembaruan aplikasi</string>
+    <string name="service_title">PubPab berjalan di latar belakang</string>
+    <string name="service_stop">Matikan</string>
+    <string name="notify_file">Mengirim file: %1$s</string>
+    <string name="notify_reply">Balas</string>
+    <string name="notify_updated_title">PubPab diperbarui ke %1$s</string>
+    <string name="notify_updated_text">Ketuk untuk membuka aplikasi</string>
 </resources>

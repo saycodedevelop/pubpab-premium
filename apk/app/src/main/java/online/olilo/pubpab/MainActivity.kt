@@ -1,13 +1,16 @@
 package online.olilo.pubpab
 
+import android.Manifest
 import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,6 +20,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.core.net.toUri
+import online.olilo.pubpab.background.Background
+import online.olilo.pubpab.background.Notifier
 import online.olilo.pubpab.protocol.FileMessage
 import online.olilo.pubpab.ui.ChatActions
 import online.olilo.pubpab.ui.CONTACT_EMAIL
@@ -26,15 +31,33 @@ import online.olilo.pubpab.ui.UpdateActions
 import online.olilo.pubpab.update.Updater
 
 class PubPabApplication : Application() {
-    val controller: ChatController by lazy { ChatController(this) }
+    val prefs: AppPrefs by lazy { AppPrefs(this) }
+    val notifier: Notifier by lazy { Notifier(this) }
+    val controller: ChatController by lazy { ChatController(this, prefs).also { it.alerts = notifier } }
+
+    /** ทำงานเบื้องหลัง: อยู่ในห้องต่อหลังปิดแอป + เด้งแจ้งเตือน */
+    val background: Background by lazy { Background(this) }
 
     /** อัปเดตตัวเองจาก GitHub (แอปจาก store: ไม่ทำอะไร) */
     val updater: Updater by lazy { Updater(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+        notifier.createChannels()
+    }
 }
 
 class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
-    private val controller get() = (application as PubPabApplication).controller
-    private val updater get() = (application as PubPabApplication).updater
+    private val app get() = application as PubPabApplication
+    private val controller get() = app.controller
+    private val updater get() = app.updater
+    private val background get() = app.background
+
+    /** สิทธิ์เด้งแจ้งเตือน (Android 13+) — ถามครั้งแรกที่เปิดแอป หรือตอนกด "เปิดการแจ้งเตือน" */
+    private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        background.refresh()
+        background.start() // อนุญาตแล้ว → แจ้งเตือนของการทำงานเบื้องหลังขึ้นทันที
+    }
 
     private val picker = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         controller.share(uris)
@@ -50,7 +73,13 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         controller.start()
-        if (savedInstanceState == null) handleShare(intent)
+        if (savedInstanceState == null) {
+            handleShare(intent)
+            if (Build.VERSION.SDK_INT >= 33 && !app.prefs.askedNotifications && !notificationsGranted()) {
+                app.prefs.askedNotifications = true
+                askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
         setContent {
             PubPabTheme {
                 val state by controller.state.collectAsState()
@@ -58,6 +87,7 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
                 val outgoing by controller.outgoing.collectAsState()
                 val draft by controller.draft.collectAsState()
                 val update by updater.state.collectAsState()
+                val backgroundState by background.state.collectAsState()
                 // ระหว่างรับ/ส่งไฟล์ อย่าให้จอดับ (Wi-Fi ช้าลงหรือหลุดตอนจอดับ)
                 val busy = incoming.values.any { it.status == TransferStatus.Connecting || it.status == TransferStatus.Transferring } ||
                     outgoing.values.any { it.active > 0 }
@@ -75,6 +105,7 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
                     actions = this,
                     update = update,
                     updates = this.takeIf { updater.supported },
+                    background = backgroundState,
                 )
             }
         }
@@ -82,7 +113,10 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
 
     override fun onStart() {
         super.onStart()
+        controller.uiVisible = true // ลบแจ้งเตือนข้อความ — เห็นในแอปแล้ว
         controller.start() // กลับเข้าแอป → ต่อห้องใหม่ทันทีถ้าหลุดไป
+        background.refresh() // อาจเพิ่งกลับมาจากหน้าตั้งค่าการแจ้งเตือนของระบบ
+        background.start()
         updater.launcher = { startActivity(it) } // หน้ายืนยันการติดตั้งของระบบที่ค้างไว้ตอนอยู่เบื้องหลัง
         updater.checkInBackground()
     }
@@ -90,6 +124,7 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
     override fun onStop() {
         super.onStop()
         updater.launcher = null
+        if (!isChangingConfigurations) controller.uiVisible = false
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -99,7 +134,8 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
 
     override fun onDestroy() {
         super.onDestroy()
-        if (isFinishing) controller.pause() // กดออกจากแอป = ออกจากห้อง (หมุนจอไม่นับ)
+        // กดออกจากแอป = ออกจากห้อง (หมุนจอไม่นับ) — ยกเว้นเปิดทำงานเบื้องหลังไว้ RoomService อยู่ในห้องต่อ
+        if (isFinishing && !app.prefs.background) controller.pause()
     }
 
     /** แชร์จากแอปอื่นมาที่ PubPab: ไฟล์ → ส่งเข้าห้อง, ข้อความ → ใส่รอในช่องพิมพ์ */
@@ -144,7 +180,7 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
 
     override fun openWeb() {
         try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(controller.roomWebUrl)))
+            startActivity(Intent(Intent.ACTION_VIEW, controller.roomWebUrl.toUri()))
         } catch (_: ActivityNotFoundException) {
             controller.notice(uiText(R.string.notice_no_browser))
         }
@@ -182,6 +218,27 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
     override fun hideUpdate() = updater.hide()
 
     override fun dismissUpdate() = updater.dismiss()
+
+    override fun setBackground(on: Boolean) = background.setEnabled(on)
+
+    override fun allowNotifications() {
+        // ยังไม่เคยถาม / ผู้ใช้ปฏิเสธครั้งเดียว → ถามในแอป, ปฏิเสธถาวรหรือปิดในระบบ → หน้าตั้งค่าการแจ้งเตือนของแอป
+        if (Build.VERSION.SDK_INT >= 33 && !notificationsGranted() &&
+            (!app.prefs.askedNotifications || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))
+        ) {
+            app.prefs.askedNotifications = true
+            askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+            return
+        }
+        try {
+            startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+        } catch (_: ActivityNotFoundException) {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
+        }
+    }
+
+    private fun notificationsGranted() =
+        Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     override fun shareRoomLink() {
         val send = Intent(Intent.ACTION_SEND)

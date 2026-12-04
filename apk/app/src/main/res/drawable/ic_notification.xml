@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ไอคอนเล็กบนแถบแจ้งเตือน: สายฟ้าแบบเดียวกับโลโก้ (ui/Icons.kt PubPabIcons.Bolt) สีเดียวตามที่ระบบต้องการ -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36 8 16 36h14l-4 20 22-30H34l2-18z" />
+</vector>

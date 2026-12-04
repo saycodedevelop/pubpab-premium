@@ -125,4 +125,20 @@
     <string name="update_bad_file">ไฟล์อัปเดตที่โหลดมาตรวจสอบไม่ผ่าน เลยไม่ได้ติดตั้ง</string>
     <string name="update_allow_install">อนุญาตให้ PubPab ติดตั้งแอปก่อน แล้วกด \"อัปเดตเลย\" อีกครั้ง</string>
     <string name="update_install_failed">ติดตั้งอัปเดตไม่สำเร็จ</string>
+    <string name="settings_title">ตั้งค่า</string>
+    <string name="settings_background">ทำงานเบื้องหลัง</string>
+    <string name="settings_background_desc">อยู่ในห้องต่อแม้ปิดแอป เปิดเองตอนเปิดเครื่อง และเด้งแจ้งเตือนเมื่อมีข้อความหรือไฟล์ใหม่</string>
+    <string name="settings_notifications_off">การแจ้งเตือนของ PubPab ปิดอยู่ จะไม่เห็นข้อความใหม่ตอนไม่ได้เปิดแอป</string>
+    <string name="settings_notifications_allow">เปิดการแจ้งเตือน</string>
+    <string name="channel_messages">ข้อความใหม่</string>
+    <string name="channel_messages_desc">ข้อความและไฟล์จากคนอื่นในห้อง</string>
+    <string name="channel_background">ทำงานเบื้องหลัง</string>
+    <string name="channel_background_desc">แสดงตอน PubPab อยู่ในห้องต่อหลังปิดแอป</string>
+    <string name="channel_app">อัปเดตแอป</string>
+    <string name="service_title">PubPab ทำงานอยู่เบื้องหลัง</string>
+    <string name="service_stop">ปิด</string>
+    <string name="notify_file">ส่งไฟล์ %1$s</string>
+    <string name="notify_reply">ตอบกลับ</string>
+    <string name="notify_updated_title">อัปเดต PubPab เป็น %1$s แล้ว</string>
+    <string name="notify_updated_text">แตะเพื่อเปิดแอป</string>
 </resources>

@@ -5,6 +5,14 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- ทำงานเบื้องหลัง (background/RoomService): อยู่ในห้องต่อหลังปิดแอป, เปิดเองหลังเปิดเครื่อง, เด้งแจ้งเตือนข้อความใหม่ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- ให้ CPU ตื่นไม่กี่วินาทีตอนข้อความมาระหว่างจอดับ พอให้เด้งแจ้งเตือนทัน -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
     <!--
       usesCleartextTraffic: ลิงก์ไฟล์ในวง LAN เป็น http://192.168.x.x (ไม่มีใบรับรอง https ในบ้าน)
       ห้องแชทยังเป็น wss:// เหมือนเดิม และแอปโหลดเฉพาะลิงก์ที่เป็น IP ในวง LAN เท่านั้น (LanUrl.isValid)
@@ -45,5 +53,26 @@
                 <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
+
+        <!-- remoteMessaging: รับ-ส่งข้อความระหว่างอุปกรณ์ของผู้ใช้ (เปิดหลังเปิดเครื่องได้ใน Android 15) -->
+        <service
+            android:name=".background.RoomService"
+            android:exported="false"
+            android:foregroundServiceType="remoteMessaging" />
+
+        <!-- ระบบส่งมาให้แอปนี้เท่านั้น จึงไม่ต้อง export -->
+        <receiver
+            android:name=".background.StartReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ปุ่มในแจ้งเตือน (ตอบกลับ, ปิดทำงานเบื้องหลัง) — มาผ่าน PendingIntent ของแอปเท่านั้น -->
+        <receiver
+            android:name=".background.NotificationReceiver"
+            android:exported="false" />
     </application>
 </manifest>

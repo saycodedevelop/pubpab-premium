@@ -125,4 +125,20 @@
     <string name="update_bad_file">ダウンロードしたアップデートが検証に失敗したため、インストールしませんでした</string>
     <string name="update_allow_install">先に PubPab にアプリのインストールを許可してから、もう一度「今すぐアップデート」をタップしてください</string>
     <string name="update_install_failed">アップデートをインストールできませんでした</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_background">バックグラウンドで実行</string>
+    <string name="settings_background_desc">アプリを閉じてもルームに残り、端末の起動時に自動で開始し、新しいメッセージやファイルを通知します</string>
+    <string name="settings_notifications_off">通知がオフのため、アプリを閉じている間は新しいメッセージが表示されません</string>
+    <string name="settings_notifications_allow">通知をオンにする</string>
+    <string name="channel_messages">新しいメッセージ</string>
+    <string name="channel_messages_desc">ルームのほかの人からのメッセージとファイル</string>
+    <string name="channel_background">バックグラウンドで実行中</string>
+    <string name="channel_background_desc">アプリを閉じた後も PubPab がルームに残っている間に表示されます</string>
+    <string name="channel_app">アプリのアップデート</string>
+    <string name="service_title">PubPab はバックグラウンドで実行中です</string>
+    <string name="service_stop">オフにする</string>
+    <string name="notify_file">ファイルを送信しました: %1$s</string>
+    <string name="notify_reply">返信</string>
+    <string name="notify_updated_title">PubPab を %1$s にアップデートしました</string>
+    <string name="notify_updated_text">タップしてアプリを開く</string>
 </resources>

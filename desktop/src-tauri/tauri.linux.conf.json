@@ -4,7 +4,11 @@
     "targets": ["deb", "rpm", "appimage"],
     "linux": {
       "deb": {
-        "section": "net"
+        "section": "net",
+        "recommends": ["libayatana-appindicator3-1"]
+      },
+      "rpm": {
+        "recommends": ["libayatana-appindicator-gtk3"]
       }
     }
   }

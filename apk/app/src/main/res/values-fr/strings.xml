@@ -139,4 +139,20 @@
     <string name="update_bad_file">La mise à jour téléchargée n\'a pas passé la vérification, elle n\'a donc pas été installée</string>
     <string name="update_allow_install">Autorisez d\'abord PubPab à installer des applis, puis touchez à nouveau Mettre à jour</string>
     <string name="update_install_failed">Impossible d\'installer la mise à jour</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_background">Fonctionner en arrière-plan</string>
+    <string name="settings_background_desc">Rester dans le salon après la fermeture de l\'appli, démarrer avec le téléphone et être averti des nouveaux messages et fichiers</string>
+    <string name="settings_notifications_off">Les notifications sont désactivées : vous ne verrez pas les nouveaux messages quand l\'appli est fermée</string>
+    <string name="settings_notifications_allow">Activer les notifications</string>
+    <string name="channel_messages">Nouveaux messages</string>
+    <string name="channel_messages_desc">Messages et fichiers des autres personnes de votre salon</string>
+    <string name="channel_background">Fonctionne en arrière-plan</string>
+    <string name="channel_background_desc">Affiché tant que PubPab reste dans le salon après la fermeture de l\'appli</string>
+    <string name="channel_app">Mises à jour de l\'appli</string>
+    <string name="service_title">PubPab fonctionne en arrière-plan</string>
+    <string name="service_stop">Désactiver</string>
+    <string name="notify_file">A envoyé un fichier : %1$s</string>
+    <string name="notify_reply">Répondre</string>
+    <string name="notify_updated_title">PubPab mis à jour en version %1$s</string>
+    <string name="notify_updated_text">Touchez pour ouvrir l\'appli</string>
 </resources>
