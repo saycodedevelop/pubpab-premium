@@ -149,4 +149,30 @@
     <string name="notify_reply">Antworten</string>
     <string name="notify_updated_title">PubPab auf %1$s aktualisiert</string>
     <string name="notify_updated_text">Tippe, um die App zu öffnen</string>
+
+    <string name="message_actions">Nachrichtenoptionen</string>
+    <string name="message_copy">Kopieren</string>
+    <string name="notice_copied">Kopiert</string>
+    <string name="report">Melden</string>
+    <string name="report_title">Nachricht melden</string>
+    <string name="report_desc">Das PubPab-Team erhält diese Nachricht, den Namen des Absenders und deinen Grund und bewahrt sie 30 Tage zur Prüfung auf.</string>
+    <string name="report_reason_spam">Spam oder Betrug</string>
+    <string name="report_reason_abuse">Belästigung oder Hass</string>
+    <string name="report_reason_sexual">Sexuelle Inhalte</string>
+    <string name="report_reason_child">Gefährdung eines Kindes</string>
+    <string name="report_reason_violence">Gewalt oder Drohungen</string>
+    <string name="report_reason_illegal">Illegale Inhalte</string>
+    <string name="report_reason_other">Etwas anderes</string>
+    <string name="report_also_block">%1$s auch blockieren</string>
+    <string name="report_send">Meldung senden</string>
+    <string name="notice_report_sent">Meldung gesendet. Danke, dass du hilfst, den Raum sicher zu halten.</string>
+    <string name="notice_report_failed">Melden nicht möglich: Diese Nachricht ist nicht mehr im Raum.</string>
+    <string name="block_menu">%1$s blockieren</string>
+    <string name="block_title">%1$s blockieren?</string>
+    <string name="block_desc">Du siehst keine Nachrichten oder Dateien mehr von dieser Person und bekommst keine Benachrichtigungen von ihr. Das gilt nur für dieses Gerät. Du kannst die Blockierung in den Einstellungen aufheben.</string>
+    <string name="block_confirm">Blockieren</string>
+    <string name="notice_blocked">%1$s blockiert</string>
+    <string name="unblock">Blockierung aufheben</string>
+    <string name="settings_blocked">Blockierte Personen</string>
+    <string name="peer_blocked">Blockiert</string>
 </resources>

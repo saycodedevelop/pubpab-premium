@@ -83,6 +83,21 @@ class ProtocolTest {
     }
 
     @Test
+    fun report() {
+        val json = JSONObject(Protocol.report("msgAAAA1111", ReportReason.Child))
+        assertEquals("report", json.getString("t"))
+        assertEquals("msgAAAA1111", json.getString("id"))
+        assertEquals("child", json.getString("reason"))
+        assertEquals(listOf("spam", "abuse", "sexual", "child", "violence", "illegal", "other"), ReportReason.entries.map { it.wire })
+
+        assertEquals(ServerMsg.Reported("m1", true), Protocol.parse("""{"t":"reported","id":"m1","ok":true}"""))
+        assertEquals(ServerMsg.Reported("m1", false), Protocol.parse("""{"t":"reported","id":"m1","ok":false}"""))
+        // ok หาย = ถือว่ารายงานไม่สำเร็จ
+        assertEquals(ServerMsg.Reported("m1", false), Protocol.parse("""{"t":"reported","id":"m1"}"""))
+        assertNull(Protocol.parse("""{"t":"reported"}"""))
+    }
+
+    @Test
     fun roomCodes() {
         repeat(50) { assertTrue(Protocol.ROOM_CODE.matches(Identity.randomRoomCode())) }
     }

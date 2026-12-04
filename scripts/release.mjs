@@ -111,7 +111,8 @@ export function storeNotes(markdown) {
         skipBelow = depth;
         continue;
       }
-      text = text.slice(label[0].length);
+      // "**Android:** supports …" → "Supports …"
+      text = text.slice(label[0].length).replace(/^\p{Ll}/u, (c) => c.toUpperCase());
     }
     text = text
       .replace(/\*\*(.+?)\*\*/g, "$1")

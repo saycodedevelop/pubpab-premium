@@ -142,4 +142,30 @@
     <string name="notify_reply">返信</string>
     <string name="notify_updated_title">PubPab を %1$s にアップデートしました</string>
     <string name="notify_updated_text">タップしてアプリを開く</string>
+
+    <string name="message_actions">メッセージのオプション</string>
+    <string name="message_copy">コピー</string>
+    <string name="notice_copied">コピーしました</string>
+    <string name="report">報告</string>
+    <string name="report_title">メッセージを報告</string>
+    <string name="report_desc">PubPab チームがこのメッセージ、送信者の名前、報告の理由を受け取り、確認のため 30 日間保存します。</string>
+    <string name="report_reason_spam">スパム・詐欺</string>
+    <string name="report_reason_abuse">嫌がらせ・ヘイト</string>
+    <string name="report_reason_sexual">性的なコンテンツ</string>
+    <string name="report_reason_child">子どもへの危害</string>
+    <string name="report_reason_violence">暴力・脅迫</string>
+    <string name="report_reason_illegal">違法なコンテンツ</string>
+    <string name="report_reason_other">その他</string>
+    <string name="report_also_block">%1$s もブロックする</string>
+    <string name="report_send">報告を送信</string>
+    <string name="notice_report_sent">報告を送信しました。ルームの安全へのご協力ありがとうございます。</string>
+    <string name="notice_report_failed">報告できません：このメッセージはもうルームにありません。</string>
+    <string name="block_menu">%1$s をブロック</string>
+    <string name="block_title">%1$s をブロックしますか？</string>
+    <string name="block_desc">この人からのメッセージやファイルは表示されなくなり、通知も届かなくなります。このデバイスでのみ有効です。ブロックは設定で解除できます。</string>
+    <string name="block_confirm">ブロック</string>
+    <string name="notice_blocked">%1$s をブロックしました</string>
+    <string name="unblock">ブロック解除</string>
+    <string name="settings_blocked">ブロックした人</string>
+    <string name="peer_blocked">ブロック中</string>
 </resources>

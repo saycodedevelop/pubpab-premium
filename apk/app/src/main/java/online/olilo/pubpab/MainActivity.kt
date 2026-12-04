@@ -22,7 +22,10 @@ import androidx.compose.runtime.getValue
 import androidx.core.net.toUri
 import online.olilo.pubpab.background.Background
 import online.olilo.pubpab.background.Notifier
+import online.olilo.pubpab.protocol.ChatMessage
 import online.olilo.pubpab.protocol.FileMessage
+import online.olilo.pubpab.protocol.Peer
+import online.olilo.pubpab.protocol.ReportReason
 import online.olilo.pubpab.ui.ChatActions
 import online.olilo.pubpab.ui.CONTACT_EMAIL
 import online.olilo.pubpab.ui.PRIVACY_URL
@@ -206,6 +209,18 @@ class MainActivity : ComponentActivity(), ChatActions, UpdateActions {
             controller.notice(uiText(R.string.notice_no_browser))
         }
     }
+
+    override fun copyText(text: String) {
+        getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("message", text))
+        // Android 13 ขึ้นไประบบขึ้นแถบ "คัดลอกแล้ว" ให้เอง
+        if (Build.VERSION.SDK_INT < 33) controller.notice(uiText(R.string.notice_copied))
+    }
+
+    override fun report(message: ChatMessage, reason: ReportReason, alsoBlock: Boolean) = controller.report(message, reason, alsoBlock)
+
+    override fun block(peer: Peer) = controller.block(peer)
+
+    override fun unblock(id: String) = controller.unblock(id)
 
     // --- UpdateActions ---
 

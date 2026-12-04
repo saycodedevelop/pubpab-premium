@@ -247,4 +247,44 @@
     <!-- after the app updated itself (it closes while installing); %1$s = new version -->
     <string name="notify_updated_title">PubPab updated to %1$s</string>
     <string name="notify_updated_text">Tap to open the app</string>
+
+    <!-- Report and block: long-press someone else's message -->
+    <!-- accessibility label of the long-press action on a message -->
+    <string name="message_actions">Message options</string>
+    <!-- web: chat.copy -->
+    <string name="message_copy">Copy</string>
+    <!-- web: chat.copied (shown only before Android 13; newer versions show their own) -->
+    <string name="notice_copied">Copied</string>
+    <!-- menu item -->
+    <string name="report">Report</string>
+    <string name="report_title">Report message</string>
+    <string name="report_desc">The PubPab team gets this message, the sender\'s name and your reason, and keeps them for 30 days to review.</string>
+    <!-- reasons (radio buttons) -->
+    <string name="report_reason_spam">Spam or scam</string>
+    <string name="report_reason_abuse">Harassment or hate</string>
+    <string name="report_reason_sexual">Sexual content</string>
+    <string name="report_reason_child">Harm to a child</string>
+    <string name="report_reason_violence">Violence or threats</string>
+    <string name="report_reason_illegal">Illegal content</string>
+    <string name="report_reason_other">Something else</string>
+    <!-- checkbox in the report dialog, on by default; %1$s = sender name -->
+    <string name="report_also_block">Also block %1$s</string>
+    <string name="report_send">Send report</string>
+    <!-- snackbar after the server got the report -->
+    <string name="notice_report_sent">Report sent. Thanks for keeping the room safe.</string>
+    <!-- the message is no longer in the room's history on the server -->
+    <string name="notice_report_failed">Couldn\'t report: this message is no longer in the room.</string>
+    <!-- menu item; %1$s = sender name -->
+    <string name="block_menu">Block %1$s</string>
+    <!-- %1$s = sender name -->
+    <string name="block_title">Block %1$s?</string>
+    <string name="block_desc">You won\'t see messages or files from this person, or get notifications from them. This only applies to this device. You can unblock them in Settings.</string>
+    <string name="block_confirm">Block</string>
+    <!-- %1$s = name -->
+    <string name="notice_blocked">%1$s blocked</string>
+    <string name="unblock">Unblock</string>
+    <!-- Settings section listing blocked people, each with an Unblock button -->
+    <string name="settings_blocked">Blocked people</string>
+    <!-- label next to a blocked person in the people list -->
+    <string name="peer_blocked">Blocked</string>
 </resources>

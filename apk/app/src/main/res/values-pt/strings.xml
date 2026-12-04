@@ -156,4 +156,30 @@
     <string name="notify_reply">Responder</string>
     <string name="notify_updated_title">PubPab atualizado para %1$s</string>
     <string name="notify_updated_text">Toque para abrir o app</string>
+
+    <string name="message_actions">Opções da mensagem</string>
+    <string name="message_copy">Copiar</string>
+    <string name="notice_copied">Copiado</string>
+    <string name="report">Denunciar</string>
+    <string name="report_title">Denunciar mensagem</string>
+    <string name="report_desc">A equipe do PubPab recebe esta mensagem, o nome de quem enviou e o seu motivo, e guarda tudo por 30 dias para análise.</string>
+    <string name="report_reason_spam">Spam ou golpe</string>
+    <string name="report_reason_abuse">Assédio ou ódio</string>
+    <string name="report_reason_sexual">Conteúdo sexual</string>
+    <string name="report_reason_child">Dano a uma criança</string>
+    <string name="report_reason_violence">Violência ou ameaças</string>
+    <string name="report_reason_illegal">Conteúdo ilegal</string>
+    <string name="report_reason_other">Outro motivo</string>
+    <string name="report_also_block">Bloquear %1$s também</string>
+    <string name="report_send">Enviar denúncia</string>
+    <string name="notice_report_sent">Denúncia enviada. Obrigado por ajudar a manter a sala segura.</string>
+    <string name="notice_report_failed">Não foi possível denunciar: esta mensagem não está mais na sala.</string>
+    <string name="block_menu">Bloquear %1$s</string>
+    <string name="block_title">Bloquear %1$s?</string>
+    <string name="block_desc">Você não verá mensagens nem arquivos dessa pessoa, nem receberá notificações dela. Isso vale só para este dispositivo. Você pode desbloquear nas Configurações.</string>
+    <string name="block_confirm">Bloquear</string>
+    <string name="notice_blocked">Você bloqueou %1$s</string>
+    <string name="unblock">Desbloquear</string>
+    <string name="settings_blocked">Pessoas bloqueadas</string>
+    <string name="peer_blocked">Bloqueado</string>
 </resources>

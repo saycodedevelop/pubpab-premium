@@ -27,10 +27,16 @@ class AppPrefs(context: Context) {
         get() = prefs.getLong(KEY_UPDATING_TO, 0)
         set(value) = prefs.edit { putLong(KEY_UPDATING_TO, value) }
 
+    /** คนที่บล็อกไว้ (ดู [BlockList]) เรียงจากเก่าไปใหม่ */
+    var blocked: List<BlockedPeer>
+        get() = BlockList.decode(prefs.getString(KEY_BLOCKED, null))
+        set(value) = prefs.edit { putString(KEY_BLOCKED, BlockList.encode(value)) }
+
     private companion object {
         const val KEY_BACKGROUND = "background"
         const val KEY_LAST_ALERT = "last-alert-ts"
         const val KEY_ASKED_NOTIFICATIONS = "asked-notifications"
         const val KEY_UPDATING_TO = "updating-to"
+        const val KEY_BLOCKED = "blocked"
     }
 }

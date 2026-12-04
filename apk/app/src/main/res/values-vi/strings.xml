@@ -142,4 +142,30 @@
     <string name="notify_reply">Trả lời</string>
     <string name="notify_updated_title">Đã cập nhật PubPab lên %1$s</string>
     <string name="notify_updated_text">Chạm để mở ứng dụng</string>
+
+    <string name="message_actions">Tùy chọn tin nhắn</string>
+    <string name="message_copy">Sao chép</string>
+    <string name="notice_copied">Đã sao chép</string>
+    <string name="report">Báo cáo</string>
+    <string name="report_title">Báo cáo tin nhắn</string>
+    <string name="report_desc">Đội ngũ PubPab sẽ nhận tin nhắn này, tên người gửi và lý do của bạn, và lưu trong 30 ngày để xem xét.</string>
+    <string name="report_reason_spam">Spam hoặc lừa đảo</string>
+    <string name="report_reason_abuse">Quấy rối hoặc thù ghét</string>
+    <string name="report_reason_sexual">Nội dung tình dục</string>
+    <string name="report_reason_child">Gây hại cho trẻ em</string>
+    <string name="report_reason_violence">Bạo lực hoặc đe dọa</string>
+    <string name="report_reason_illegal">Nội dung bất hợp pháp</string>
+    <string name="report_reason_other">Lý do khác</string>
+    <string name="report_also_block">Chặn cả %1$s</string>
+    <string name="report_send">Gửi báo cáo</string>
+    <string name="notice_report_sent">Đã gửi báo cáo. Cảm ơn bạn đã giúp giữ phòng an toàn.</string>
+    <string name="notice_report_failed">Không báo cáo được: tin nhắn này không còn trong phòng.</string>
+    <string name="block_menu">Chặn %1$s</string>
+    <string name="block_title">Chặn %1$s?</string>
+    <string name="block_desc">Bạn sẽ không thấy tin nhắn hay tệp từ người này, cũng không nhận thông báo từ họ. Chỉ áp dụng trên thiết bị này. Bạn có thể bỏ chặn trong Cài đặt.</string>
+    <string name="block_confirm">Chặn</string>
+    <string name="notice_blocked">Đã chặn %1$s</string>
+    <string name="unblock">Bỏ chặn</string>
+    <string name="settings_blocked">Người đã chặn</string>
+    <string name="peer_blocked">Đã chặn</string>
 </resources>

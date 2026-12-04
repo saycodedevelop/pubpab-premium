@@ -142,4 +142,30 @@
     <string name="notify_reply">回覆</string>
     <string name="notify_updated_title">PubPab 已更新至 %1$s</string>
     <string name="notify_updated_text">輕觸以開啟 App</string>
+
+    <string name="message_actions">訊息選項</string>
+    <string name="message_copy">複製</string>
+    <string name="notice_copied">已複製</string>
+    <string name="report">檢舉</string>
+    <string name="report_title">檢舉訊息</string>
+    <string name="report_desc">PubPab 團隊會收到這則訊息、傳送者的名稱和你的檢舉理由，並保存 30 天以供審查。</string>
+    <string name="report_reason_spam">垃圾訊息或詐騙</string>
+    <string name="report_reason_abuse">騷擾或仇恨言論</string>
+    <string name="report_reason_sexual">色情內容</string>
+    <string name="report_reason_child">傷害兒童</string>
+    <string name="report_reason_violence">暴力或威脅</string>
+    <string name="report_reason_illegal">違法內容</string>
+    <string name="report_reason_other">其他</string>
+    <string name="report_also_block">同時封鎖 %1$s</string>
+    <string name="report_send">送出檢舉</string>
+    <string name="notice_report_sent">已送出檢舉，感謝你協助維護房間安全。</string>
+    <string name="notice_report_failed">無法檢舉：這則訊息已不在房間中。</string>
+    <string name="block_menu">封鎖 %1$s</string>
+    <string name="block_title">要封鎖 %1$s 嗎？</string>
+    <string name="block_desc">你將看不到這個人的訊息和檔案，也不會收到來自對方的通知。只對這部裝置有效。可以在設定中解除封鎖。</string>
+    <string name="block_confirm">封鎖</string>
+    <string name="notice_blocked">已封鎖 %1$s</string>
+    <string name="unblock">解除封鎖</string>
+    <string name="settings_blocked">已封鎖的人</string>
+    <string name="peer_blocked">已封鎖</string>
 </resources>

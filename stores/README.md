@@ -81,19 +81,22 @@ Play Console → **Create app**
 - Which account creation methods does your app support? **ไม่มีบัญชีผู้ใช้**
 - Do you provide a way for users to request that their data is deleted? **No** (ไม่มีบัญชี และระบบลบเองอัตโนมัติ 10 นาทีหลังทุกคนออกจากห้อง)
 
-ข้อมูลที่ต้องติ๊ก มีแค่ 2 อย่าง ทั้งคู่เป็น **Collected** ไม่ใช่ **Shared** และ purpose คือ **App functionality** อย่างเดียว
+ข้อมูลที่ต้องติ๊กมี 3 อย่าง ทุกอย่างเป็น **Collected** ไม่ใช่ **Shared**
+purpose คือ **App functionality** และ **Fraud prevention, security, and compliance** (ข้อความที่ถูกรายงานเก็บไว้ให้ทีมงานตรวจ 30 วัน)
 
 | Data type | ทำไม | ephemeral? | บังคับ? |
 |---|---|---|---|
-| Personal info → **Name** | ชื่อที่แสดงในห้อง (สุ่มให้ เปลี่ยนเองได้) server เก็บไปกับข้อความ | No | Required |
-| Messages → **Other in-app messages** | ข้อความแชทและชื่อไฟล์ที่ประกาศในห้อง server เก็บ 50 ข้อความล่าสุดของห้อง | No | Required |
+| Personal info → **Name** | ชื่อที่แสดงในห้อง (สุ่มให้ เปลี่ยนเองได้) server เก็บไปกับข้อความและในรายงาน | No | Required |
+| Messages → **Other in-app messages** | ข้อความแชทและชื่อไฟล์ที่ประกาศในห้อง server เก็บ 50 ข้อความล่าสุดของห้อง และสำเนาข้อความที่ถูกรายงาน | No | Required |
+| Device or other IDs | รหัสเครื่องแบบสุ่มของแอป (peer id) ติดไปกับข้อความ และใช้ในรายงานกับการบล็อก | No | Required |
 
 ไม่ต้องติ๊ก
 
 - **Files and docs**: ตัวไฟล์ส่งตรงระหว่างเครื่อง ไม่ผ่าน server
 - **Location**: ห้องอัตโนมัติใช้ค่า hash ของวงเครือข่าย ไม่ได้ใช้หาตำแหน่ง
-- **Device IDs, App activity, Crash logs**: แอปไม่มีตัวติดตามหรือระบบส่งรายงานแอปค้าง
+- **App activity, Crash logs, Advertising ID**: แอปไม่มีตัวติดตามหรือระบบส่งรายงานแอปค้าง
 - ข้อความที่ส่งให้คนอื่นในห้องเป็นสิ่งที่ผู้ใช้ตั้งใจส่งเอง Google ไม่นับเป็น "Shared" และ Cloudflare เป็นผู้ให้บริการ server ก็ไม่นับเช่นกัน
+- รายชื่อคนที่บล็อกเก็บในเครื่องอย่างเดียว ไม่นับเป็นข้อมูลที่เก็บ
 
 #### Foreground service (ทำงานเบื้องหลัง)
 
@@ -141,8 +144,16 @@ Play Console → **Create app**
 
 ### ข้อที่อาจโดนถามตอนตรวจ
 
-- **แชทในแอป** Google นับแชทเป็นเนื้อหาที่ผู้ใช้สร้าง ([นโยบาย UGC](https://support.google.com/googleplay/android-developer/answer/9876937)) ซึ่งขอให้มีข้อตกลงการใช้งาน ปุ่มรายงานเนื้อหา และปุ่มบล็อกผู้ใช้ PubPab ยังไม่มีทั้งสามอย่าง ถ้าโดนตีกลับต้องเพิ่มก่อนส่งใหม่
+- **แชทในแอป** Google นับแชทเป็นเนื้อหาที่ผู้ใช้สร้าง ([นโยบาย UGC](https://support.google.com/googleplay/android-developer/answer/9876937)) ซึ่งขอให้มีปุ่มรายงานเนื้อหา ปุ่มบล็อกผู้ใช้ และข้อตกลงการใช้งาน
+  - รายงานและบล็อกมีแล้ว: กดค้างที่ข้อความของคนอื่น (ดูหัวข้อถัดไป)
+  - ข้อตกลงการใช้งาน (terms of use) ที่ผู้ใช้ต้องกดยอมรับก่อนแชท ยังไม่มี ถ้าโดนตีกลับเพราะข้อนี้ต้องเพิ่มก่อนส่งใหม่
 - **foreground service แบบ `remoteMessaging`** ถ้า Google ไม่รับ ทางเลือกคือเปลี่ยนเป็น `specialUse` พร้อมเหตุผล
+
+### อ่านรายงานจากผู้ใช้
+
+ผู้ใช้รายงานข้อความได้จากเมนูของข้อความ server เก็บสำเนาข้อความ เหตุผล และชื่อคนส่งกับคนรายงานไว้ 30 วัน
+วิธีเปิดอ่านอยู่ใน [README ของ repo pubpab](https://github.com/saycodedevelop/pubpab#รายงานและบล็อก) (ต้องตั้ง secret `REPORTS_TOKEN` ใน Cloudflare ก่อน)
+ควรเข้าไปดูเป็นประจำ เพราะนโยบายของ Google ขอให้ผู้พัฒนาจัดการเนื้อหาที่ถูกรายงาน
 
 ## F-Droid
 

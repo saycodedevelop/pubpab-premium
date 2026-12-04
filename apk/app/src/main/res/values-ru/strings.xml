@@ -163,4 +163,30 @@
     <string name="notify_reply">Ответить</string>
     <string name="notify_updated_title">PubPab обновлён до версии %1$s</string>
     <string name="notify_updated_text">Нажмите, чтобы открыть приложение</string>
+
+    <string name="message_actions">Действия с сообщением</string>
+    <string name="message_copy">Копировать</string>
+    <string name="notice_copied">Скопировано</string>
+    <string name="report">Пожаловаться</string>
+    <string name="report_title">Пожаловаться на сообщение</string>
+    <string name="report_desc">Команда PubPab получит это сообщение, имя отправителя и вашу причину и сохранит их на 30 дней для проверки.</string>
+    <string name="report_reason_spam">Спам или мошенничество</string>
+    <string name="report_reason_abuse">Оскорбления или ненависть</string>
+    <string name="report_reason_sexual">Сексуальный контент</string>
+    <string name="report_reason_child">Вред ребёнку</string>
+    <string name="report_reason_violence">Насилие или угрозы</string>
+    <string name="report_reason_illegal">Незаконный контент</string>
+    <string name="report_reason_other">Другое</string>
+    <string name="report_also_block">Также заблокировать %1$s</string>
+    <string name="report_send">Отправить жалобу</string>
+    <string name="notice_report_sent">Жалоба отправлена. Спасибо, что помогаете сделать комнату безопасной.</string>
+    <string name="notice_report_failed">Не удалось пожаловаться: этого сообщения уже нет в комнате.</string>
+    <string name="block_menu">Заблокировать %1$s</string>
+    <string name="block_title">Заблокировать %1$s?</string>
+    <string name="block_desc">Вы не будете видеть сообщения и файлы от этого человека и получать от него уведомления. Это действует только на этом устройстве. Разблокировать можно в настройках.</string>
+    <string name="block_confirm">Заблокировать</string>
+    <string name="notice_blocked">Пользователь %1$s заблокирован</string>
+    <string name="unblock">Разблокировать</string>
+    <string name="settings_blocked">Заблокированные</string>
+    <string name="peer_blocked">Заблокирован</string>
 </resources>

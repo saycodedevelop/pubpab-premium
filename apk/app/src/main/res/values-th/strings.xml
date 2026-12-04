@@ -142,4 +142,30 @@
     <string name="notify_reply">ตอบกลับ</string>
     <string name="notify_updated_title">อัปเดต PubPab เป็น %1$s แล้ว</string>
     <string name="notify_updated_text">แตะเพื่อเปิดแอป</string>
+
+    <string name="message_actions">ตัวเลือกของข้อความ</string>
+    <string name="message_copy">คัดลอก</string>
+    <string name="notice_copied">คัดลอกแล้ว</string>
+    <string name="report">รายงาน</string>
+    <string name="report_title">รายงานข้อความ</string>
+    <string name="report_desc">ทีมงาน PubPab จะได้รับข้อความนี้ ชื่อคนส่ง และเหตุผลของคุณ เก็บไว้ตรวจสอบ 30 วัน</string>
+    <string name="report_reason_spam">สแปมหรือหลอกลวง</string>
+    <string name="report_reason_abuse">ก่อกวนหรือสร้างความเกลียดชัง</string>
+    <string name="report_reason_sexual">เนื้อหาทางเพศ</string>
+    <string name="report_reason_child">ทำร้ายหรือเอาเปรียบเด็ก</string>
+    <string name="report_reason_violence">ความรุนแรงหรือข่มขู่</string>
+    <string name="report_reason_illegal">ผิดกฎหมาย</string>
+    <string name="report_reason_other">อื่น ๆ</string>
+    <string name="report_also_block">บล็อก %1$s ด้วย</string>
+    <string name="report_send">ส่งรายงาน</string>
+    <string name="notice_report_sent">ส่งรายงานแล้ว ขอบคุณที่ช่วยดูแลห้อง</string>
+    <string name="notice_report_failed">รายงานไม่ได้ ข้อความนี้ไม่อยู่ในห้องแล้ว</string>
+    <string name="block_menu">บล็อก %1$s</string>
+    <string name="block_title">บล็อก %1$s ไหม</string>
+    <string name="block_desc">คุณจะไม่เห็นข้อความและไฟล์จากคนนี้ และไม่มีแจ้งเตือนจากคนนี้ มีผลเฉพาะเครื่องนี้ เลิกบล็อกได้ในหน้าตั้งค่า</string>
+    <string name="block_confirm">บล็อก</string>
+    <string name="notice_blocked">บล็อก %1$s แล้ว</string>
+    <string name="unblock">เลิกบล็อก</string>
+    <string name="settings_blocked">คนที่บล็อก</string>
+    <string name="peer_blocked">บล็อกแล้ว</string>
 </resources>

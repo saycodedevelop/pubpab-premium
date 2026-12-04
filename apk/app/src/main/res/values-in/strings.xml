@@ -142,4 +142,30 @@
     <string name="notify_reply">Balas</string>
     <string name="notify_updated_title">PubPab diperbarui ke %1$s</string>
     <string name="notify_updated_text">Ketuk untuk membuka aplikasi</string>
+
+    <string name="message_actions">Opsi pesan</string>
+    <string name="message_copy">Salin</string>
+    <string name="notice_copied">Disalin</string>
+    <string name="report">Laporkan</string>
+    <string name="report_title">Laporkan pesan</string>
+    <string name="report_desc">Tim PubPab akan menerima pesan ini, nama pengirim, dan alasan Anda, lalu menyimpannya selama 30 hari untuk ditinjau.</string>
+    <string name="report_reason_spam">Spam atau penipuan</string>
+    <string name="report_reason_abuse">Pelecehan atau kebencian</string>
+    <string name="report_reason_sexual">Konten seksual</string>
+    <string name="report_reason_child">Membahayakan anak</string>
+    <string name="report_reason_violence">Kekerasan atau ancaman</string>
+    <string name="report_reason_illegal">Konten ilegal</string>
+    <string name="report_reason_other">Lainnya</string>
+    <string name="report_also_block">Blokir juga %1$s</string>
+    <string name="report_send">Kirim laporan</string>
+    <string name="notice_report_sent">Laporan terkirim. Terima kasih sudah membantu menjaga ruang tetap aman.</string>
+    <string name="notice_report_failed">Tidak bisa melapor: pesan ini sudah tidak ada di ruang.</string>
+    <string name="block_menu">Blokir %1$s</string>
+    <string name="block_title">Blokir %1$s?</string>
+    <string name="block_desc">Anda tidak akan melihat pesan atau file dari orang ini, dan tidak akan menerima notifikasi darinya. Hanya berlaku di perangkat ini. Anda bisa membuka blokir di Setelan.</string>
+    <string name="block_confirm">Blokir</string>
+    <string name="notice_blocked">%1$s diblokir</string>
+    <string name="unblock">Buka blokir</string>
+    <string name="settings_blocked">Orang yang diblokir</string>
+    <string name="peer_blocked">Diblokir</string>
 </resources>
