@@ -8,11 +8,13 @@
 
 | โฟลเดอร์ | แพลตฟอร์ม | เทคโนโลยี | สถานะ |
 |---|---|---|---|
-| [`apk/`](apk/) | Android 10 ขึ้นไป | Kotlin + Jetpack Compose | v0.1 ใช้งานได้ |
-| [`windows/`](windows/) | Windows 10/11 | Tauri 2 (Rust) | v0.1 กำลังทดสอบ |
-| [`macos/`](macos/) | macOS 11 ขึ้นไป (Apple Silicon, Intel) | Tauri 2 (Rust) | v0.1 กำลังทดสอบ |
-| [`linux/`](linux/) | Linux x86_64 (.deb, .rpm, .AppImage) | Tauri 2 (Rust) | v0.1 กำลังทดสอบ |
+| [`apk/`](apk/) | Android 10 ขึ้นไป | Kotlin + Jetpack Compose | v0.2 ใช้งานได้ |
+| [`windows/`](windows/) | Windows 10/11 | Tauri 2 (Rust) | v0.2 ใช้งานได้ |
+| [`macos/`](macos/) | macOS 11 ขึ้นไป (Apple Silicon, Intel) | Tauri 2 (Rust) | v0.2 ใช้งานได้ |
+| [`linux/`](linux/) | Linux x86_64 (.deb, .rpm, .AppImage) | Tauri 2 (Rust) | v0.2 ใช้งานได้ |
 | [`ios/`](ios/) | iPhone / iPad | – | ยังไม่เริ่ม |
+
+**โหลดแอปทุกระบบ (`.apk`, `.exe`, `.dmg`, `.deb`, `.rpm`, `.AppImage`) ได้ที่ [Release ล่าสุด](https://github.com/saycodedevelop/pubpab-premium/releases/latest)** แอปทุกตัวมี 15 ภาษาเหมือนหน้าเว็บ
 
 โค้ดของแอป Windows, macOS และ Linux อยู่รวมกันใน [`desktop/`](desktop/) ส่วนโฟลเดอร์ `windows/`, `macos/` และ `linux/` เป็นคู่มือติดตั้งของแต่ละระบบ
 
@@ -31,7 +33,7 @@
    - **แอป → แอป**: โหลดตรงได้เลย
    - **แอป → เว็บ (Chrome/Edge)**: หน้าเว็บใช้ `fetch(url, { targetAddressSpace: "local" })` ของ [Local Network Access](https://developer.chrome.com/blog/local-network-access) browser จะถามผู้ใช้ "อนุญาตให้เข้าถึงอุปกรณ์ในเครือข่าย" หนึ่งครั้ง
    - **เว็บ → แอป Windows/macOS**: แอปเปิดหน้าเว็บอยู่ข้างใน จึงรับผ่าน WebRTC ได้เหมือนเว็บ แล้วบันทึกลงโฟลเดอร์ `Downloads/PubPab`
-   - **เว็บ → แอป Android**: ยังไม่รองรับใน v0.1 ในแอปมีปุ่ม "เปิดเว็บ" ให้ไปรับในเบราว์เซอร์แทน
+   - **เว็บ → แอป Android**: ยังไม่รองรับ ในแอปมีปุ่ม "เปิดเว็บ" ให้ไปรับในเบราว์เซอร์แทน
    - **เว็บ → แอป Linux**: ไม่รองรับ เพราะ WebKitGTK ของ Ubuntu/Debian ไม่มี WebRTC การ์ดไฟล์มีปุ่ม "เปิดในเบราว์เซอร์" ให้ไปรับในเบราว์เซอร์แทน แอป Linux จึงส่งไฟล์เป็น `transport: "lan"` เหมือนแอป Android
 
 ข้อความในห้องเป็นรูปแบบเดียวกับ `shared/protocol.ts` และ `shared/lan.ts` ใน repo [pubpab](https://github.com/saycodedevelop/pubpab)

@@ -7,7 +7,7 @@
 
 ## ติดตั้ง
 
-โหลดไฟล์ที่ตรงกับเครื่องจากหน้า [Releases](https://github.com/saycodedevelop/pubpab-premium/releases)
+โหลดไฟล์ที่ตรงกับเครื่องจากหน้า [Release ล่าสุด](https://github.com/saycodedevelop/pubpab-premium/releases/latest)
 
 | เครื่อง | ไฟล์ | คำสั่งติดตั้ง |
 |---|---|---|
