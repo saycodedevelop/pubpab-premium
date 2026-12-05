@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "pubpab-web",
-  "description": "หน้าเว็บ PubPab ที่เปิดในหน้าต่างแอป: เลือก/แชร์ไฟล์, โหลดไฟล์ LAN, บันทึกไฟล์ลง Downloads\\PubPab, อัปเดตแอป, ทำงานเบื้องหลังและแจ้งเตือน",
+  "description": "หน้าเว็บ PubPab ที่เปิดในหน้าต่างแอป: เลือก/แชร์ไฟล์, โหลดไฟล์ LAN, บันทึกไฟล์ลง Downloads\\PubPab, อัปเดตแอปและบอกเลขเวอร์ชัน (หน้าเกี่ยวกับ), ทำงานเบื้องหลังและแจ้งเตือน",
   "windows": ["main"],
   "local": false,
   "remote": {
@@ -10,6 +10,7 @@
   "permissions": [
     "core:event:allow-listen",
     "core:event:allow-unlisten",
+    "core:app:allow-version",
     "allow-pick-files",
     "allow-share-bytes",
     "allow-read-chunk",

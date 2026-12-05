@@ -105,10 +105,14 @@
     <string name="about_tagline">Chat dan kirim file antarperangkat — langsung sampai</string>
     <string name="about_made_by">Dibuat oleh</string>
     <string name="about_contact">Hubungi kami</string>
-    <string name="about_version">Versi %1$s</string>
     <string name="about_email_copied">Tidak ada aplikasi email — alamat email sudah disalin</string>
     <string name="about_privacy">Kebijakan privasi</string>
     <string name="about_terms">Ketentuan penggunaan</string>
+    <string name="about_version_label">Versi</string>
+    <string name="about_changelog">Yang baru</string>
+    <string name="changelog_title">Yang baru di PubPab</string>
+    <string name="changelog_desc">Perubahan di setiap versi aplikasi PubPab</string>
+    <string name="changelog_current">Versi Anda</string>
 
     <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
     <string name="terms_title">Sebelum mulai</string>

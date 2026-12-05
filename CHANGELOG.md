@@ -13,18 +13,22 @@ release notes and `latest.json` (the "What's new" window the apps show when they
 ### ไทย
 
 - **ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว** ก่อนส่งข้อความหรือไฟล์ครั้งแรก จะขอให้กดยอมรับข้อกำหนดการใช้งานก่อน นโยบายบอกว่า PubPab ใช้ข้อมูลอะไรบ้าง (แทบไม่เก็บอะไรเลย) อ่านทั้งสองหน้าได้จาก "เกี่ยวกับ PubPab"
-- **รายงานและบล็อก** ข้อความของคนอื่นมีเมนูให้รายงานให้ทีมงาน PubPab ตรวจ หรือบล็อกคนนั้น แล้วจะไม่เห็นข้อความและไม่มีแจ้งเตือนจากเขาอีก
+- **รายงานและบล็อก** รายงานข้อความของคนอื่นให้ทีมงาน PubPab ตรวจ หรือบล็อกคนนั้นเพื่อซ่อนข้อความและแจ้งเตือนจากเขา
   - **Android:** กดค้างที่ข้อความ เลิกบล็อกได้ในหน้าตั้งค่า
   - **Windows / Mac / Linux:** กดปุ่ม ⋯ ข้างข้อความ เลิกบล็อกได้ในรายชื่อคนในห้อง
+- **หน้า "เกี่ยวกับ PubPab"** บอกเวอร์ชันของแอป และมีปุ่ม "มีอะไรใหม่" ดูว่าแต่ละเวอร์ชันเปลี่ยนอะไรบ้าง
+  - **Windows / Mac / Linux:** บอกเวอร์ชันของหน้าเว็บที่เปิดอยู่ในแอปด้วย
 - **Android:** รองรับ Android 16 และเตรียมพร้อมสำหรับ Google Play กับ F-Droid
   - แอปที่ลงจาก Google Play อัปเดตผ่าน Play ส่วนแอปจาก F-Droid ให้แอป F-Droid อัปเดตให้ แอปจาก GitHub อัปเดตตัวเองเหมือนเดิม
 
 ### English
 
-- **Terms of use and privacy policy** — before you send your first message or file, PubPab asks you to accept the terms of use. The privacy policy explains what PubPab does with your data (it keeps almost nothing). Read both from "About PubPab"
-- **Report and block** — messages from others have a menu to report them to the PubPab team, or to block that person so you no longer see their messages or get notifications from them
+- **Terms of use and privacy policy** — you accept the terms of use before your first message or file. The privacy policy explains what PubPab does with your data (it keeps almost nothing). Both are in "About PubPab"
+- **Report and block** — report someone's message to the PubPab team, or block them to hide their messages and notifications
   - **Android:** long-press a message. Unblock people in Settings
   - **Windows / Mac / Linux:** use the ⋯ button next to a message. Unblock people in the list of people in the room
+- **"About PubPab"** shows the app version, and **What's new** lists the changes in every version
+  - **Windows / Mac / Linux:** it also shows the version of the web page inside the app
 - **Android:** supports Android 16 and is ready for Google Play and F-Droid
   - The app from Google Play updates through Play, and the app from F-Droid is updated by the F-Droid app. The app from GitHub keeps updating itself as before
 

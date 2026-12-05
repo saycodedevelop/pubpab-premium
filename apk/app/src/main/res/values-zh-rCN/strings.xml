@@ -105,10 +105,14 @@
     <string name="about_tagline">在设备之间聊天和发送文件 — 即发即收</string>
     <string name="about_made_by">开发者</string>
     <string name="about_contact">联系我们</string>
-    <string name="about_version">版本 %1$s</string>
     <string name="about_email_copied">未找到邮件应用 — 已复制邮箱地址</string>
     <string name="about_privacy">隐私政策</string>
     <string name="about_terms">使用条款</string>
+    <string name="about_version_label">版本</string>
+    <string name="about_changelog">新功能</string>
+    <string name="changelog_title">PubPab 新功能</string>
+    <string name="changelog_desc">PubPab 应用每个版本的更新内容</string>
+    <string name="changelog_current">你正在使用的版本</string>
 
     <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
     <string name="terms_title">开始之前</string>

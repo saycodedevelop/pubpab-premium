@@ -38,6 +38,7 @@ import androidx.compose.ui.window.DialogProperties
 import online.olilo.pubpab.BuildConfig
 import online.olilo.pubpab.R
 import online.olilo.pubpab.update.AndroidRelease
+import online.olilo.pubpab.update.NoteLine
 import online.olilo.pubpab.update.ReleaseFeed
 import online.olilo.pubpab.update.UpdatePhase
 import online.olilo.pubpab.update.UpdateState
@@ -78,11 +79,7 @@ fun UpdateDialog(state: UpdateState, release: AndroidRelease, actions: UpdateAct
     val tag = LocalConfiguration.current.locales[0].toLanguageTag()
     val notes = remember(release, tag) { ReleaseFeed.pickNotes(release.notes, tag) }
     val lines = remember(notes) { ReleaseFeed.noteLines(notes) }
-    // changelog อาจเป็นคนละภาษากับแอป (เช่นแอปภาษาอาหรับได้ changelog อังกฤษ) → วางตามทิศของตัวข้อความ
-    val notesDirection = remember(notes) {
-        if (notes.isEmpty() || Bidi(notes, Bidi.DIRECTION_DEFAULT_LEFT_TO_RIGHT).baseIsLeftToRight()) LayoutDirection.Ltr
-        else LayoutDirection.Rtl
-    }
+    val direction = remember(notes) { notesDirection(notes) }
 
     AlertDialog(
         onDismissRequest = { if (!busy) actions.hideUpdate() },
@@ -101,7 +98,7 @@ fun UpdateDialog(state: UpdateState, release: AndroidRelease, actions: UpdateAct
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0f),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    CompositionLocalProvider(LocalLayoutDirection provides notesDirection) {
+                    CompositionLocalProvider(LocalLayoutDirection provides direction) {
                         Column(
                             Modifier.heightIn(max = 280.dp).verticalScroll(rememberScrollState()).padding(14.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -109,16 +106,7 @@ fun UpdateDialog(state: UpdateState, release: AndroidRelease, actions: UpdateAct
                             if (lines.isEmpty()) {
                                 Text(stringResource(R.string.update_no_notes), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            for (line in lines) {
-                                if (line.depth == 0) {
-                                    Text(line.text, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                                } else {
-                                    Row(Modifier.padding(start = (16 * (line.depth - 1)).dp)) {
-                                        Text("•", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))
-                                        Text(line.text, style = MaterialTheme.typography.bodyMedium)
-                                    }
-                                }
-                            }
+                            NoteLines(lines)
                         }
                     }
                 }
@@ -155,4 +143,24 @@ fun UpdateDialog(state: UpdateState, release: AndroidRelease, actions: UpdateAct
             TextButton(onClick = actions::dismissUpdate, enabled = !busy) { Text(stringResource(R.string.update_later)) }
         },
     )
+}
+
+/** changelog อาจเป็นคนละภาษากับแอป (เช่นแอปภาษาอาหรับได้ changelog อังกฤษ) → วางตามทิศของตัวข้อความ */
+fun notesDirection(notes: String): LayoutDirection =
+    if (notes.isEmpty() || Bidi(notes, Bidi.DIRECTION_DEFAULT_LEFT_TO_RIGHT).baseIsLeftToRight()) LayoutDirection.Ltr
+    else LayoutDirection.Rtl
+
+/** บรรทัดของ changelog: ย่อหน้าธรรมดาเป็นตัวหนา หัวข้อย่อยมี "•" และเยื้องตามชั้น (ใช้ใน Column ของคนเรียก) */
+@Composable
+fun NoteLines(lines: List<NoteLine>) {
+    for (line in lines) {
+        if (line.depth == 0) {
+            Text(line.text, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+        } else {
+            Row(Modifier.padding(start = (16 * (line.depth - 1)).dp)) {
+                Text("•", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))
+                Text(line.text, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
 }

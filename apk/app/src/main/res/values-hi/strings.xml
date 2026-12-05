@@ -112,10 +112,14 @@
     <string name="about_tagline">डिवाइसों के बीच चैट करें और फ़ाइलें भेजें — तुरंत</string>
     <string name="about_made_by">डेवलपर</string>
     <string name="about_contact">संपर्क करें</string>
-    <string name="about_version">वर्शन %1$s</string>
     <string name="about_email_copied">कोई ईमेल ऐप नहीं मिला — ईमेल पता कॉपी कर लिया गया</string>
     <string name="about_privacy">गोपनीयता नीति</string>
     <string name="about_terms">उपयोग की शर्तें</string>
+    <string name="about_version_label">वर्शन</string>
+    <string name="about_changelog">क्या नया है</string>
+    <string name="changelog_title">PubPab में क्या नया है</string>
+    <string name="changelog_desc">PubPab ऐप के हर वर्ज़न में हुए बदलाव</string>
+    <string name="changelog_current">आपका वर्ज़न</string>
 
     <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
     <string name="terms_title">शुरू करने से पहले</string>

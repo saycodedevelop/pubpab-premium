@@ -105,10 +105,14 @@
     <string name="about_tagline">Trò chuyện và gửi tệp giữa các thiết bị — gửi là nhận ngay</string>
     <string name="about_made_by">Phát triển bởi</string>
     <string name="about_contact">Liên hệ</string>
-    <string name="about_version">Phiên bản %1$s</string>
     <string name="about_email_copied">Không có ứng dụng email — đã sao chép địa chỉ email</string>
     <string name="about_privacy">Chính sách quyền riêng tư</string>
     <string name="about_terms">Điều khoản sử dụng</string>
+    <string name="about_version_label">Phiên bản</string>
+    <string name="about_changelog">Có gì mới</string>
+    <string name="changelog_title">Có gì mới trong PubPab</string>
+    <string name="changelog_desc">Thay đổi trong từng phiên bản của ứng dụng PubPab</string>
+    <string name="changelog_current">Phiên bản của bạn</string>
 
     <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
     <string name="terms_title">Trước khi bắt đầu</string>

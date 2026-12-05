@@ -119,10 +119,14 @@
     <string name="about_tagline">Chatea y envía archivos entre dispositivos — al instante</string>
     <string name="about_made_by">Desarrollado por</string>
     <string name="about_contact">Contáctanos</string>
-    <string name="about_version">Versión %1$s</string>
     <string name="about_email_copied">No hay app de correo — se copió la dirección de correo</string>
     <string name="about_privacy">Política de privacidad</string>
     <string name="about_terms">Términos de uso</string>
+    <string name="about_version_label">Versión</string>
+    <string name="about_changelog">Novedades</string>
+    <string name="changelog_title">Novedades de PubPab</string>
+    <string name="changelog_desc">Cambios en cada versión de las apps de PubPab</string>
+    <string name="changelog_current">Tu versión</string>
 
     <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
     <string name="terms_title">Antes de empezar</string>

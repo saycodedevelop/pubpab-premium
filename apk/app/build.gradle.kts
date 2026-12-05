@@ -90,6 +90,38 @@ android {
     testOptions { unitTests.isReturnDefaultValues = true }
 }
 
+/**
+ * CHANGELOG.md (ที่ root ของ repo) ฝังในแอปเป็น assets/CHANGELOG.md — หน้า "เกี่ยวกับ" → "มีอะไรใหม่" อ่านจากไฟล์นี้
+ * ได้ changelog ตรงกับเวอร์ชันที่ติดตั้งอยู่ ไม่ต้องใช้เน็ต (ทุก flavor รวม F-Droid ที่ build จาก repo ทั้งก้อน)
+ */
+abstract class BundleChangelog : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val changelog: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = outputDir.get().asFile
+        out.deleteRecursively()
+        out.mkdirs()
+        changelog.get().asFile.copyTo(out.resolve("CHANGELOG.md"))
+    }
+}
+
+val changelogFile = rootProject.layout.projectDirectory.file("../CHANGELOG.md")
+
+androidComponents {
+    onVariants { variant ->
+        val bundle = tasks.register<BundleChangelog>("bundle${variant.name.replaceFirstChar { it.uppercase() }}Changelog") {
+            changelog.set(changelogFile)
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(bundle, BundleChangelog::outputDir)
+    }
+}
+
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2025.05.01")
     implementation(composeBom)

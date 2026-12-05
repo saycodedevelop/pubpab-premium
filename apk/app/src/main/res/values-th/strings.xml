@@ -105,10 +105,14 @@
     <string name="about_tagline">แชทและส่งไฟล์ระหว่างเครื่อง — ส่งปุ๊บ ได้ปั๊บ</string>
     <string name="about_made_by">พัฒนาโดย</string>
     <string name="about_contact">ติดต่อเรา</string>
-    <string name="about_version">เวอร์ชัน %1$s</string>
     <string name="about_email_copied">ไม่มีแอปอีเมลในเครื่อง — คัดลอกที่อยู่อีเมลไว้ให้แล้ว</string>
     <string name="about_privacy">นโยบายความเป็นส่วนตัว</string>
     <string name="about_terms">ข้อกำหนดการใช้งาน</string>
+    <string name="about_version_label">เวอร์ชัน</string>
+    <string name="about_changelog">มีอะไรใหม่</string>
+    <string name="changelog_title">มีอะไรใหม่ใน PubPab</string>
+    <string name="changelog_desc">สิ่งที่เปลี่ยนในแอป PubPab แต่ละเวอร์ชัน</string>
+    <string name="changelog_current">เวอร์ชันที่ใช้อยู่</string>
 
     <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
     <string name="terms_title">ก่อนเริ่มใช้งาน</string>

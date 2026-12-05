@@ -105,10 +105,14 @@
     <string name="about_tagline">デバイス間でチャットとファイル送信 — すぐに届く</string>
     <string name="about_made_by">開発</string>
     <string name="about_contact">お問い合わせ</string>
-    <string name="about_version">バージョン %1$s</string>
     <string name="about_email_copied">メールアプリがありません — メールアドレスをコピーしました</string>
     <string name="about_privacy">プライバシーポリシー</string>
     <string name="about_terms">利用規約</string>
+    <string name="about_version_label">バージョン</string>
+    <string name="about_changelog">新機能</string>
+    <string name="changelog_title">PubPab の新機能</string>
+    <string name="changelog_desc">PubPab アプリの各バージョンの変更点</string>
+    <string name="changelog_current">使用中のバージョン</string>
 
     <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
     <string name="terms_title">はじめる前に</string>
