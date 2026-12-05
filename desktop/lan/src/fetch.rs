@@ -172,14 +172,8 @@ pub fn fetch_from(
     out.flush().map_err(FetchError::Disk)
 }
 
-/// ข้อมูลไฟล์ที่กำลังไหลเข้ามา (socket ธรรมดา หรือ TLS)
-type Body = Box<dyn Read + Send>;
-
-/// ต่อสำเร็จแล้ว: body + socket ตัวจริง (ไว้ปิดตอนกดยกเลิก)
-struct Connected {
-    body: Body,
-    socket: TcpStream,
-}
+/// ข้อมูลไฟล์ที่กำลังไหลเข้ามา (ใช้ BufReader ตัวที่อ่าน header ต่อ เพราะมี body ติดมาค้างอยู่)
+type Body = BufReader<Io>;
 
 /// ต่อทุกลิงก์พร้อมกัน คืน body ของอันแรกที่ตอบ 200 พร้อมขนาดถูกต้อง
 fn connect(targets: Vec<Target>, size: u64, cancel: &Cancel) -> Result<Body, FetchError> {
@@ -199,8 +193,8 @@ fn connect(targets: Vec<Target>, size: u64, cancel: &Cancel) -> Result<Body, Fet
             return Err(FetchError::Canceled);
         }
         match rx.recv_timeout(Duration::from_millis(100)) {
-            Ok(Some(Connected { body, socket })) => {
-                cancel.attach(&socket);
+            Ok(Some(body)) => {
+                cancel.attach(body.get_ref().socket());
                 if cancel.is_canceled() {
                     return Err(FetchError::Canceled);
                 }
@@ -214,18 +208,18 @@ fn connect(targets: Vec<Target>, size: u64, cancel: &Cancel) -> Result<Body, Fet
     Err(FetchError::Unreachable)
 }
 
-fn try_target(target: &Target, size: u64) -> Option<Connected> {
+fn try_target(target: &Target, size: u64) -> Option<Body> {
     let socket = TcpStream::connect_timeout(&target.addr, CONNECT_TIMEOUT).ok()?;
     socket.set_read_timeout(Some(HEAD_TIMEOUT)).ok()?;
     socket.set_write_timeout(Some(HEAD_TIMEOUT)).ok()?;
     let _ = socket.set_nodelay(true);
-    let stream: Box<dyn ReadWrite> = match &target.pin {
-        None => Box::new(socket.try_clone().ok()?),
+    let io = match &target.pin {
+        None => Io::Plain(socket),
         // https: ยอมเฉพาะใบรับรองที่ fingerprint ตรงกับในลิงก์ (handshake เกิดตอนเขียน request)
         Some(pin) => {
             let name = ServerName::IpAddress(target.addr.ip().into());
             let conn = rustls::ClientConnection::new(tls::client(pin)?, name).ok()?;
-            Box::new(rustls::StreamOwned::new(conn, socket.try_clone().ok()?))
+            Io::Tls(Box::new(rustls::StreamOwned::new(conn, socket)))
         }
     };
     let request = format!(
@@ -234,7 +228,7 @@ fn try_target(target: &Target, size: u64) -> Option<Connected> {
         target.addr,
         env!("CARGO_PKG_VERSION"),
     );
-    let mut reader = BufReader::with_capacity(BUFFER, stream);
+    let mut reader = BufReader::with_capacity(BUFFER, io);
     reader.get_mut().write_all(request.as_bytes()).ok()?;
     reader.get_mut().flush().ok()?;
     let head = ResponseHead::parse(&read_head(&mut reader).ok()??)?;
@@ -242,11 +236,48 @@ fn try_target(target: &Target, size: u64) -> Option<Connected> {
     if head.status != 200 || chunked || head.content_length().is_some_and(|len| len != size) {
         return None;
     }
-    socket.set_read_timeout(Some(POLL)).ok()?;
-    // ใช้ BufReader ตัวเดิมต่อ (มี body ที่อ่านติดมากับ header ค้างอยู่)
-    Some(Connected { body: Box::new(reader), socket })
+    // อ่านทีละ POLL เพื่อเช็กปุ่มยกเลิก — ต้องตั้งที่ socket ตัวที่อ่านจริง
+    // (Windows เก็บ timeout แยกตาม handle: ตั้งที่ตัว try_clone แล้วไม่มีผลกับตัวนี้)
+    reader.get_ref().socket().set_read_timeout(Some(POLL)).ok()?;
+    Some(reader)
 }
 
-/// socket ธรรมดา หรือ TLS ทับ socket
-trait ReadWrite: Read + Write + Send {}
-impl<T: Read + Write + Send> ReadWrite for T {}
+/// socket ธรรมดา หรือ TLS ทับ socket — เป็นเจ้าของ socket ตัวที่อ่านจริง (ไม่ใช้ try_clone)
+enum Io {
+    Plain(TcpStream),
+    Tls(Box<rustls::StreamOwned<rustls::ClientConnection, TcpStream>>),
+}
+
+impl Io {
+    fn socket(&self) -> &TcpStream {
+        match self {
+            Io::Plain(s) => s,
+            Io::Tls(t) => &t.sock,
+        }
+    }
+}
+
+impl Read for Io {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        match self {
+            Io::Plain(s) => s.read(buf),
+            Io::Tls(t) => t.read(buf),
+        }
+    }
+}
+
+impl Write for Io {
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+        match self {
+            Io::Plain(s) => s.write(buf),
+            Io::Tls(t) => t.write(buf),
+        }
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        match self {
+            Io::Plain(s) => s.flush(),
+            Io::Tls(t) => t.flush(),
+        }
+    }
+}
