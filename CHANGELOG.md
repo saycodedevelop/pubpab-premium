@@ -8,6 +8,22 @@ release notes บน GitHub, `latest.json` (หน้าต่าง "มีอ�
 Every version needs both a `### ไทย` and an `### English` section: `scripts/release.mjs` turns them into the GitHub
 release notes and `latest.json` (the "What's new" window the apps show when they find an update).
 
+## 0.7.0 — 2026-12-05
+
+### ไทย
+
+- **ส่งไฟล์ใน Wi-Fi แบบเข้ารหัส** ไฟล์ที่ส่งตรงระหว่างแอป PubPab ใน Wi-Fi เดียวกันถูกเข้ารหัสแล้ว คนอื่นที่ใช้ Wi-Fi เดียวกันแอบดูไฟล์ไม่ได้
+  - **Android:** รับไฟล์ทาง Wi-Fi ได้เฉพาะจากแอปเวอร์ชัน 0.7.0 ขึ้นไป ถ้าคนส่งใช้แอปรุ่นเก่า จะขึ้นข้อความให้คนส่งอัปเดตแอปก่อน
+  - **Windows / Mac / Linux:** ยังรับไฟล์จากแอปรุ่นเก่าได้เหมือนเดิม แต่ไฟล์นั้นไม่ได้เข้ารหัส
+  - คนที่เปิด PubPab ในเว็บเบราว์เซอร์ยังโหลดไฟล์จากแอปได้เหมือนเดิม แต่ไม่ได้เข้ารหัส
+
+### English
+
+- **Encrypted Wi-Fi transfers** — files sent directly between PubPab apps on the same Wi-Fi are now encrypted, so other people on that Wi-Fi can't see them
+  - **Android:** receives Wi-Fi files only from apps on version 0.7.0 or newer. If the sender has an older app, you'll see a message asking them to update
+  - **Windows / Mac / Linux:** still receives files from older apps as before, but those files aren't encrypted
+  - People using PubPab in a web browser can still download files from the apps as before, without encryption
+
 ## 0.6.0 — 2026-12-05
 
 ### ไทย

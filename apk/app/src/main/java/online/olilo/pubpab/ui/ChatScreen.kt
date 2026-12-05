@@ -506,7 +506,13 @@ private fun FileCard(
             else -> status = stringResource(R.string.file_waiting)
         }
     } else if (!message.receivableInApp) {
-        status = stringResource(if (file.transport == "p2p") R.string.file_from_web else R.string.file_not_receivable)
+        status = stringResource(
+            when {
+                message.fromOutdatedApp -> R.string.file_sender_outdated
+                file.transport == "p2p" -> R.string.file_from_web
+                else -> R.string.file_not_receivable
+            },
+        )
         if (file.transport == "p2p" && senderOnline) action = { TextButton(onClick = actions::openWeb) { Text(stringResource(R.string.open_website)) } }
     } else {
         /** description = คำอ่านของปุ่มสำหรับ screen reader (มีชื่อไฟล์) */

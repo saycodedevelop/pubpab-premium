@@ -6,7 +6,7 @@
 หน้าต่างแอปเปิดหน้าเว็บ [pubpab.olilo.online](https://pubpab.olilo.online) ตัวจริง หน้าตาและฟีเจอร์จึงตรงกับเว็บเสมอ
 ฝั่ง Rust เพิ่มสิ่งที่ browser ทำไม่ได้ให้
 
-- **แชร์ไฟล์ผ่าน LAN** ลากไฟล์เข้าหน้าต่างหรือกดปุ่มแนบไฟล์ แอปเปิด HTTP server ในเครื่อง (port 47823) แล้วประกาศลิงก์ LAN เข้าห้อง เครื่องอื่นในวง Wi-Fi เดียวกันโหลดได้เร็วเต็ม Wi-Fi
+- **แชร์ไฟล์ผ่าน LAN** ลากไฟล์เข้าหน้าต่างหรือกดปุ่มแนบไฟล์ แอปเปิด server ในเครื่อง (port 47823 รับทั้ง HTTPS และ HTTP) แล้วประกาศลิงก์ LAN เข้าห้อง เครื่องอื่นในวง Wi-Fi เดียวกันโหลดได้เร็วเต็ม Wi-Fi
 - **รับไฟล์จากแอปอื่น** แอปโหลดลิงก์ LAN เองลงโฟลเดอร์ `Downloads/PubPab`
 - **คุยกับคนที่ใช้เว็บได้ครบ** แชทในห้องเดียวกัน และคนใช้เว็บโหลดไฟล์จากแอปผ่าน LAN ได้
 - **ทำงานเบื้องหลัง** ปิดหน้าต่างแล้วยังอยู่ในห้อง เปิดเองตอนเปิดเครื่อง และเด้งแจ้งเตือนข้อความใหม่ (ดู[ด้านล่าง](#ทำงานเบื้องหลัง))
@@ -32,7 +32,7 @@ WebKitGTK ของ Ubuntu/Debian build มาโดยไม่มี WebRTC (�
 
 | โฟลเดอร์ | หน้าที่ |
 |---|---|
-| [`lan/`](lan/) | crate `pubpab-lan`: LAN server (Range, CORS, Private Network Access), ตัวโหลดที่ลองทุกลิงก์พร้อมกัน, ตรวจลิงก์แบบเดียวกับ `shared/lan.ts` |
+| [`lan/`](lan/) | crate `pubpab-lan`: LAN server (TLS ด้วยใบรับรองที่สร้างเอง + HTTP บน port เดียว, Range, CORS, Private Network Access), ตัวโหลดที่ลองทุกลิงก์พร้อมกันและเช็ก pin ของใบรับรอง, ตรวจลิงก์แบบเดียวกับ `shared/lan.ts` |
 | [`src-tauri/`](src-tauri/) | ตัวแอป: หน้าต่าง, คำสั่งที่หน้าเว็บเรียก, ลากไฟล์, บันทึกไฟล์ |
 | [`src-tauri/src/background.rs`](src-tauri/src/background.rs) | ทำงานเบื้องหลัง: ไอคอนถาดระบบ, ปิดหน้าต่าง = ซ่อน, เปิดพร้อมเครื่อง, แจ้งเตือน, `settings.json` |
 | [`src-tauri/capabilities/web.json`](src-tauri/capabilities/web.json) | สิทธิ์ของหน้าเว็บ PubPab เรียกได้แค่คำสั่งของแอปนี้ |
@@ -132,6 +132,8 @@ $env:PUBPAB_SERVER = "http://127.0.0.1:8787"; npm run dev  # Windows PowerShell
 
 ```bash
 cargo run -p pubpab-lan --example serve -- 40   # ไฟล์ทดสอบ 40 MB แล้วพิมพ์ลิงก์ LAN
+cargo run -p pubpab-lan --example lan_tool -- serve <ไฟล์>                      # แชร์ไฟล์จริง พิมพ์ลิงก์ https และ http
+cargo run -p pubpab-lan --example lan_tool -- fetch <ลิงก์> <id> <ขนาด> <ไฟล์ปลายทาง>  # โหลดแบบเดียวกับแอป (เช็ก pin)
 ```
 
 ทุก push และ PR ที่แก้ `desktop/` จะเทสและ build บน GitHub Actions แล้วเก็บไฟล์ไว้ใน artifacts ของ run นั้น

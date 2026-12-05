@@ -1,7 +1,9 @@
-//! โหลดไฟล์จากแอป PubPab เครื่องอื่นในวง LAN
+//! โหลดไฟล์จากแอป PubPab เครื่องอื่นในวง LAN (https เมื่อคนส่งเป็นแอป 0.7.0 ขึ้นไป ดู [`crate::tls`])
 
 use crate::http::{read_head, ResponseHead};
+use crate::tls;
 use crate::url::{self, LanUrl, MAX_URLS};
+use rustls::pki_types::ServerName;
 use std::fmt;
 use std::io::{self, BufReader, Read, Write};
 use std::net::{Shutdown, SocketAddr, TcpStream};
@@ -85,17 +87,22 @@ pub struct Target {
     pub addr: SocketAddr,
     /// path + query เช่น `/f/<id>?k=<key>`
     pub path: String,
+    /// fingerprint ของใบรับรองคนส่ง — มี = ต่อแบบ https และยอมเฉพาะใบรับรองนี้
+    pub pin: Option<String>,
 }
 
 impl From<LanUrl> for Target {
     fn from(u: LanUrl) -> Target {
-        Target { addr: u.addr.into(), path: u.target() }
+        Target { addr: u.addr.into(), path: u.target(), pin: u.pin }
     }
 }
 
 /// ตรวจลิงก์ทั้งหมดตามกติกาเดียวกับห้องแชท (ไม่ยอมไปที่อื่นนอกวง LAN)
+/// มีลิงก์ https = ใช้แต่ https (ไม่ถอยไป http ที่ไม่เข้ารหัส) / ไม่มี = คนส่งเป็นแอปรุ่นเก่า ใช้ http
 pub fn targets(file_id: &str, urls: &[String]) -> Vec<Target> {
-    urls.iter().filter_map(|u| url::parse(u, file_id)).take(MAX_URLS).map(Target::from).collect()
+    let valid: Vec<LanUrl> = urls.iter().filter_map(|u| url::parse(u, file_id)).collect();
+    let https = valid.iter().any(LanUrl::is_https);
+    valid.into_iter().filter(|u| u.is_https() == https).take(MAX_URLS).map(Target::from).collect()
 }
 
 /// ลองทุกลิงก์พร้อมกัน (คนส่งอาจมีหลาย IP) ใช้อันแรกที่ตอบ แล้วเขียนลง `out`
@@ -135,6 +142,8 @@ pub fn fetch_from(
             Ok(n) => n,
             Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
             Err(_) if cancel.is_canceled() => return Err(FetchError::Canceled),
+            // TLS: อีกฝั่งปิดโดยไม่ส่ง close_notify หลังส่งครบแล้ว — ถือว่าจบปกติ
+            Err(e) if e.kind() == io::ErrorKind::UnexpectedEof && total == size => break,
             Err(e) if matches!(e.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut) => {
                 if last_data.elapsed() >= STALL_TIMEOUT {
                     return Err(FetchError::Truncated);
@@ -163,8 +172,11 @@ pub fn fetch_from(
     out.flush().map_err(FetchError::Disk)
 }
 
+/// ข้อมูลไฟล์ที่กำลังไหลเข้ามา (ใช้ BufReader ตัวที่อ่าน header ต่อ เพราะมี body ติดมาค้างอยู่)
+type Body = BufReader<Io>;
+
 /// ต่อทุกลิงก์พร้อมกัน คืน body ของอันแรกที่ตอบ 200 พร้อมขนาดถูกต้อง
-fn connect(targets: Vec<Target>, size: u64, cancel: &Cancel) -> Result<BufReader<TcpStream>, FetchError> {
+fn connect(targets: Vec<Target>, size: u64, cancel: &Cancel) -> Result<Body, FetchError> {
     let (tx, rx) = mpsc::channel();
     let count = targets.len();
     for target in targets {
@@ -182,7 +194,7 @@ fn connect(targets: Vec<Target>, size: u64, cancel: &Cancel) -> Result<BufReader
         }
         match rx.recv_timeout(Duration::from_millis(100)) {
             Ok(Some(body)) => {
-                cancel.attach(body.get_ref());
+                cancel.attach(body.get_ref().socket());
                 if cancel.is_canceled() {
                     return Err(FetchError::Canceled);
                 }
@@ -196,24 +208,76 @@ fn connect(targets: Vec<Target>, size: u64, cancel: &Cancel) -> Result<BufReader
     Err(FetchError::Unreachable)
 }
 
-fn try_target(target: &Target, size: u64) -> Option<BufReader<TcpStream>> {
-    let stream = TcpStream::connect_timeout(&target.addr, CONNECT_TIMEOUT).ok()?;
-    stream.set_read_timeout(Some(HEAD_TIMEOUT)).ok()?;
-    stream.set_write_timeout(Some(HEAD_TIMEOUT)).ok()?;
-    let _ = stream.set_nodelay(true);
+fn try_target(target: &Target, size: u64) -> Option<Body> {
+    let socket = TcpStream::connect_timeout(&target.addr, CONNECT_TIMEOUT).ok()?;
+    socket.set_read_timeout(Some(HEAD_TIMEOUT)).ok()?;
+    socket.set_write_timeout(Some(HEAD_TIMEOUT)).ok()?;
+    let _ = socket.set_nodelay(true);
+    let io = match &target.pin {
+        None => Io::Plain(socket),
+        // https: ยอมเฉพาะใบรับรองที่ fingerprint ตรงกับในลิงก์ (handshake เกิดตอนเขียน request)
+        Some(pin) => {
+            let name = ServerName::IpAddress(target.addr.ip().into());
+            let conn = rustls::ClientConnection::new(tls::client(pin)?, name).ok()?;
+            Io::Tls(Box::new(rustls::StreamOwned::new(conn, socket)))
+        }
+    };
     let request = format!(
         "GET {} HTTP/1.1\r\nHost: {}\r\nUser-Agent: PubPab-Desktop/{}\r\nAccept: */*\r\nConnection: close\r\n\r\n",
         target.path,
         target.addr,
         env!("CARGO_PKG_VERSION"),
     );
-    (&stream).write_all(request.as_bytes()).ok()?;
-    let mut reader = BufReader::with_capacity(BUFFER, stream);
+    let mut reader = BufReader::with_capacity(BUFFER, io);
+    reader.get_mut().write_all(request.as_bytes()).ok()?;
+    reader.get_mut().flush().ok()?;
     let head = ResponseHead::parse(&read_head(&mut reader).ok()??)?;
     let chunked = head.header("transfer-encoding").is_some_and(|v| !v.eq_ignore_ascii_case("identity"));
     if head.status != 200 || chunked || head.content_length().is_some_and(|len| len != size) {
         return None;
     }
-    reader.get_ref().set_read_timeout(Some(POLL)).ok()?;
+    // อ่านทีละ POLL เพื่อเช็กปุ่มยกเลิก — ต้องตั้งที่ socket ตัวที่อ่านจริง
+    // (Windows เก็บ timeout แยกตาม handle: ตั้งที่ตัว try_clone แล้วไม่มีผลกับตัวนี้)
+    reader.get_ref().socket().set_read_timeout(Some(POLL)).ok()?;
     Some(reader)
+}
+
+/// socket ธรรมดา หรือ TLS ทับ socket — เป็นเจ้าของ socket ตัวที่อ่านจริง (ไม่ใช้ try_clone)
+enum Io {
+    Plain(TcpStream),
+    Tls(Box<rustls::StreamOwned<rustls::ClientConnection, TcpStream>>),
+}
+
+impl Io {
+    fn socket(&self) -> &TcpStream {
+        match self {
+            Io::Plain(s) => s,
+            Io::Tls(t) => &t.sock,
+        }
+    }
+}
+
+impl Read for Io {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        match self {
+            Io::Plain(s) => s.read(buf),
+            Io::Tls(t) => t.read(buf),
+        }
+    }
+}
+
+impl Write for Io {
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+        match self {
+            Io::Plain(s) => s.write(buf),
+            Io::Tls(t) => t.write(buf),
+        }
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        match self {
+            Io::Plain(s) => s.flush(),
+            Io::Tls(t) => t.flush(),
+        }
+    }
 }

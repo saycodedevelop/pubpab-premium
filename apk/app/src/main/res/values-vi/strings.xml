@@ -34,6 +34,7 @@
 
     <string name="file_from_web">Gửi từ trang web · nhận trong trình duyệt</string>
     <string name="file_not_receivable">Không nhận được trong ứng dụng</string>
+    <string name="file_sender_outdated">Gửi từ ứng dụng PubPab phiên bản cũ · hãy nhờ người gửi cập nhật ứng dụng</string>
     <string name="open_website">Mở trang web</string>
     <string name="file_tap_to_receive">Bấm để nhận qua Wi-Fi</string>
     <string name="file_sender_offline">Người gửi đã ngoại tuyến, không nhận được</string>

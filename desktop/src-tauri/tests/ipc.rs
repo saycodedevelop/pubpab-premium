@@ -85,9 +85,13 @@ fn web_page_can_share_read_and_save() {
     assert_eq!(shared["mime"], "image/png");
     assert_eq!(shared["size"], data.len());
     let id = shared["id"].as_str().unwrap().to_owned();
-    for link in shared["lan"].as_array().unwrap() {
-        assert!(pubpab_lan::url::parse(link.as_str().unwrap(), &id).is_some(), "{link}");
+    let links: Vec<&str> = shared["lan"].as_array().unwrap().iter().map(|l| l.as_str().unwrap()).collect();
+    for link in &links {
+        assert!(pubpab_lan::url::parse(link, &id).is_some(), "{link}");
     }
+    // https ทุก IP ก่อน แล้วค่อย http ทุก IP (เครื่อง CI อาจไม่มี IP ในวง LAN = ไม่มีลิงก์)
+    let https = links.iter().take_while(|l| l.starts_with("https://")).count();
+    assert_eq!(https * 2, links.len(), "{links:?}");
 
     // อ่านทีละก้อน (ส่งผ่าน WebRTC) → ได้ไบต์ดิบ = ArrayBuffer ในหน้าเว็บ
     let chunk = invoke(&h, WEB, "read_chunk", json!({ "id": id, "offset": 1000, "len": 5000 }).into(), &[]).unwrap();

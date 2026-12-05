@@ -40,6 +40,7 @@
 
     <string name="file_from_web">Depuis le site web · recevoir dans un navigateur</string>
     <string name="file_not_receivable">Réception impossible dans l\'appli</string>
+    <string name="file_sender_outdated">Envoyé depuis une ancienne version de PubPab · demandez à l\'expéditeur de mettre à jour l\'appli</string>
     <string name="open_website">Ouvrir le site</string>
     <string name="file_tap_to_receive">Touchez pour recevoir via Wi-Fi</string>
     <string name="file_sender_offline">L\'expéditeur est hors ligne</string>

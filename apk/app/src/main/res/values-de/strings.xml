@@ -37,6 +37,7 @@
 
     <string name="file_from_web">Von der Website · im Browser empfangen</string>
     <string name="file_not_receivable">In der App nicht empfangbar</string>
+    <string name="file_sender_outdated">Von einer älteren PubPab-App · Absender muss die App aktualisieren</string>
     <string name="open_website">Website öffnen</string>
     <string name="file_tap_to_receive">Tippen, um per WLAN zu empfangen</string>
     <string name="file_sender_offline">Der Absender ist offline</string>

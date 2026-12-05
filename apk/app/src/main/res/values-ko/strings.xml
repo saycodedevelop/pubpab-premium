@@ -34,6 +34,7 @@
 
     <string name="file_from_web">웹에서 보냄 · 브라우저에서 받기</string>
     <string name="file_not_receivable">앱에서 받을 수 없습니다</string>
+    <string name="file_sender_outdated">이전 버전 PubPab 앱에서 보냄 · 보낸 사람에게 앱 업데이트를 요청하세요</string>
     <string name="open_website">웹사이트 열기</string>
     <string name="file_tap_to_receive">눌러서 Wi-Fi로 받기</string>
     <string name="file_sender_offline">보낸 사람이 오프라인이라 받을 수 없습니다</string>

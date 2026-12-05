@@ -1,12 +1,14 @@
 //! HTTP server เล็ก ๆ ให้เครื่องอื่นในวง Wi-Fi โหลดไฟล์ตรงจากเครื่องนี้ (เร็วเต็ม Wi-Fi)
 //!
 //! - โหลดได้เฉพาะไฟล์ที่แชร์ไว้ ผ่าน `/f/<id>?k=<key>` (key สุ่ม 24 ตัว เดาไม่ได้)
+//! - port เดียวรับทั้ง http (หน้าเว็บ, แอปรุ่นเก่า) และ https (แอป 0.7.0 ขึ้นไป ดู [`crate::tls`])
 //! - ใส่ CORS + Private Network Access ให้หน้าเว็บ PubPab (https) บน Chrome/Edge เรียกได้
 //! - รองรับ Range (โหลดต่อ/แบ่งส่วนได้)
 //! - แจ้ง [`ServeEvent`] ให้แอปแสดงว่าใครกำลังโหลดอะไร
 
 use crate::http::{encode_filename, read_head, ByteRange, Request};
 use crate::id::random_id;
+use crate::tls;
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{self, BufReader, BufWriter, Cursor, Read, Seek, SeekFrom, Write};
@@ -149,6 +151,8 @@ impl LanServer {
         if let Some(r) = running.as_ref() {
             return Ok(r.port);
         }
+        // สร้างใบรับรองตอนเปิด server ครั้งแรก (ไม่ใช่ตอนมีคนต่อ https เข้ามา)
+        let _ = tls::identity();
         let listener =
             TcpListener::bind((self.inner.bind, preferred)).or_else(|_| TcpListener::bind((self.inner.bind, 0)))?;
         let port = listener.local_addr()?.port();
@@ -162,6 +166,12 @@ impl LanServer {
 
     pub fn port(&self) -> Option<u16> {
         self.inner.running.lock().unwrap().as_ref().map(|r| r.port)
+    }
+
+    /// fingerprint ของใบรับรอง TLS (ใส่ในลิงก์ https) — None = เปิด TLS ไม่ได้ ให้แชร์แค่ลิงก์ http
+    /// ใบรับรองสร้างครั้งเดียวต่อการเปิดแอป และใช้ร่วมกันทุก server ในแอป
+    pub fn fingerprint(&self) -> Option<String> {
+        tls::identity().map(|i| i.fingerprint.clone())
     }
 
     /// ปิดรับการเชื่อมต่อใหม่ (การโหลดที่กำลังวิ่งอยู่จะวิ่งต่อจนจบ)
@@ -243,7 +253,7 @@ fn write_text(out: &mut impl Write, status: u16, text: &str) -> io::Result<()> {
 }
 
 /// เทียบกุญแจโดยใช้เวลาเท่ากันทุกครั้ง (กันเดาทีละตัวจากเวลาตอบ)
-fn same_key(a: &str, b: &str) -> bool {
+pub(crate) fn same_key(a: &str, b: &str) -> bool {
     a.len() == b.len() && a.bytes().zip(b.bytes()).fold(0u8, |acc, (x, y)| acc | (x ^ y)) == 0
 }
 
@@ -253,13 +263,35 @@ fn file_id(path: &str) -> Option<&str> {
     valid.then_some(id)
 }
 
-fn handle(inner: &Inner, stream: TcpStream) -> io::Result<()> {
+/// byte แรกของ TLS handshake (record type 22)
+const TLS_HANDSHAKE: u8 = 0x16;
+
+fn handle(inner: &Inner, mut stream: TcpStream) -> io::Result<()> {
     stream.set_read_timeout(Some(IO_TIMEOUT))?;
     stream.set_write_timeout(Some(IO_TIMEOUT))?;
     let _ = stream.set_nodelay(true);
     let remote = stream.peer_addr()?.ip();
-    let mut reader = BufReader::new(stream.try_clone()?);
-    let Some(head) = read_head(&mut reader)? else { return Ok(()) };
+    // http กับ https ใช้ port เดียวกัน — แอบดู byte แรก (ยังไม่อ่านออกจาก socket) ว่าเป็น TLS handshake ไหม
+    let mut first = [0u8; 1];
+    if stream.peek(&mut first)? == 0 {
+        return Ok(());
+    }
+    if first[0] != TLS_HANDSHAKE {
+        return serve(inner, &mut stream, remote);
+    }
+    let Some(identity) = tls::identity() else { return Ok(()) };
+    let conn = rustls::ServerConnection::new(identity.server.clone()).map_err(io::Error::other)?;
+    let mut stream = rustls::StreamOwned::new(conn, stream);
+    serve(inner, &mut stream, remote)?;
+    // บอกอีกฝั่งว่าส่งครบแล้ว (ไม่งั้นแยกไม่ออกว่าจบหรือสายขาด)
+    stream.conn.send_close_notify();
+    stream.flush()
+}
+
+/// อ่าน request หนึ่งอันแล้วตอบ — ใช้ได้ทั้ง socket ธรรมดาและ TLS
+fn serve<S: Read + Write>(inner: &Inner, stream: &mut S, remote: IpAddr) -> io::Result<()> {
+    let head = read_head(&mut BufReader::new(&mut *stream))?;
+    let Some(head) = head else { return Ok(()) };
     let mut out = BufWriter::with_capacity(BUFFER, stream);
     let Some(req) = Request::parse(&head) else {
         return write_text(&mut out, 400, "Bad Request").and_then(|_| out.flush());
