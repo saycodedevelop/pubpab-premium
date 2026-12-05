@@ -1,12 +1,8 @@
-# สูตร build ของ F-Droid (ร่าง) — ส่งเข้า https://gitlab.com/fdroid/fdroiddata เป็นไฟล์ metadata/online.olilo.pubpab.yml
-# วิธีส่งอยู่ใน stores/README.md — หลังรับเข้าแล้ว ตัวจริงอยู่ที่ fdroiddata (แก้ที่นี่แล้วต้องส่ง MR ไปที่นั่นด้วย)
-#
-# - F-Droid build จาก tag vX.Y.Z เอง และเซ็นด้วยกุญแจของ F-Droid (อัปเดตทับแอปจาก GitHub/Play ไม่ได้ และกลับกัน)
-# - flavor fdroid ไม่มีไลบรารีของ Google — prebuild ลบบรรทัด playImplementation และโค้ดของ flavor play ออก
-#   ให้ตัวสแกนของ F-Droid ไม่เจอชื่อไลบรารีของ Google ใน build.gradle.kts
-# - ชื่อแอป คำอธิบาย รูป และ "มีอะไรใหม่" F-Droid อ่านจาก fastlane/metadata/android/ ใน repo
-# - เวอร์ชันใหม่: F-Droid อ่าน appVersionCode / appVersion ใน apk/gradle.properties ของ tag ล่าสุดเอง
-
+AntiFeatures:
+  NonFreeNet:
+    en-US: Chat rooms run on the PubPab server (pubpab.olilo.online), whose source
+      code is not public.
+    th: ห้องแชทอยู่บน server ของ PubPab (pubpab.olilo.online) ซึ่งไม่ได้เปิดโค้ด
 Categories:
   - File Transfer
   - Messaging
@@ -18,31 +14,24 @@ SourceCode: https://github.com/saycodedevelop/pubpab-premium
 IssueTracker: https://github.com/saycodedevelop/pubpab-premium/issues
 Changelog: https://github.com/saycodedevelop/pubpab-premium/blob/HEAD/CHANGELOG.md
 
-# ห้องแชทอยู่บน server ของ PubPab ซึ่งโค้ดไม่เปิด (repo pubpab เป็น private)
-# ถ้าวันหนึ่งเปิดโค้ด server เป็น open source ให้ลบส่วนนี้ออก
-AntiFeatures:
-  NonFreeNet:
-    en-US: Chat rooms run on the PubPab server (pubpab.olilo.online), whose source code is not public.
-    th: ห้องแชทอยู่บน server ของ PubPab (pubpab.olilo.online) ซึ่งไม่ได้เปิดโค้ด
-
 AutoName: PubPab
 
 RepoType: git
 Repo: https://github.com/saycodedevelop/pubpab-premium.git
 
 Builds:
-  - versionName: 0.6.0
-    versionCode: 6000
-    commit: v0.6.0
+  - versionName: 0.7.0
+    versionCode: 7000
+    commit: c851a735104c934472823363ba81c682cb06556a
     subdir: apk/app
-    rm:
-      - apk/app/src/play
     gradle:
       - fdroid
+    rm:
+      - apk/app/src/play
     prebuild: sed -i -e '/playImplementation/d' build.gradle.kts
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
 UpdateCheckData: apk/gradle.properties|appVersionCode=(\d+)|.|appVersion=([0-9.]+)
-CurrentVersion: 0.6.0
-CurrentVersionCode: 6000
+CurrentVersion: 0.7.0
+CurrentVersionCode: 7000

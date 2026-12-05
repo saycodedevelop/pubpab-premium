@@ -162,25 +162,44 @@ F-Droid รับเฉพาะแอปโอเพนซอร์ส แล�
 สูตร build อยู่ที่ [`stores/fdroid/online.olilo.pubpab.yml`](fdroid/online.olilo.pubpab.yml)
 
 - build flavor `fdroid` ไม่มีไลบรารีของ Google (CI ตรวจทุก PR ว่าในแอปไม่มีโค้ดของ Google Play / GMS)
+  - สูตรยังสั่งลบบรรทัด `playImplementation` ใน `build.gradle.kts` และโฟลเดอร์ `apk/app/src/play` ก่อน build (`prebuild` / `rm`) ตัวสแกนของ F-Droid จะได้ไม่เจอชื่อไลบรารีของ Google
 - ติด anti-feature **NonFreeNet** เพราะห้องแชทอยู่บน server ที่โค้ดไม่เปิด ถ้าวันหนึ่งเปิดโค้ด repo `pubpab` ด้วย license โอเพนซอร์ส ให้ลบออก
-- F-Droid ต้อง build จาก tag เช่น `v0.6.0` ที่มี flavor `fdroid` แล้ว จึงต้องออก release 0.6.0 บน GitHub ก่อนส่ง
+- ตั้งแต่ 0.7.0 แอปส่งไฟล์ใน Wi-Fi แบบเข้ารหัส (TLS) และไม่เปิด cleartext แล้ว ตัวสแกนของ F-Droid จึงไม่เตือนเรื่อง `usesCleartextTraffic` อีก
+- ชื่อแอป คำอธิบาย รูป และ "มีอะไรใหม่" F-Droid อ่านจาก [`fastlane/metadata/android/`](../fastlane/metadata/android/) ใน repo นี้
+- F-Droid build แล้วเซ็นด้วยกุญแจของ F-Droid เอง แอปจาก F-Droid จึงติดตั้งทับแอปจาก GitHub หรือ Play ไม่ได้ (และกลับกัน)
+
+**ไฟล์สูตรต้องอยู่ในรูปแบบที่ `fdroid rewritemeta` เขียนพอดี** ไม่งั้น CI ของ fdroiddata ไม่ผ่าน ไฟล์ใน repo นี้จัดรูปแบบไว้แล้ว ใช้ทั้งไฟล์ได้เลย
+
+- ขึ้นบรรทัดแบบ LF และมีบรรทัดว่างท้ายไฟล์ ถ้าพิมพ์หรือวางในหน้าเว็บของ GitLab อาจกลายเป็น CRLF ให้อัปโหลดทั้งไฟล์แทน
+- หัวข้อเรียงตามลำดับของ F-Droid และไม่มี comment เพราะ rewritemeta ลบ comment ทิ้ง คำอธิบายจึงอยู่ในหน้านี้แทน
+- `commit:` ต้องเป็น hash เต็ม 40 ตัวของ commit ที่ tag ชี้ ไม่ใช่ชื่อ tag (template ของ MR บังคับ) ดูได้จาก `git rev-parse v1.2.3^{commit}`
 
 ### ส่งครั้งแรก
 
-1. สมัคร [GitLab](https://gitlab.com/users/sign_up)
+F-Droid อยากให้โปรเจกต์เปิดเผยโค้ดมาแล้วราว 3 เดือนก่อนรับเข้า ([Inclusion Policy](https://f-droid.org/docs/Inclusion_Policy/)) repo นี้เปิดเมื่อ 2 ธ.ค. 2026 จึงครบราว 2 มี.ค. 2027
+เราส่งไปก่อนแล้วที่ [MR !60740](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60740) (fork `saycode.develop/fdroiddata`, branch `pubpab`)
+
+1. สมัคร [GitLab](https://gitlab.com/users/sign_up) ถ้า GitLab ขอเบอร์โทรหรือบัตรเพื่อรัน CI ไม่ต้องให้ เขียนบอกใน MR แทนเพื่อให้ทีม F-Droid ช่วยรัน pipeline
 2. เปิด [fdroiddata](https://gitlab.com/fdroid/fdroiddata) แล้วกด **Fork**
-3. ใน fork ของเรา สร้างไฟล์ `metadata/online.olilo.pubpab.yml` แล้ววางเนื้อหาจาก [`stores/fdroid/online.olilo.pubpab.yml`](fdroid/online.olilo.pubpab.yml) (ใช้ Web IDE ของ GitLab ได้)
-4. สร้าง **Merge request** เข้า `fdroid/fdroiddata` เลือก template **App inclusion** แล้วติ๊กรายการตรวจให้ครบ
+3. ใน fork ของเรา เข้าโฟลเดอร์ `metadata/` → **+** → **Upload file** เลือก [`stores/fdroid/online.olilo.pubpab.yml`](fdroid/online.olilo.pubpab.yml) แล้ว commit ลง branch ใหม่
+4. สร้าง **Merge request** เข้า `fdroid/fdroiddata` ช่องคำอธิบายมี template **Default** ใส่ไว้ให้แล้ว ติ๊กรายการตรวจที่ทำแล้ว และเขียนเหตุผลถ้าข้อไหนยังไม่ได้ทำ (เช่น reproducible builds)
 5. CI ของ F-Droid จะลอง build ให้ ทีม F-Droid อาจถามหรือขอแก้ใน MR ตอบในนั้นได้เลย
+   - ถ้า CI ไม่ผ่าน ดู log ของ job ได้โดยไม่ต้อง login ที่ `https://gitlab.com/<fork>/-/jobs/<เลข job>/raw`
 6. merge แล้ว แอปขึ้น [f-droid.org](https://f-droid.org) ภายในไม่กี่วัน (F-Droid build เป็นรอบ)
 
 ถ้าไม่อยากส่ง MR เอง เปิด [Request For Packaging](https://gitlab.com/fdroid/rfp/-/issues) แทนได้ แต่ต้องรออาสาสมัครมาทำ ซึ่งช้ากว่ามาก
-อ่านเพิ่ม: [Inclusion Policy](https://f-droid.org/docs/Inclusion_Policy/) · [Quick Start Guide](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/)
+อ่านเพิ่ม: [Quick Start Guide](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/)
 
-### เวอร์ชันต่อไป
+### ออกเวอร์ชันใหม่ระหว่างที่ MR ยังไม่ merge
+
+1. ในไฟล์สูตรของ repo นี้ แก้ `versionName`, `versionCode`, `commit` (hash เต็มของ tag ใหม่), `CurrentVersion` และ `CurrentVersionCode`
+2. ใน fork ของ fdroiddata เปิด branch ของ MR → `metadata/online.olilo.pubpab.yml` → **Replace** แล้วเลือกไฟล์ที่แก้
+3. รอ pipeline ใน MR ผ่าน
+
+### เวอร์ชันต่อไป (หลังแอปขึ้น F-Droid แล้ว)
 
 ไม่ต้องทำอะไร F-Droid เช็ก tag ใหม่ที่ตรงกับ `v1.2.3` แล้วอ่าน `appVersionCode` กับ `appVersion` ใน `apk/gradle.properties` ของ tag นั้นเอง
-(build ตรวจให้ว่าสองค่านี้ตรงกัน และ `release.mjs check` ตรวจตอน PR)
+(build ตรวจให้ว่าสองค่านี้ตรงกัน และ `release.mjs check` ตรวจตอน PR) จากนั้นตัวจริงของสูตรอยู่ที่ fdroiddata ไฟล์ใน repo นี้เป็นแค่สำเนา
 
 ## ออกเวอร์ชันใหม่หลังขึ้นสโตร์แล้ว
 
