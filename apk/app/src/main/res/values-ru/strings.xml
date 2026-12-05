@@ -126,10 +126,14 @@
     <string name="about_tagline">Чат и отправка файлов между устройствами — мгновенно</string>
     <string name="about_made_by">Разработчик</string>
     <string name="about_contact">Связаться с нами</string>
-    <string name="about_version">Версия %1$s</string>
     <string name="about_email_copied">Нет почтового приложения — адрес почты скопирован</string>
     <string name="about_privacy">Политика конфиденциальности</string>
     <string name="about_terms">Условия использования</string>
+    <string name="about_version_label">Версия</string>
+    <string name="about_changelog">Что нового</string>
+    <string name="changelog_title">Что нового в PubPab</string>
+    <string name="changelog_desc">Изменения в каждой версии приложений PubPab</string>
+    <string name="changelog_current">Ваша версия</string>
 
     <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
     <string name="terms_title">Прежде чем начать</string>

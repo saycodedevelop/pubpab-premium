@@ -1,3 +1,4 @@
-• Terms of use and privacy policy — before you send your first message or file, PubPab asks you to accept the terms of use. The privacy policy explains what PubPab does with your data (it keeps almost nothing). Read both from "About PubPab"
-• Report and block — messages from others have a menu to report them to the PubPab team, or to block that person so you no longer see their messages or get notifications from them
+• Terms of use and privacy policy — you accept the terms of use before your first message or file. The privacy policy explains what PubPab does with your data (it keeps almost nothing). Both are in "About PubPab"
+• Report and block — report someone's message to the PubPab team, or block them to hide their messages and notifications
+• "About PubPab" shows the app version, and What's new lists the changes in every version
 • Supports Android 16 and is ready for Google Play and F-Droid

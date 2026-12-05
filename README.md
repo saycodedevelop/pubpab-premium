@@ -141,7 +141,11 @@ PUBPAB_TEST_SERVER=http://127.0.0.1:8787 ./gradlew :app:testGithubDebugUnitTest 
 
 - เปลี่ยนเลขเวอร์ชัน (แบบ `1.2.3`) ให้ตรงกันใน `apk/gradle.properties` (`appVersion`) และ `desktop/Cargo.toml` (`[workspace.package] version`) แล้วรัน `cargo update --workspace` ใน `desktop/` ให้ `Cargo.lock` ตรงด้วย
 - ตั้ง `appVersionCode` ใน `apk/gradle.properties` ให้ตรงกับเวอร์ชัน (major×1,000,000 + minor×1,000 + patch เช่น `1.2.3` → `1002003`) F-Droid อ่านเลขนี้ตรง ๆ
-- เพิ่มหัวข้อใหม่ไว้บนสุดของ [CHANGELOG.md](CHANGELOG.md) ทั้งไทยและอังกฤษ ข้อความนี้จะไปขึ้นในหน้าต่าง "มีอะไรใหม่" ของแอป ให้เขียนสั้น ๆ ให้ผู้ใช้อ่านรู้เรื่อง
+- เพิ่มหัวข้อใหม่ไว้บนสุดของ [CHANGELOG.md](CHANGELOG.md) ทั้งไทยและอังกฤษ ให้เขียนสั้น ๆ ให้ผู้ใช้อ่านรู้เรื่อง ข้อความนี้ไปขึ้นใน
+  - หน้าต่าง "มีเวอร์ชันใหม่" ตอนแอปเจออัปเดต
+  - ปุ่ม **มีอะไรใหม่** ในหน้า "เกี่ยวกับ PubPab" (ทุกเวอร์ชันที่เคยออก)
+    - Android: ฝังไฟล์นี้ไว้ในแอปตอน build จึงเปิดได้แม้ไม่มีเน็ต
+    - หน้าเว็บและแอปบนคอม: server ของเว็บโหลดจาก release ล่าสุด และจำไว้ 1 ชั่วโมง
 
   ```markdown
   ## 1.2.3 — 2026-01-31

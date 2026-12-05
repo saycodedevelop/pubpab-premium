@@ -140,10 +140,14 @@
     <string name="about_tagline">دردش وأرسل الملفات بين الأجهزة — فورًا</string>
     <string name="about_made_by">تطوير</string>
     <string name="about_contact">تواصل معنا</string>
-    <string name="about_version">الإصدار %1$s</string>
     <string name="about_email_copied">لا يوجد تطبيق بريد — تم نسخ عنوان البريد الإلكتروني</string>
     <string name="about_privacy">سياسة الخصوصية</string>
     <string name="about_terms">شروط الاستخدام</string>
+    <string name="about_version_label">الإصدار</string>
+    <string name="about_changelog">الجديد</string>
+    <string name="changelog_title">الجديد في PubPab</string>
+    <string name="changelog_desc">التغييرات في كل إصدار من تطبيقات PubPab</string>
+    <string name="changelog_current">إصدارك</string>
 
     <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
     <string name="terms_title">قبل أن تبدأ</string>

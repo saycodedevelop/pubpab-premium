@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,6 +81,7 @@ fun AboutDialog(
 ) {
     // แสดงผลเฉพาะการตรวจที่กดในหน้านี้ครั้งนี้ (เปิดหน้าใหม่ = ไม่เห็นผลเก่า)
     var asked by remember { mutableStateOf(false) }
+    var showChangelog by rememberSaveable { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onClose,
         icon = { AppLogo(52.dp) },
@@ -106,6 +109,20 @@ fun AboutDialog(
                             TextButton(onClick = onEmail, contentPadding = PaddingValues(horizontal = 0.dp)) {
                                 Icon(Icons.Outlined.Email, null, Modifier.padding(end = 6.dp).size(18.dp))
                                 Text(CONTACT_EMAIL, style = MaterialTheme.typography.bodyLarge)
+                            }
+                        }
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        InfoRow(stringResource(R.string.about_version_label)) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    BuildConfig.VERSION_NAME,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontWeight = FontWeight.Medium,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                TextButton(onClick = { showChangelog = true }) {
+                                    Text(stringResource(R.string.about_changelog))
+                                }
                             }
                         }
                     }
@@ -142,7 +159,7 @@ fun AboutDialog(
                     }
                 }
                 Text(
-                    stringResource(R.string.about_version, BuildConfig.VERSION_NAME) + " · © 2026 $COMPANY",
+                    "© 2026 $COMPANY",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -151,6 +168,8 @@ fun AboutDialog(
         },
         confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
     )
+    // ซ้อนบนหน้าเกี่ยวกับ — ปิดแล้วกลับมาหน้าเดิม
+    if (showChangelog) ChangelogDialog(onClose = { showChangelog = false })
 }
 
 @Composable
