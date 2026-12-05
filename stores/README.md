@@ -176,8 +176,16 @@ F-Droid รับเฉพาะแอปโอเพนซอร์ส แล�
 
 ### ส่งครั้งแรก
 
-F-Droid อยากให้โปรเจกต์เปิดเผยโค้ดมาแล้วราว 3 เดือนก่อนรับเข้า ([Inclusion Policy](https://f-droid.org/docs/Inclusion_Policy/)) repo นี้เปิดเมื่อ 2 ธ.ค. 2026 จึงครบราว 2 มี.ค. 2027
-เราส่งไปก่อนแล้วที่ [MR !60740](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60740) (fork `saycode.develop/fdroiddata`, branch `pubpab`)
+F-Droid รับเฉพาะแอปที่เปิดโค้ดและดูแลมาแล้วเกิน 3 เดือน ([Inclusion Policy](https://f-droid.org/docs/Inclusion_Policy/)) repo นี้เปิดเมื่อ 2 ธ.ค. 2026 จึงส่งได้ตั้งแต่ราว **2 มี.ค. 2027**
+
+ครั้งแรกเราส่งไปก่อนที่ [MR !60740](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60740) build และ CI ผ่านหมดแล้ว แต่ทีม F-Droid ปิด MR ไปเมื่อ 5 ธ.ค. 2026 เพราะยังไม่ครบ 3 เดือน
+พอครบแล้วให้ส่งใหม่ โดย fork `saycode.develop/fdroiddata` และ branch `pubpab` มีอยู่แล้ว
+
+1. แก้สูตรใน repo นี้เป็นเวอร์ชันล่าสุดก่อน (ดู [ออกเวอร์ชันใหม่ระหว่างที่ MR ยังไม่ merge](#ออกเวอร์ชันใหม่ระหว่างที่-mr-ยังไม่-merge) ข้อ 1)
+2. ใน branch `pubpab` ของ fork เปิด `metadata/online.olilo.pubpab.yml` → **Replace** แล้วเลือกไฟล์สูตร
+3. สร้าง **Merge request** ใหม่จาก branch `pubpab` เขียนบอกว่าต่อจาก !60740 แล้วคัดลอกคำอธิบายกับรายการที่ติ๊กไว้จาก MR เดิมมาใช้ได้เลย
+
+ถ้าเริ่มจากศูนย์ (ยังไม่มี fork) ทำตามนี้
 
 1. สมัคร [GitLab](https://gitlab.com/users/sign_up) ถ้า GitLab ขอเบอร์โทรหรือบัตรเพื่อรัน CI ไม่ต้องให้ เขียนบอกใน MR แทนเพื่อให้ทีม F-Droid ช่วยรัน pipeline
 2. เปิด [fdroiddata](https://gitlab.com/fdroid/fdroiddata) แล้วกด **Fork**
