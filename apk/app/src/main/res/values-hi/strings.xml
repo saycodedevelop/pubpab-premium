@@ -37,6 +37,7 @@
 
     <string name="file_from_web">वेबसाइट से · ब्राउज़र में पाएँ</string>
     <string name="file_not_receivable">ऐप में नहीं ले सकते</string>
+    <string name="file_sender_outdated">PubPab के पुराने ऐप से भेजा गया · भेजने वाले से ऐप अपडेट करने को कहें</string>
     <string name="open_website">वेबसाइट खोलें</string>
     <string name="file_tap_to_receive">Wi-Fi पर पाने के लिए दबाएँ</string>
     <string name="file_sender_offline">भेजने वाला ऑफ़लाइन है</string>

@@ -1,6 +1,6 @@
 [package]
 name = "pubpab-lan"
-description = "ส่งไฟล์ในวง LAN ของ PubPab: HTTP server, โหลดไฟล์จากเครื่องอื่น, ตรวจลิงก์"
+description = "ส่งไฟล์ในวง LAN ของ PubPab: HTTP/HTTPS server, โหลดไฟล์จากเครื่องอื่น, ตรวจลิงก์"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,3 +11,6 @@ publish = false
 [dependencies]
 getrandom = "0.3"
 if-addrs = "0.13"
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring"] }
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }

@@ -41,6 +41,9 @@ class LanServerTest {
 
     private fun url(s: LanServer.Shared, key: String = s.key) = "http://127.0.0.1:$port/f/${s.id}?k=$key"
 
+    /** ลิงก์ https แบบที่แอปประกาศ (แต่เป็น 127.0.0.1 — ต้องใช้ fetchFrom ที่ไม่ตรวจ IP) */
+    private fun secureUrl(s: LanServer.Shared, pin: String = server.fingerprint, p: Int = port) = "https://127.0.0.1:$p/f/${s.id}?k=${s.key}&c=$pin"
+
     private fun get(url: String, vararg headers: Pair<String, String>) =
         http.newCall(Request.Builder().url(url).apply { headers.forEach { (k, v) -> header(k, v) } }.build()).execute()
 
@@ -109,26 +112,80 @@ class LanServerTest {
         val s = server.share(Bytes("big.bin", data))
         val fetcher = LanFetcher(http)
 
-        // ลิงก์แรกตาย (port ปิด) ลิงก์สองใช้ได้ → ต้องได้ไฟล์ครบ
+        // ลิงก์แรกตาย (port ปิด) ลิงก์สองใช้ได้ → ต้องได้ไฟล์ครบ (ผ่าน https)
         val out = ByteArrayOutputStream()
         var last = 0L
-        fetcher.fetchFrom(listOf("http://127.0.0.1:1/f/${s.id}?k=${s.key}", url(s)), data.size.toLong(), out) { last = it }
+        fetcher.fetchFrom(listOf(secureUrl(s, p = 1), secureUrl(s)), data.size.toLong(), out) { last = it }
         assertArrayEquals(data, out.toByteArray())
         assertEquals(data.size.toLong(), last)
+        assertEquals(1, s.completed.get())
 
         // ขนาดที่ประกาศไม่ตรง → ต้อง throw (ผู้เรียกจะลบไฟล์ทิ้ง)
         try {
-            fetcher.fetchFrom(listOf(url(s)), data.size + 1L, ByteArrayOutputStream()) {}
+            fetcher.fetchFrom(listOf(secureUrl(s)), data.size + 1L, ByteArrayOutputStream()) {}
             fail("should throw on short file")
         } catch (_: IOException) {
         }
 
         // ลิงก์นอกวง LAN ห้ามโหลด
         try {
-            fetcher.fetch(s.id, listOf(url(s)), data.size.toLong(), ByteArrayOutputStream()) {}
+            fetcher.fetch(s.id, listOf(secureUrl(s)), data.size.toLong(), ByteArrayOutputStream()) {}
             fail("loopback link must be rejected")
         } catch (_: LanUnreachable) {
         }
+    }
+
+    @Test
+    fun wrongPinIsRejected() = runBlocking {
+        val data = Random.nextBytes(1000)
+        val s = server.share(Bytes("a.bin", data))
+        val fetcher = LanFetcher(http)
+        val other = TlsIdentity.generate().fingerprint // ใบรับรองของเครื่องอื่น (เช่นคนที่ดักกลางทาง)
+        try {
+            fetcher.fetchFrom(listOf(secureUrl(s, pin = other)), data.size.toLong(), ByteArrayOutputStream()) {}
+            fail("certificate that doesn't match the pin must be rejected")
+        } catch (_: LanUnreachable) {
+        }
+        assertEquals(0, s.completed.get())
+        assertEquals(0L, s.sentBytes.get()) // ไม่ได้ส่งข้อมูลออกไปเลย
+    }
+
+    @Test
+    fun fetcherNeverUsesPlainHttp() = runBlocking {
+        val data = Random.nextBytes(1000)
+        val s = server.share(Bytes("a.bin", data))
+        val fetcher = LanFetcher(http)
+        // ลิงก์ http (ที่ server นี้ตอบได้จริง) → ไม่โหลด
+        try {
+            fetcher.fetchFrom(listOf(url(s)), data.size.toLong(), ByteArrayOutputStream()) {}
+            fail("http link must not be used")
+        } catch (_: LanUnreachable) {
+        }
+        assertEquals(0, s.completed.get())
+
+        // ข้อความจากแอปรุ่นเก่า (มีแต่ http ในวง LAN) → บอกให้คนส่งอัปเดต ไม่ต่อไปไหนเลย
+        val old = listOf("http://192.168.255.254:47823/f/${s.id}?k=${s.key}", "http://10.255.255.254:47823/f/${s.id}?k=${s.key}")
+        try {
+            fetcher.fetch(s.id, old, data.size.toLong(), ByteArrayOutputStream()) {}
+            fail("http-only offer must ask the sender to update")
+        } catch (_: LanSenderOutdated) {
+        }
+    }
+
+    @Test
+    fun plainHttpAndTlsShareThePort() = runBlocking {
+        val data = Random.nextBytes(64 * 1024)
+        val s = server.share(Bytes("a.bin", data))
+        // http ปกติ (หน้าเว็บ/แอปรุ่นเก่า)
+        get(url(s)).use { assertArrayEquals(data, it.body!!.bytes()) }
+        // https ที่ port เดียวกัน
+        val out = ByteArrayOutputStream()
+        LanFetcher(http).fetchFrom(listOf(secureUrl(s)), data.size.toLong(), out) {}
+        assertArrayEquals(data, out.toByteArray())
+        // TLS ที่ handshake ไม่จบ ไม่ทำให้ server ค้าง
+        java.net.Socket("127.0.0.1", port).use { it.getOutputStream().write(byteArrayOf(0x16, 0x03, 0x01)) }
+        get(url(s)).use { assertEquals(200, it.code) }
+        assertEquals(3, s.completed.get())
     }
 
     @Test
@@ -138,7 +195,7 @@ class LanServerTest {
         val fetcher = LanFetcher(http)
         val results = (1..6).map {
             async(kotlinx.coroutines.Dispatchers.IO) {
-                ByteArrayOutputStream().also { out -> fetcher.fetchFrom(listOf(url(s)), data.size.toLong(), out) {} }.toByteArray()
+                ByteArrayOutputStream().also { out -> fetcher.fetchFrom(listOf(secureUrl(s)), data.size.toLong(), out) {} }.toByteArray()
             }
         }.awaitAll()
         results.forEach { assertArrayEquals(data, it) }

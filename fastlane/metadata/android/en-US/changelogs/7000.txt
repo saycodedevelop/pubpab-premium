@@ -1,0 +1,3 @@
+• Encrypted Wi-Fi transfers — files sent directly between PubPab apps on the same Wi-Fi are now encrypted, so other people on that Wi-Fi can't see them
+  ◦ Receives Wi-Fi files only from apps on version 0.7.0 or newer. If the sender has an older app, you'll see a message asking them to update
+  ◦ People using PubPab in a web browser can still download files from the apps as before, without encryption

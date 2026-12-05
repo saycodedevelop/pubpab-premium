@@ -14,8 +14,8 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <!--
-      usesCleartextTraffic: ลิงก์ไฟล์ในวง LAN เป็น http://192.168.x.x (ไม่มีใบรับรอง https ในบ้าน)
-      ห้องแชทยังเป็น wss:// เหมือนเดิม และแอปโหลดเฉพาะลิงก์ที่เป็น IP ในวง LAN เท่านั้น (LanUrl.isValid)
+      ไม่เปิด usesCleartextTraffic: ห้องแชทเป็น wss:// และไฟล์ในวง LAN โหลดผ่าน https ที่ตรวจใบรับรองกับ pin ในลิงก์ (LanFetcher)
+      (build แบบ debug ยอม http ไปที่ 10.0.2.2/localhost เพื่อเทสกับ wrangler dev — src/debug/res/xml/network_security_config.xml)
       localeConfig: Android 13+ เลือกภาษาแยกให้แอปนี้ได้ใน ตั้งค่า > แอป > ภาษา (รายการภาษาใน xml/locales_config)
       supportsRtl: ภาษาอาหรับวางจากขวาไปซ้าย
     -->
@@ -29,7 +29,6 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.PubPab"
-        android:usesCleartextTraffic="true"
         tools:targetApi="33">
 
         <activity

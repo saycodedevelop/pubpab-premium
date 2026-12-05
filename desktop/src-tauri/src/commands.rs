@@ -152,11 +152,15 @@ impl AppState {
         let source = PathSource { path, name: name.clone(), size: meta.len(), mime: mime.clone() };
         let shared = self.server.share(Arc::new(source));
         // เปิด server ไม่ได้ (เช่น ไม่มีวง LAN) ก็ยังส่งผ่าน WebRTC ได้ แค่ไม่มีลิงก์ LAN
+        // ลิงก์ https (แอป 0.7.0 ขึ้นไป เข้ารหัส) ทุก IP ก่อน แล้วค่อย http (หน้าเว็บ/แอปรุ่นเก่า) — port เดียวกัน
         let lan = match self.server.start(DEFAULT_PORT) {
-            Ok(port) => lan::local_addresses()
-                .into_iter()
-                .map(|ip| lan::url::build(ip, port, &shared.id, &shared.key))
-                .collect(),
+            Ok(port) => lan::url::offer(
+                &lan::local_addresses(),
+                port,
+                &shared.id,
+                &shared.key,
+                self.server.fingerprint().as_deref(),
+            ),
             Err(_) => Vec::new(),
         };
         Ok(NativeFile { id: shared.id.clone(), name, size: meta.len(), mime, lan })

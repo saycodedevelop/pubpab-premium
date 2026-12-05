@@ -63,6 +63,8 @@
     <!-- sent from a web browser (WebRTC): the app can't receive it -->
     <string name="file_from_web">From the website · receive in a browser</string>
     <string name="file_not_receivable">Can\'t receive in the app</string>
+    <!-- the sender's app is 0.6.0 or older: it only offers unencrypted LAN links, which this app no longer downloads -->
+    <string name="file_sender_outdated">Sent from an older PubPab app · ask the sender to update</string>
     <string name="open_website">Open website</string>
     <string name="file_tap_to_receive">Tap to receive over Wi-Fi</string>
     <!-- web: chat.senderOffline -->

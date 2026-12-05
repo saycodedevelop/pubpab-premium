@@ -1,4 +1,5 @@
 //! แชร์ไฟล์ทดสอบผ่าน LAN server แล้วพิมพ์ลิงก์ — ใช้ลองกับหน้าเว็บ/แอปเครื่องอื่น
+//! (เทสกับแอป Android/emulator ใช้ `lan_tool` ที่เลือก IP ที่ฟังและ IP ในลิงก์แยกกันได้)
 //!
 //! ```text
 //! cargo run -p pubpab-lan --example serve -- 40          # ไฟล์ 40 MB (ไบต์ที่ i = i % 251)
@@ -31,8 +32,9 @@ fn main() {
     let port = server.start(DEFAULT_PORT).expect("เปิด server ไม่ได้");
     let shared = server.share(source);
     println!("READY {port} {} {} {}", shared.id, shared.key, shared.source.size());
-    for ip in local_addresses() {
-        println!("{}", url::build(ip, port, &shared.id, &shared.key));
+    // https (แอป 0.7.0 ขึ้นไป) ก่อน แล้วค่อย http (หน้าเว็บ) — port เดียวกัน
+    for link in url::offer(&local_addresses(), port, &shared.id, &shared.key, server.fingerprint().as_deref()) {
+        println!("{link}");
     }
     loop {
         std::thread::park();

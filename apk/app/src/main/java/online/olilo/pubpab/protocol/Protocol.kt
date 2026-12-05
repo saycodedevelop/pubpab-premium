@@ -33,8 +33,14 @@ sealed interface ChatMessage {
 data class TextMessage(override val id: String, override val ts: Long, override val from: Peer, val text: String) : ChatMessage
 
 data class FileMessage(override val id: String, override val ts: Long, override val from: Peer, val file: FileMeta) : ChatMessage {
-    /** แอปรับได้เฉพาะไฟล์ที่มีลิงก์ LAN (ไฟล์จาก browser ต้องรับผ่าน WebRTC ในเว็บ) */
-    val receivableInApp: Boolean get() = file.lan.isNotEmpty()
+    /**
+     * แอปรับได้เฉพาะไฟล์ที่มีลิงก์ LAN แบบ https (ไฟล์จาก browser ต้องรับผ่าน WebRTC ในเว็บ)
+     * ลิงก์ใน [FileMeta.lan] ผ่าน LanUrl.parse มาแล้วตอนอ่านข้อความ
+     */
+    val receivableInApp: Boolean get() = file.lan.any { it.startsWith("https://") }
+
+    /** คนส่งใช้แอป PubPab รุ่นเก่า (มีแต่ลิงก์ http) — ต้องให้คนส่งอัปเดตแอปก่อน */
+    val fromOutdatedApp: Boolean get() = file.lan.isNotEmpty() && !receivableInApp
 }
 
 /** เหตุผลที่รายงานข้อความ ([wire] ตรงกับ ReportReason ของ server) — เรียงตามที่แสดงในหน้าต่างรายงาน */

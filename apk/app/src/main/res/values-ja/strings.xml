@@ -34,6 +34,7 @@
 
     <string name="file_from_web">Web 版から · ブラウザで受信してください</string>
     <string name="file_not_receivable">アプリでは受信できません</string>
+    <string name="file_sender_outdated">古い PubPab アプリから送信 · 送信者にアプリの更新を依頼してください</string>
     <string name="open_website">サイトを開く</string>
     <string name="file_tap_to_receive">タップして Wi-Fi で受信</string>
     <string name="file_sender_offline">送信者がオフラインのため受信できません</string>

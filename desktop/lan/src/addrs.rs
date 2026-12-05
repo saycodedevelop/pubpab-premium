@@ -1,4 +1,4 @@
-use crate::url::{is_private, MAX_URLS};
+use crate::url::{is_private, MAX_ADDRS};
 use std::net::{IpAddr, Ipv4Addr, UdpSocket};
 
 /// adapter เสมือนที่เครื่องอื่นในบ้านต่อไม่ถึง (Hyper-V/WSL, VirtualBox, VMware, Docker, VPN)
@@ -54,6 +54,6 @@ pub fn local_addresses() -> Vec<Ipv4Addr> {
         }
         out.push(ip);
     }
-    out.truncate(MAX_URLS);
+    out.truncate(MAX_ADDRS);
     out
 }

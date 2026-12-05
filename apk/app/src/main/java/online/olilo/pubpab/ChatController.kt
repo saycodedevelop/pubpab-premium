@@ -23,6 +23,7 @@ import okhttp3.OkHttpClient
 import online.olilo.pubpab.background.AlertFilter
 import online.olilo.pubpab.net.ChatSocket
 import online.olilo.pubpab.net.LanFetcher
+import online.olilo.pubpab.net.LanSenderOutdated
 import online.olilo.pubpab.net.LanServer
 import online.olilo.pubpab.net.LanUnreachable
 import online.olilo.pubpab.protocol.ChatMessage
@@ -250,7 +251,9 @@ class ChatController(private val app: Application, private val prefs: AppPrefs =
                 val source = withContext(Dispatchers.IO) { runCatching { UriSource.from(app.contentResolver, uri, untitled) }.getOrNull() }
                 if (source == null) return@forEachIndexed notice(uiText(R.string.notice_read_failed))
                 val shared = server.share(source)
-                val urls = ips.map { LanUrl.build(it, port, shared.id, shared.key) }
+                // https ก่อน (แอป 0.7.0 ขึ้นไป) แล้ว http (หน้าเว็บ, แอปรุ่นเก่า)
+                val urls = ips.map { LanUrl.buildHttps(it, port, shared.id, shared.key, server.fingerprint) } +
+                    ips.map { LanUrl.build(it, port, shared.id, shared.key) }
                 if (!socket.send(Protocol.fileOffer(shared.id, source.name, source.size, source.mime, urls))) {
                     server.unshare(shared.id)
                     notice(uiText(R.string.notice_send_failed, source.name))
@@ -295,7 +298,13 @@ class ChatController(private val app: Application, private val prefs: AppPrefs =
                 throw e
             } catch (e: Exception) {
                 target.discard()
-                val error = uiText(if (e is LanUnreachable) R.string.error_lan_unreachable else R.string.error_lan_interrupted)
+                val error = uiText(
+                    when (e) {
+                        is LanUnreachable -> R.string.error_lan_unreachable
+                        is LanSenderOutdated -> R.string.file_sender_outdated
+                        else -> R.string.error_lan_interrupted
+                    },
+                )
                 setIncoming(f.id) { it.copy(status = TransferStatus.Failed, error = error) }
             }
         }

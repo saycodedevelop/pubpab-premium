@@ -34,6 +34,7 @@
 
     <string name="file_from_web">来自网页 · 请在浏览器中接收</string>
     <string name="file_not_receivable">无法在应用中接收</string>
+    <string name="file_sender_outdated">来自旧版 PubPab 应用 · 请让发送者更新应用</string>
     <string name="open_website">打开网站</string>
     <string name="file_tap_to_receive">点击通过 Wi-Fi 接收</string>
     <string name="file_sender_offline">发送者已离线，无法接收</string>

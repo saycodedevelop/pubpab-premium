@@ -3,9 +3,11 @@ package online.olilo.pubpab.net
 import online.olilo.pubpab.protocol.randomId
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
+import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.io.SequenceInputStream
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.ServerSocket
@@ -23,6 +25,8 @@ import java.util.concurrent.atomic.AtomicLong
  * HTTP server เล็ก ๆ ในแอป ให้เครื่องอื่นในวง Wi-Fi โหลดไฟล์ตรงจากเครื่องนี้ (เร็วเต็ม Wi-Fi)
  *
  * - โหลดได้เฉพาะไฟล์ที่แชร์ไว้ ผ่าน /f/<id>?k=<key> (key สุ่ม 24 ตัว เดาไม่ได้)
+ * - port เดียวรับทั้ง https (แอป PubPab 0.7.0 ขึ้นไป — ดู [TlsIdentity]) และ http (หน้าเว็บ, แอปรุ่นเก่า)
+ *   ดูจากไบต์แรก: 0x16 = เริ่ม TLS handshake
  * - ใส่ CORS + Private Network Access ให้หน้าเว็บ PubPab (https) บน Chrome/Edge เรียกได้
  *   หน้าเว็บใช้ fetch(url, { targetAddressSpace: "local" }) แล้ว browser ถามผู้ใช้ก่อน
  * - รองรับ Range (โหลดต่อ/แบ่งส่วนได้)
@@ -56,6 +60,11 @@ class LanServer(private val bindAddress: InetAddress? = null) {
 
     @Volatile private var server: ServerSocket? = null
 
+    @Volatile private var identity: TlsIdentity? = null
+
+    /** pin ของใบรับรอง (c= ในลิงก์ https) — มีหลัง [start] */
+    val fingerprint: String get() = checkNotNull(identity) { "LanServer not started" }.fingerprint
+
     /** port ที่เปิดอยู่ (0 = ยังไม่เปิด) */
     @Volatile var port: Int = 0
         private set
@@ -67,6 +76,7 @@ class LanServer(private val bindAddress: InetAddress? = null) {
     @Synchronized
     fun start(preferredPort: Int = DEFAULT_PORT): Int {
         server?.let { return port }
+        if (identity == null) identity = TlsIdentity.generate() // ครั้งเดียวต่อการเปิดแอป
         val ss = ServerSocket()
         ss.reuseAddress = true
         try {
@@ -123,19 +133,39 @@ class LanServer(private val bindAddress: InetAddress? = null) {
     }
 
     private fun handle(socket: Socket) {
-        socket.use {
+        socket.use { raw ->
             try {
-                it.soTimeout = READ_TIMEOUT_MS
-                it.sendBufferSize = 1 shl 20
-                val req = HttpRequest.read(BufferedInputStream(it.getInputStream())) ?: return
-                val out = BufferedOutputStream(it.getOutputStream(), BUFFER)
-                respond(req, out)
-                out.flush()
+                raw.soTimeout = READ_TIMEOUT_MS
+                raw.sendBufferSize = 1 shl 20
+                val input = raw.getInputStream()
+                val first = input.read()
+                if (first < 0) return
+                // ไบต์ที่อ่านไปแล้วต้องป้อนคืน ไม่ว่าจะเป็น TLS หรือ http
+                val replayed = SequenceInputStream(ByteArrayInputStream(byteArrayOf(first.toByte())), input)
+                if (first == TLS_HANDSHAKE) {
+                    val engine = checkNotNull(identity).context.createSSLEngine()
+                    TlsServerStream(engine, replayed, raw.getOutputStream()).use { tls ->
+                        tls.handshake()
+                        serve(tls.input, tls.output)
+                    }
+                } else {
+                    serve(replayed, raw.getOutputStream())
+                }
             } catch (_: SocketException) {
                 // อีกฝั่งกดยกเลิก / Wi-Fi หลุด
             } catch (_: IOException) {
+                // รวมถึง TLS handshake ไม่ผ่าน (เช่น pin ไม่ตรง)
+            } catch (_: RuntimeException) {
+                // เครื่องอื่นส่งของแปลก ๆ มา — ไม่ให้แอปล่ม
             }
         }
+    }
+
+    private fun serve(input: InputStream, output: OutputStream) {
+        val req = HttpRequest.read(BufferedInputStream(input)) ?: return
+        val out = BufferedOutputStream(output, BUFFER)
+        respond(req, out)
+        out.flush()
     }
 
     private fun respond(req: HttpRequest, out: OutputStream) {
@@ -228,6 +258,9 @@ class LanServer(private val bindAddress: InetAddress? = null) {
         private const val MAX_CONNECTIONS = 32
         private const val READ_TIMEOUT_MS = 30_000
         private const val BUFFER = 256 * 1024
+
+        /** ไบต์แรกของ TLS record แบบ handshake */
+        private const val TLS_HANDSHAKE = 0x16
         private val FILE_PATH = Regex("^/f/([A-Za-z0-9_-]{8,32})$")
 
         private val CORS = mapOf(
