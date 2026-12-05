@@ -64,6 +64,21 @@ class AlertFilterTest {
     }
 
     @Test
+    fun blockedPeopleNeverAlert() {
+        val saved = Saved()
+        val f = AlertFilter(1, saved.save)
+        val troll = Peer("troll", "Troll", device)
+        val blocked = setOf(troll.id)
+        assertFalse(f.onMessage(msg("a", 100, from = troll), me.id, visible = false, blocked = blocked))
+        assertTrue(f.onMessage(msg("b", 200), me.id, visible = false, blocked = blocked))
+        assertEquals("ข้อความของคนที่บล็อกก็นับว่าจัดการแล้ว", 200, saved.value)
+        // ต่อห้องใหม่: ข้อความที่พลาดไปของคนที่บล็อกก็ไม่เด้ง
+        val history = listOf(msg("c", now - 300, from = troll), msg("d", now - 200), msg("e", now - 100, from = troll))
+        assertEquals(listOf("d"), f.onHistory(history, me.id, visible = false, now = now, blocked = blocked).map { it.id })
+        assertEquals(now - 100, saved.value)
+    }
+
+    @Test
     fun seenMessagesAreNotAlertedAfterReconnect() {
         val saved = Saved()
         val f = AlertFilter(1, saved.save)

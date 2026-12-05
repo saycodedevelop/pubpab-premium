@@ -107,6 +107,16 @@
     <string name="about_contact">문의하기</string>
     <string name="about_version">버전 %1$s</string>
     <string name="about_email_copied">이메일 앱이 없습니다 — 이메일 주소를 복사했습니다</string>
+    <string name="about_privacy">개인정보처리방침</string>
+    <string name="about_terms">이용약관</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">시작하기 전에</string>
+    <string name="terms_desc">방에 있는 모든 사람이 내 이름과 내가 보낸 메시지, 파일을 볼 수 있습니다.</string>
+    <string name="terms_rules">서로 존중해 주세요. 스팸이나 사기, 괴롭힘이나 혐오, 성적인 콘텐츠, 아동에게 해를 끼치는 것, 폭력이나 위협, 불법적인 것은 보내지 마세요.</string>
+    <string name="terms_accept">동의를 선택하면 이용약관과 개인정보처리방침에 동의하게 됩니다.</string>
+    <string name="terms_agree">동의</string>
+    <string name="terms_cancel">나중에</string>
 
     <string name="update_available">PubPab %1$s 출시</string>
     <string name="update_whats_new">새로운 기능 보기</string>
@@ -141,4 +151,30 @@
     <string name="notify_reply">답장</string>
     <string name="notify_updated_title">PubPab이 %1$s 버전으로 업데이트되었습니다</string>
     <string name="notify_updated_text">탭하여 앱 열기</string>
+
+    <string name="message_actions">메시지 옵션</string>
+    <string name="message_copy">복사</string>
+    <string name="notice_copied">복사했습니다</string>
+    <string name="report">신고</string>
+    <string name="report_title">메시지 신고</string>
+    <string name="report_desc">PubPab 팀이 이 메시지와 보낸 사람의 이름, 신고 이유를 받아 검토를 위해 30일 동안 보관합니다.</string>
+    <string name="report_reason_spam">스팸 또는 사기</string>
+    <string name="report_reason_abuse">괴롭힘 또는 혐오</string>
+    <string name="report_reason_sexual">성적인 콘텐츠</string>
+    <string name="report_reason_child">아동에 대한 위해</string>
+    <string name="report_reason_violence">폭력 또는 협박</string>
+    <string name="report_reason_illegal">불법 콘텐츠</string>
+    <string name="report_reason_other">기타</string>
+    <string name="report_also_block">%1$s 님도 차단</string>
+    <string name="report_send">신고 보내기</string>
+    <string name="notice_report_sent">신고를 보냈습니다. 방을 안전하게 지켜 주셔서 감사합니다.</string>
+    <string name="notice_report_failed">신고할 수 없습니다. 이 메시지는 더 이상 방에 없습니다.</string>
+    <string name="block_menu">%1$s 님 차단</string>
+    <string name="block_title">%1$s 님을 차단할까요?</string>
+    <string name="block_desc">이 사람의 메시지와 파일이 보이지 않고 알림도 받지 않습니다. 이 기기에만 적용됩니다. 설정에서 차단을 해제할 수 있습니다.</string>
+    <string name="block_confirm">차단</string>
+    <string name="notice_blocked">%1$s 님을 차단했습니다</string>
+    <string name="unblock">차단 해제</string>
+    <string name="settings_blocked">차단한 사람</string>
+    <string name="peer_blocked">차단됨</string>
 </resources>

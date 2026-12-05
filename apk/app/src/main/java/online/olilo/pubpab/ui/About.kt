@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -41,6 +42,12 @@ import online.olilo.pubpab.R
 const val COMPANY = "Saycode Development"
 const val CONTACT_EMAIL = "saycode.develop@gmail.com"
 
+/** นโยบายความเป็นส่วนตัว (หน้าเว็บ — Google Play กำหนดให้มีลิงก์ในแอปด้วย) */
+const val PRIVACY_URL = "https://pubpab.olilo.online/privacy"
+
+/** ข้อกำหนดการใช้งาน (หน้าเว็บ — ต้องกดยอมรับก่อนส่งข้อความ/ไฟล์ครั้งแรก ดู online.olilo.pubpab.Terms) */
+const val TERMS_URL = "https://pubpab.olilo.online/terms"
+
 /** โลโก้สายฟ้าบนสี่เหลี่ยมมุมมน (เหมือน favicon เว็บ) */
 @Composable
 fun AppLogo(size: Dp) {
@@ -57,11 +64,13 @@ fun AppLogo(size: Dp) {
 
 /**
  * หน้า "เกี่ยวกับ" — เปิดจากการแตะโลโก้บนแถบด้านบน
- * [onCheckUpdate] = ปุ่มตรวจหาอัปเดต (null ในแอปที่ลงจาก store — store อัปเดตให้เอง)
+ * [onCheckUpdate] = ปุ่มตรวจหาอัปเดต (null ในแอปจาก F-Droid — F-Droid อัปเดตให้เอง)
  */
 @Composable
 fun AboutDialog(
     onEmail: () -> Unit,
+    onPrivacy: () -> Unit,
+    onTerms: () -> Unit,
     onClose: () -> Unit,
     onCheckUpdate: (() -> Unit)? = null,
     checking: Boolean = false,
@@ -120,6 +129,16 @@ fun AboutDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
                         )
+                    }
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    TextButton(onClick = onTerms) {
+                        Icon(PubPabIcons.Terms, null, Modifier.padding(end = 6.dp).size(16.dp))
+                        Text(stringResource(R.string.about_terms))
+                    }
+                    TextButton(onClick = onPrivacy) {
+                        Icon(Icons.Outlined.Lock, null, Modifier.padding(end = 6.dp).size(16.dp))
+                        Text(stringResource(R.string.about_privacy))
                     }
                 }
                 Text(

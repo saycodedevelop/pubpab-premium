@@ -1,5 +1,6 @@
 package online.olilo.pubpab.update
 
+import android.app.Activity
 import android.app.Application
 import android.content.Intent
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -7,15 +8,16 @@ import kotlinx.coroutines.flow.StateFlow
 import online.olilo.pubpab.UiText
 
 /**
- * แอปที่ลงจาก store (F-Droid ฯลฯ) — store อัปเดตให้เอง แอปไม่โหลดหรือติดตั้งอะไรเอง
- * (API เดียวกับ Updater ของ flavor "github" แต่ไม่ทำอะไร และไม่มีสิทธิ์ REQUEST_INSTALL_PACKAGES)
+ * แอปที่ลงจาก F-Droid — แอป F-Droid อัปเดตให้เอง แอปไม่โหลด ติดตั้ง หรือถามหาเวอร์ชันใหม่จากที่ไหนเลย
+ * (API เดียวกับ Updater ของ flavor "github" แต่ไม่ทำอะไร ไม่มีสิทธิ์ REQUEST_INSTALL_PACKAGES และไม่มีไลบรารีของ Google)
  */
 @Suppress("UNUSED_PARAMETER", "unused")
 class Updater(app: Application) {
     val supported = false
     val state: StateFlow<UpdateState> = MutableStateFlow(UpdateState())
-    var launcher: ((Intent) -> Unit)? = null
 
+    fun attach(activity: Activity) = Unit
+    fun detach() = Unit
     fun checkInBackground() = Unit
     fun checkNow() = Unit
     fun show() = Unit

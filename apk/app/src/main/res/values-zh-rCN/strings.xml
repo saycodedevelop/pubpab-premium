@@ -107,6 +107,16 @@
     <string name="about_contact">联系我们</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_email_copied">未找到邮件应用 — 已复制邮箱地址</string>
+    <string name="about_privacy">隐私政策</string>
+    <string name="about_terms">使用条款</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">开始之前</string>
+    <string name="terms_desc">房间里的所有人都能看到你的名字，以及你发送的消息和文件。</string>
+    <string name="terms_rules">请互相尊重。不要发送垃圾信息或诈骗、骚扰或仇恨言论、色情内容、任何伤害儿童的内容、暴力或威胁，以及任何违法内容。</string>
+    <string name="terms_accept">选择“同意”即表示你接受使用条款和隐私政策。</string>
+    <string name="terms_agree">同意</string>
+    <string name="terms_cancel">以后再说</string>
 
     <string name="update_available">PubPab %1$s 已推出</string>
     <string name="update_whats_new">查看新功能</string>
@@ -141,4 +151,30 @@
     <string name="notify_reply">回复</string>
     <string name="notify_updated_title">PubPab 已更新到 %1$s</string>
     <string name="notify_updated_text">点按打开应用</string>
+
+    <string name="message_actions">消息选项</string>
+    <string name="message_copy">复制</string>
+    <string name="notice_copied">已复制</string>
+    <string name="report">举报</string>
+    <string name="report_title">举报消息</string>
+    <string name="report_desc">PubPab 团队会收到这条消息、发送者的名字和你的举报理由，并保存 30 天以供审核。</string>
+    <string name="report_reason_spam">垃圾信息或诈骗</string>
+    <string name="report_reason_abuse">骚扰或仇恨言论</string>
+    <string name="report_reason_sexual">色情内容</string>
+    <string name="report_reason_child">伤害儿童</string>
+    <string name="report_reason_violence">暴力或威胁</string>
+    <string name="report_reason_illegal">违法内容</string>
+    <string name="report_reason_other">其他</string>
+    <string name="report_also_block">同时屏蔽 %1$s</string>
+    <string name="report_send">发送举报</string>
+    <string name="notice_report_sent">举报已发送，感谢你帮忙维护房间安全。</string>
+    <string name="notice_report_failed">无法举报：这条消息已不在房间中。</string>
+    <string name="block_menu">屏蔽 %1$s</string>
+    <string name="block_title">要屏蔽 %1$s 吗？</string>
+    <string name="block_desc">你将看不到此人的消息和文件，也不会收到此人的通知。仅对这台设备有效。可以在设置中取消屏蔽。</string>
+    <string name="block_confirm">屏蔽</string>
+    <string name="notice_blocked">已屏蔽 %1$s</string>
+    <string name="unblock">取消屏蔽</string>
+    <string name="settings_blocked">已屏蔽的人</string>
+    <string name="peer_blocked">已屏蔽</string>
 </resources>

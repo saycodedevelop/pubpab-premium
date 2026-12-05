@@ -121,6 +121,16 @@
     <string name="about_contact">Contáctanos</string>
     <string name="about_version">Versión %1$s</string>
     <string name="about_email_copied">No hay app de correo — se copió la dirección de correo</string>
+    <string name="about_privacy">Política de privacidad</string>
+    <string name="about_terms">Términos de uso</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">Antes de empezar</string>
+    <string name="terms_desc">Todos en la sala ven tu nombre y los mensajes y archivos que envías.</string>
+    <string name="terms_rules">Sé respetuoso. No envíes spam ni estafas, acoso ni odio, contenido sexual, nada que dañe a menores, violencia ni amenazas, ni nada ilegal.</string>
+    <string name="terms_accept">Al elegir Aceptar, aceptas los términos de uso y la política de privacidad.</string>
+    <string name="terms_agree">Aceptar</string>
+    <string name="terms_cancel">Ahora no</string>
 
     <string name="update_available">PubPab %1$s ya está disponible</string>
     <string name="update_whats_new">Ver novedades</string>
@@ -155,4 +165,30 @@
     <string name="notify_reply">Responder</string>
     <string name="notify_updated_title">PubPab se actualizó a la versión %1$s</string>
     <string name="notify_updated_text">Toca para abrir la app</string>
+
+    <string name="message_actions">Opciones del mensaje</string>
+    <string name="message_copy">Copiar</string>
+    <string name="notice_copied">Copiado</string>
+    <string name="report">Denunciar</string>
+    <string name="report_title">Denunciar mensaje</string>
+    <string name="report_desc">El equipo de PubPab recibe este mensaje, el nombre de quien lo envió y tu motivo, y los guarda 30 días para revisarlos.</string>
+    <string name="report_reason_spam">Spam o estafa</string>
+    <string name="report_reason_abuse">Acoso u odio</string>
+    <string name="report_reason_sexual">Contenido sexual</string>
+    <string name="report_reason_child">Daño a un menor</string>
+    <string name="report_reason_violence">Violencia o amenazas</string>
+    <string name="report_reason_illegal">Contenido ilegal</string>
+    <string name="report_reason_other">Otro motivo</string>
+    <string name="report_also_block">Bloquear también a %1$s</string>
+    <string name="report_send">Enviar denuncia</string>
+    <string name="notice_report_sent">Denuncia enviada. Gracias por ayudar a mantener la sala segura.</string>
+    <string name="notice_report_failed">No se pudo denunciar: este mensaje ya no está en la sala.</string>
+    <string name="block_menu">Bloquear a %1$s</string>
+    <string name="block_title">¿Bloquear a %1$s?</string>
+    <string name="block_desc">No verás mensajes ni archivos de esta persona, ni recibirás notificaciones suyas. Solo se aplica en este dispositivo. Puedes desbloquearla en Ajustes.</string>
+    <string name="block_confirm">Bloquear</string>
+    <string name="notice_blocked">Has bloqueado a %1$s</string>
+    <string name="unblock">Desbloquear</string>
+    <string name="settings_blocked">Personas bloqueadas</string>
+    <string name="peer_blocked">Bloqueado</string>
 </resources>

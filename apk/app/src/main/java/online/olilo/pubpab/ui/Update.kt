@@ -43,7 +43,7 @@ import online.olilo.pubpab.update.UpdatePhase
 import online.olilo.pubpab.update.UpdateState
 import java.text.Bidi
 
-/** สิ่งที่หน้าจอสั่งเรื่องอัปเดตได้ — ไม่มี (null) ในแอปที่ลงจาก store */
+/** สิ่งที่หน้าจอสั่งเรื่องอัปเดตได้ — ไม่มี (null) ในแอปจาก F-Droid */
 interface UpdateActions {
     fun checkUpdate()
     fun installUpdate()

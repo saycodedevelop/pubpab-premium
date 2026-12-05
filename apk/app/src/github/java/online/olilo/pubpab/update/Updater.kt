@@ -1,5 +1,6 @@
 package online.olilo.pubpab.update
 
+import android.app.Activity
 import android.app.Application
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -36,7 +37,7 @@ import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
 /**
- * อัปเดตตัวเองจาก GitHub release (เฉพาะแอปที่โหลดจาก GitHub — flavor "store" สำหรับ F-Droid/store อื่นไม่มีโค้ดนี้)
+ * อัปเดตตัวเองจาก GitHub release (เฉพาะแอปที่โหลดจาก GitHub — แอปจาก Google Play / F-Droid ให้ store อัปเดตให้ ไม่มีโค้ดนี้)
  *
  * 1. อ่าน latest.json ของ release ล่าสุด → versionCode ใหม่กว่าที่ใช้อยู่ = มีอัปเดต
  * 2. โหลด APK ลง cache แล้วตรวจ SHA-256 ตาม latest.json + ชื่อแพ็กเกจ/versionCode ในไฟล์
@@ -54,12 +55,19 @@ class Updater(private val app: Application) {
     /** หน้ายืนยันการติดตั้งของระบบที่รอเปิด (แอปอยู่เบื้องหลังตอนระบบส่งมา) */
     private var pendingConfirm: Intent? = null
 
-    /** หน้าจอที่เปิดหน้ายืนยันของระบบได้ — MainActivity ตั้งตอน onStart, ล้างตอน onStop */
-    var launcher: ((Intent) -> Unit)? = null
-        set(value) {
-            field = value
-            if (value != null) pendingConfirm?.let { pendingConfirm = null; value(it) }
-        }
+    /** หน้าจอที่เปิดหน้ายืนยันของระบบได้ — มีระหว่าง [attach] ถึง [detach] */
+    private var launcher: ((Intent) -> Unit)? = null
+
+    /** MainActivity เรียกตอน onStart — เปิดหน้ายืนยันการติดตั้งที่ค้างไว้ตอนแอปอยู่เบื้องหลัง */
+    fun attach(activity: Activity) {
+        launcher = { activity.startActivity(it) }
+        pendingConfirm?.let { pendingConfirm = null; activity.startActivity(it) }
+    }
+
+    /** MainActivity เรียกตอน onStop */
+    fun detach() {
+        launcher = null
+    }
 
     /** ตอนเปิด/กลับเข้าแอป — ไม่เกินทุก 6 ชั่วโมง, error เงียบ (เน็ตหลุด, release ยังไม่มี latest.json) */
     fun checkInBackground() {

@@ -1,0 +1,17 @@
+PubPab is the quickest way to get a photo, a document or a few lines of text from one device to another.
+
+Open PubPab on your phone and your computer. Devices on the same network land in the same room by themselves. Type a message or send a file, and everyone in the room gets it.
+
+• One chat for all your devices: Android, Windows, Mac, Linux and any web browser at pubpab.olilo.online
+• Send any kind of file. Between PubPab apps on the same Wi-Fi, files go straight from device to device at full Wi-Fi speed
+• Not on the same network? Make a room code and join from anywhere
+• Runs in the background: get a notification when someone sends a message or a file, and reply right from the notification. You can turn this off in Settings
+• Share to PubPab from any app
+• No account, no sign-up, no ads
+• 15 languages
+
+Privacy
+PubPab never asks for your name, phone number or email. You get a random name, and you can change it. Files don't go through our server: they go straight between devices. The server keeps only the last 50 messages of a room, and deletes them 10 minutes after everyone has left.
+Privacy policy: https://pubpab.olilo.online/privacy
+
+The PubPab apps are open source (MIT license): https://github.com/saycodedevelop/pubpab-premium

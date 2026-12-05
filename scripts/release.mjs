@@ -2,14 +2,16 @@
 /**
  * ออก release ของแอป PubPab ทุกระบบ (ใช้ Node 20+ ไม่ต้องติดตั้งอะไรเพิ่ม)
  *
- *   node scripts/release.mjs check               เลขเวอร์ชันตรงกันทุกที่ + CHANGELOG.md มีหัวข้อของเวอร์ชันนี้ (CI รันทุก PR)
+ *   node scripts/release.mjs check               เลขเวอร์ชันตรงกันทุกที่ + CHANGELOG.md มีหัวข้อของเวอร์ชันนี้ + ข้อมูลหน้าร้านครบ (CI รันทุก PR)
+ *   node scripts/release.mjs store-notes         เขียน "มีอะไรใหม่" ของ Google Play / F-Droid จาก CHANGELOG.md (fastlane/…/changelogs/)
  *   node scripts/release.mjs download <dir>      โหลดไฟล์ที่ CI build จาก commit บน main (--sha <commit> เลือก commit เอง)
  *   node scripts/release.mjs apk <dir>           build + เซ็น APK (flavor github) ด้วยกุญแจใน .signing/
  *   node scripts/release.mjs prepare <dir>       เซ็นไฟล์อัปเดต, เขียน latest.json, SHA256SUMS.txt, RELEASE_NOTES.md
  *   node scripts/release.mjs publish <dir> --target <commit> [--title "..."]   สร้าง GitHub release (gh)
+ *   node scripts/release.mjs play <dir>          build + เซ็น .aab (flavor play) สำหรับอัปโหลดขึ้น Google Play เอง (ไม่อยู่ใน GitHub release)
  *
  * กุญแจทั้งหมดอยู่ใน .signing/ บนเครื่องผู้ออก release เท่านั้น (ไม่อยู่ใน repo และไม่อยู่ใน GitHub)
- * - pubpab-release.p12 + password.txt                  เซ็น APK
+ * - pubpab-release.p12 + password.txt                  เซ็น APK และ .aab (บน Google Play กุญแจนี้เป็น "upload key" — Google เซ็นแอปด้วยกุญแจของ Play เอง)
  * - tauri-updater.key + tauri-updater-password.txt     เซ็นไฟล์อัปเดตของแอปคอม (กุญแจสาธารณะอยู่ใน tauri.conf.json)
  */
 import { spawnSync } from "node:child_process";
@@ -21,6 +23,12 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SIGNING = join(ROOT, ".signing");
 const REPO = "saycodedevelop/pubpab-premium";
+/** ข้อมูลหน้าร้าน (Google Play / F-Droid อ่านโครงแบบ fastlane) */
+const STORE_DIR = "fastlane/metadata/android";
+/** ภาษาที่ "มีอะไรใหม่" ต้องมี — ตรงกับสองภาษาใน CHANGELOG.md (ภาษาอื่นหน้าร้านใช้ภาษาอังกฤษแทน) */
+const STORE_NOTE_LOCALES = { "en-US": "en", th: "th" };
+/** ขีดจำกัดของ Google Play (นับเป็นตัวอักษร) */
+export const STORE_LIMITS = { title: 30, short_description: 80, full_description: 4000, notes: 500 };
 const APK_CERT_SHA256 = "0c87e52fead1f1b3494b17f95730d92c2e27b932f90146a1763ec38c9c6f03ef";
 /** workflow ที่ build ไฟล์ release → ชื่อ artifact */
 const CI_ARTIFACTS = {
@@ -32,10 +40,12 @@ const CI_ARTIFACTS = {
 // ---------- เวอร์ชัน + CHANGELOG ----------
 
 export function appVersions(root = ROOT) {
-  const gradle = readFileSync(join(root, "apk/gradle.properties"), "utf8").match(/^appVersion=(.+)$/m)?.[1]?.trim();
+  const props = readFileSync(join(root, "apk/gradle.properties"), "utf8");
+  const gradle = props.match(/^appVersion=(.+)$/m)?.[1]?.trim();
+  const code = props.match(/^appVersionCode=(\d+)\s*$/m)?.[1];
   const cargo = readFileSync(join(root, "desktop/Cargo.toml"), "utf8")
     .match(/\[workspace\.package\][^[]*?^version\s*=\s*"([^"]+)"/ms)?.[1];
-  return { android: gradle, desktop: cargo };
+  return { android: gradle, androidCode: code ? Number(code) : undefined, desktop: cargo };
 }
 
 /** versionCode ของ Android = major·1,000,000 + minor·1,000 + patch (เหมือน apk/app/build.gradle.kts) */
@@ -73,13 +83,123 @@ export function parseChangelog(text) {
 
 const newer = (a, b) => versionCode(a) > versionCode(b);
 
+// ---------- หน้าร้าน (Google Play / F-Droid) ----------
+
+/** ป้ายแพลตฟอร์มหน้าข้อใน CHANGELOG เช่น "**Windows / Mac / Linux:**", "**แอปคอม**" */
+const PLATFORM_LABEL = /\b(Android|Windows|Mac|macOS|Linux|iOS)\b|แอปคอม|Desktop apps?/i;
+
+const charCount = (text) => [...text].length;
+
+/**
+ * "มีอะไรใหม่" ของแอป Android บนหน้าร้าน จาก CHANGELOG ภาษาหนึ่ง: ข้อความธรรมดา ไม่เกิน 500 ตัวอักษร
+ * - ข้อที่ขึ้นต้นด้วยแพลตฟอร์มอื่น (Windows, Mac, Linux, แอปคอม) ตัดทิ้งทั้งข้อและข้อย่อย, ป้าย "Android:" ตัดออก
+ * - ยาวเกิน → เหลือแต่ข้อหลัก, ยังเกินอีก → throw (ต้องย่อ CHANGELOG เอง)
+ */
+export function storeNotes(markdown) {
+  const items = [];
+  let skipBelow = null;
+  for (const line of markdown.split(/\r?\n/)) {
+    const bullet = /^(\s*)[-*]\s+(.*)$/.exec(line);
+    if (!bullet) continue;
+    const depth = Math.floor(bullet[1].length / 2);
+    if (skipBelow !== null && depth > skipBelow) continue;
+    skipBelow = null;
+    let text = bullet[2];
+    const label = /^\*\*([^*]+?):?\*\*:?\s*/.exec(text);
+    if (label && PLATFORM_LABEL.test(label[1])) {
+      if (!/\bAndroid\b/i.test(label[1])) {
+        skipBelow = depth;
+        continue;
+      }
+      // "**Android:** supports …" → "Supports …"
+      text = text.slice(label[0].length).replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+    }
+    text = text
+      .replace(/\*\*(.+?)\*\*/g, "$1")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .trim();
+    if (text) items.push({ depth, text });
+  }
+  const render = (list) => list.map((i) => (i.depth === 0 ? `• ${i.text}` : `  ◦ ${i.text}`)).join("\n");
+  let notes = render(items);
+  if (charCount(notes) > STORE_LIMITS.notes) notes = render(items.filter((i) => i.depth === 0));
+  if (charCount(notes) > STORE_LIMITS.notes)
+    throw new Error(`ยาว ${charCount(notes)} ตัวอักษร (หน้าร้านรับไม่เกิน ${STORE_LIMITS.notes} แม้ตัดข้อย่อยแล้ว) — ย่อข้อหลักให้สั้นลง`);
+  return notes;
+}
+
+const storeNotesPath = (root, locale, code) => join(root, STORE_DIR, locale, "changelogs", `${code}.txt`);
+
+/** ขนาดภาพ PNG จาก header (ไม่ต้องใช้ไลบรารี) — null = ไม่ใช่ PNG */
+export function pngSize(buf) {
+  if (buf.length < 24 || buf.toString("latin1", 1, 4) !== "PNG") return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+/** ปัญหาของข้อมูลหน้าร้าน: ข้อความทุกภาษาไม่เกินขีดจำกัด, ภาพที่ Google Play บังคับ, "มีอะไรใหม่" ของเวอร์ชันนี้ */
+export function checkStore(root, entry) {
+  const problems = [];
+  const base = join(root, STORE_DIR);
+  if (!existsSync(base)) return [`ไม่มีโฟลเดอร์ ${STORE_DIR}`];
+  const locales = readdirSync(base).filter((n) => statSync(join(base, n)).isDirectory());
+  for (const locale of Object.keys(STORE_NOTE_LOCALES)) {
+    if (!locales.includes(locale)) problems.push(`${STORE_DIR}: ไม่มีภาษา ${locale}`);
+  }
+  for (const locale of locales) {
+    for (const field of ["title", "short_description", "full_description"]) {
+      const path = join(base, locale, `${field}.txt`);
+      if (!existsSync(path)) {
+        problems.push(`${STORE_DIR}/${locale}/${field}.txt ไม่มี`);
+        continue;
+      }
+      const text = readFileSync(path, "utf8").trim();
+      if (!text) problems.push(`${STORE_DIR}/${locale}/${field}.txt ว่าง`);
+      if (charCount(text) > STORE_LIMITS[field])
+        problems.push(`${STORE_DIR}/${locale}/${field}.txt ยาว ${charCount(text)} ตัวอักษร (ไม่เกิน ${STORE_LIMITS[field]})`);
+    }
+  }
+  // ภาพที่ Google Play บังคับ (ภาษาอื่นที่ไม่มีภาพ หน้าร้านใช้ภาพของ en-US)
+  const images = join(base, "en-US", "images");
+  for (const [name, size] of [["icon.png", "512x512"], ["featureGraphic.png", "1024x500"]]) {
+    const path = join(images, name);
+    const got = existsSync(path) ? pngSize(readFileSync(path)) : null;
+    if (!got) problems.push(`${STORE_DIR}/en-US/images/${name} ไม่มี (PNG ${size})`);
+    else if (`${got.width}x${got.height}` !== size)
+      problems.push(`${STORE_DIR}/en-US/images/${name} เป็น ${got.width}x${got.height} (ต้องเป็น ${size})`);
+  }
+  const shots = join(images, "phoneScreenshots");
+  const count = existsSync(shots) ? readdirSync(shots).filter((n) => n.endsWith(".png")).length : 0;
+  if (count < 2) problems.push(`${STORE_DIR}/en-US/images/phoneScreenshots ต้องมีภาพหน้าจออย่างน้อย 2 ภาพ (มี ${count})`);
+
+  if (entry) {
+    const code = versionCode(entry.version);
+    for (const [locale, lang] of Object.entries(STORE_NOTE_LOCALES)) {
+      let want;
+      try {
+        want = storeNotes(entry[lang]);
+      } catch (e) {
+        problems.push(`CHANGELOG.md ${entry.version} (${lang}) สำหรับหน้าร้าน: ${e.message}`);
+        continue;
+      }
+      const path = storeNotesPath(root, locale, code);
+      const have = existsSync(path) ? readFileSync(path, "utf8").trim() : null;
+      if (have !== want)
+        problems.push(`${STORE_DIR}/${locale}/changelogs/${code}.txt ${have === null ? "ไม่มี" : "ไม่ตรงกับ CHANGELOG.md"} — รัน node scripts/release.mjs store-notes`);
+    }
+  }
+  return problems;
+}
+
 /** ปัญหาของเวอร์ชัน/CHANGELOG (ว่าง = ผ่าน) */
 export function checkRelease(root = ROOT) {
   const problems = [];
-  const { android, desktop } = appVersions(root);
+  const { android, androidCode, desktop } = appVersions(root);
   if (!android || !desktop) problems.push("หาเลขเวอร์ชันไม่เจอใน apk/gradle.properties หรือ desktop/Cargo.toml");
   else if (android !== desktop) problems.push(`เลขเวอร์ชันไม่ตรงกัน: Android ${android}, แอปคอม ${desktop}`);
   if (android && !/^\d+\.\d+\.\d+$/.test(android)) problems.push(`เลขเวอร์ชัน "${android}" ต้องเป็นแบบ 1.2.3`);
+  else if (android && androidCode !== versionCode(android))
+    problems.push(`apk/gradle.properties: appVersionCode ต้องเป็น ${versionCode(android)} ให้ตรงกับ appVersion=${android}`);
   let entries = [];
   try {
     entries = parseChangelog(readFileSync(join(root, "CHANGELOG.md"), "utf8"));
@@ -96,6 +216,8 @@ export function checkRelease(root = ROOT) {
     const next = entries[i + 1];
     if (next && !newer(e.version, next.version)) problems.push(`CHANGELOG.md: ${e.version} ต้องใหม่กว่า ${next.version} ที่อยู่ข้างล่าง`);
   }
+  const current = entries[0]?.version === android && entries[0].th && entries[0].en ? entries[0] : null;
+  problems.push(...checkStore(root, current));
   return problems;
 }
 
@@ -229,6 +351,7 @@ function cmdCheck() {
   if (problems.length) fail(`พบปัญหา:\n  - ${problems.join("\n  - ")}`);
   const { android } = appVersions();
   console.log(`✓ เวอร์ชัน ${android} (versionCode ${versionCode(android)}) ตรงกันทุกที่ และมีใน CHANGELOG.md ทั้งไทยและอังกฤษ`);
+  console.log(`✓ ข้อมูลหน้าร้านใน ${STORE_DIR} ครบ และ "มีอะไรใหม่" ตรงกับ CHANGELOG.md`);
 }
 
 function cmdDownload(dir, sha) {
@@ -264,21 +387,10 @@ function cmdDownload(dir, sha) {
 
 function cmdApk(dir) {
   const version = currentVersion();
-  const env = {
-    ...process.env,
-    PUBPAB_KEYSTORE_PATH: join(SIGNING, "pubpab-release.p12"),
-    PUBPAB_KEYSTORE_PASSWORD: readFileSync(join(SIGNING, "password.txt"), "utf8").trim(),
-    PUBPAB_KEY_ALIAS: "pubpab",
-  };
-  env.PUBPAB_KEY_PASSWORD = env.PUBPAB_KEYSTORE_PASSWORD;
-  if (!env.JAVA_HOME) fail("ตั้ง JAVA_HOME ก่อน (JDK 17+)");
+  const env = androidEnv();
   const apkDir = join(ROOT, "apk");
   const win = process.platform === "win32";
-  const gradlew = join(apkDir, win ? "gradlew.bat" : "gradlew");
-  run(win ? "cmd.exe" : gradlew, [...(win ? ["/c", gradlew] : []), ":app:clean", ":app:assembleGithubRelease", "--console=plain", "-q"], {
-    env,
-    cwd: apkDir,
-  });
+  gradle(env, [":app:clean", ":app:assembleGithubRelease"]);
   const built = join(apkDir, "app/build/outputs/apk/github/release/app-github-release.apk");
   if (!existsSync(built)) fail("ไม่พบ APK ที่เซ็นแล้ว — PUBPAB_KEYSTORE_PATH ถูกไหม");
   // ตรวจใบรับรองกับ apksigner ของ Android SDK
@@ -291,6 +403,62 @@ function cmdApk(dir) {
   mkdirSync(dir, { recursive: true });
   copyFileSync(built, join(dir, releaseFiles(version).apk));
   console.log(`✓ ${releaseFiles(version).apk} เซ็นด้วยใบรับรอง ${APK_CERT_SHA256.slice(0, 16)}…`);
+}
+
+function cmdStoreNotes() {
+  const { android } = appVersions();
+  const entry = changelogEntry(android);
+  if (!entry) fail(`CHANGELOG.md ยังไม่มีหัวข้อ ${android}`);
+  const code = versionCode(android);
+  for (const [locale, lang] of Object.entries(STORE_NOTE_LOCALES)) {
+    let notes;
+    try {
+      notes = storeNotes(entry[lang]);
+    } catch (e) {
+      fail(`CHANGELOG.md ${android} (${lang}): ${e.message}`);
+    }
+    const path = storeNotesPath(ROOT, locale, code);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, notes + "\n");
+    console.log(`✓ ${STORE_DIR}/${locale}/changelogs/${code}.txt (${charCount(notes)}/${STORE_LIMITS.notes} ตัวอักษร)`);
+  }
+}
+
+function androidEnv() {
+  const env = {
+    ...process.env,
+    PUBPAB_KEYSTORE_PATH: join(SIGNING, "pubpab-release.p12"),
+    PUBPAB_KEYSTORE_PASSWORD: readFileSync(join(SIGNING, "password.txt"), "utf8").trim(),
+    PUBPAB_KEY_ALIAS: "pubpab",
+  };
+  env.PUBPAB_KEY_PASSWORD = env.PUBPAB_KEYSTORE_PASSWORD;
+  if (!env.JAVA_HOME) fail("ตั้ง JAVA_HOME ก่อน (JDK 17+)");
+  return env;
+}
+
+function gradle(env, tasks) {
+  const apkDir = join(ROOT, "apk");
+  const win = process.platform === "win32";
+  const gradlew = join(apkDir, win ? "gradlew.bat" : "gradlew");
+  run(win ? "cmd.exe" : gradlew, [...(win ? ["/c", gradlew] : []), ...tasks, "--console=plain", "-q"], { env, cwd: apkDir });
+}
+
+/** .aab สำหรับ Google Play — เซ็นด้วยกุญแจเดียวกับ APK (เป็น upload key ของ Play) */
+function cmdPlay(dir) {
+  const version = currentVersion();
+  const env = androidEnv();
+  gradle(env, [":app:clean", ":app:bundlePlayRelease"]);
+  const built = join(ROOT, "apk/app/build/outputs/bundle/playRelease/app-play-release.aab");
+  if (!existsSync(built)) fail("ไม่พบ .aab — PUBPAB_KEYSTORE_PATH ถูกไหม");
+  // .aab เซ็นแบบ jar — ตรวจใบรับรองด้วย keytool ของ JDK
+  const keytool = join(env.JAVA_HOME, "bin", process.platform === "win32" ? "keytool.exe" : "keytool");
+  const certs = run(keytool, ["-printcert", "-jarfile", built], { quiet: true });
+  const fingerprint = APK_CERT_SHA256.toUpperCase().match(/../g).join(":");
+  if (!certs.includes(fingerprint)) fail(".aab ไม่ได้เซ็นด้วยกุญแจของ PubPab");
+  const out = join(dir, `PubPab-${version}-play.aab`);
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(built, out);
+  console.log(`✓ ${basename(out)} (versionCode ${versionCode(version)}) เซ็นด้วยใบรับรอง ${APK_CERT_SHA256.slice(0, 16)}… — อัปโหลดที่ Play Console`);
 }
 
 function cmdPrepare(dir) {
@@ -368,6 +536,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       break;
     case "apk":
       cmdApk(needDir());
+      break;
+    case "play":
+      cmdPlay(needDir());
+      break;
+    case "store-notes":
+      cmdStoreNotes();
       break;
     case "prepare":
       cmdPrepare(needDir());

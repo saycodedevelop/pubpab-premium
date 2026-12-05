@@ -8,7 +8,10 @@ import {
   buildLatestJson,
   checkRelease,
   parseChangelog,
+  pngSize,
   releaseFiles,
+  STORE_LIMITS,
+  storeNotes,
   updaterTargets,
   verifyUpdaterSignature,
   versionCode,
@@ -85,4 +88,43 @@ test("ตรวจลายเซ็นไฟล์อัปเดตกับ�
   const lines = Buffer.from(VECTOR_SIG, "base64").toString().split("\n");
   lines[2] = lines[2].replace("vector.txt", "other.txt");
   assert.equal(verifyUpdaterSignature(Buffer.from(VECTOR), Buffer.from(lines.join("\n")).toString("base64"), pubkey), false);
+});
+
+test("มีอะไรใหม่บนหน้าร้าน: เฉพาะเรื่องของ Android เป็นข้อความธรรมดา", () => {
+  const md = [
+    "- **ใหม่** ข้อของทุกเครื่อง [ลิงก์](https://example.com) และ `โค้ด`",
+    "  - **Android:** ข้อย่อยของ Android",
+    "  - **Windows / Mac / Linux:** ข้อย่อยของคอม",
+    "    - ลึกลงไปของคอม",
+    "- **Android:** ข้อหลักของ Android",
+    "- **Android:** supports Android 16",
+    "- **Linux:** ข้อของ Linux",
+    "  - ข้อย่อยใต้ Linux",
+    "- **แอปคอม** ข้อของแอปคอม",
+    "- ข้อสุดท้าย",
+  ].join("\n");
+  assert.equal(
+    storeNotes(md),
+    ["• ใหม่ ข้อของทุกเครื่อง ลิงก์ และ โค้ด", "  ◦ ข้อย่อยของ Android", "• ข้อหลักของ Android", "• Supports Android 16", "• ข้อสุดท้าย"].join("\n"),
+  );
+});
+
+test("มีอะไรใหม่ยาวเกิน: ตัดข้อย่อยก่อน ยังเกินอีกต้องย่อ CHANGELOG เอง", () => {
+  const long = "ก".repeat(200);
+  const md = [`- ${long}`, `  - ${long}`, `- ${long}`].join("\n");
+  assert.equal(storeNotes(md), `• ${long}\n• ${long}`);
+  assert.throws(() => storeNotes([`- ${long}`, `- ${long}`, `- ${long}`].join("\n")), /ย่อข้อหลัก/);
+  assert.equal(STORE_LIMITS.notes, 500);
+});
+
+test("CHANGELOG ทุกเวอร์ชันย่อเป็นมีอะไรใหม่ของหน้าร้านได้ (ไม่เกิน 500 ตัวอักษร)", () => {
+  for (const e of parseChangelog(readFileSync(join(ROOT, "CHANGELOG.md"), "utf8"))) {
+    for (const lang of ["th", "en"]) assert.ok([...storeNotes(e[lang])].length <= 500, `${e.version} ${lang}`);
+  }
+});
+
+test("อ่านขนาดภาพ PNG จาก header", () => {
+  const icon = readFileSync(join(ROOT, "fastlane/metadata/android/en-US/images/icon.png"));
+  assert.deepEqual(pngSize(icon), { width: 512, height: 512 });
+  assert.equal(pngSize(Buffer.from("not a png at all, really not")), null);
 });

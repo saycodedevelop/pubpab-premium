@@ -8,6 +8,26 @@ release notes บน GitHub, `latest.json` (หน้าต่าง "มีอ�
 Every version needs both a `### ไทย` and an `### English` section: `scripts/release.mjs` turns them into the GitHub
 release notes and `latest.json` (the "What's new" window the apps show when they find an update).
 
+## 0.6.0 — 2026-12-05
+
+### ไทย
+
+- **ข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว** ก่อนส่งข้อความหรือไฟล์ครั้งแรก จะขอให้กดยอมรับข้อกำหนดการใช้งานก่อน นโยบายบอกว่า PubPab ใช้ข้อมูลอะไรบ้าง (แทบไม่เก็บอะไรเลย) อ่านทั้งสองหน้าได้จาก "เกี่ยวกับ PubPab"
+- **รายงานและบล็อก** ข้อความของคนอื่นมีเมนูให้รายงานให้ทีมงาน PubPab ตรวจ หรือบล็อกคนนั้น แล้วจะไม่เห็นข้อความและไม่มีแจ้งเตือนจากเขาอีก
+  - **Android:** กดค้างที่ข้อความ เลิกบล็อกได้ในหน้าตั้งค่า
+  - **Windows / Mac / Linux:** กดปุ่ม ⋯ ข้างข้อความ เลิกบล็อกได้ในรายชื่อคนในห้อง
+- **Android:** รองรับ Android 16 และเตรียมพร้อมสำหรับ Google Play กับ F-Droid
+  - แอปที่ลงจาก Google Play อัปเดตผ่าน Play ส่วนแอปจาก F-Droid ให้แอป F-Droid อัปเดตให้ แอปจาก GitHub อัปเดตตัวเองเหมือนเดิม
+
+### English
+
+- **Terms of use and privacy policy** — before you send your first message or file, PubPab asks you to accept the terms of use. The privacy policy explains what PubPab does with your data (it keeps almost nothing). Read both from "About PubPab"
+- **Report and block** — messages from others have a menu to report them to the PubPab team, or to block that person so you no longer see their messages or get notifications from them
+  - **Android:** long-press a message. Unblock people in Settings
+  - **Windows / Mac / Linux:** use the ⋯ button next to a message. Unblock people in the list of people in the room
+- **Android:** supports Android 16 and is ready for Google Play and F-Droid
+  - The app from Google Play updates through Play, and the app from F-Droid is updated by the F-Droid app. The app from GitHub keeps updating itself as before
+
 ## 0.5.0 — 2026-12-04
 
 ### ไทย

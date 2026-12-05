@@ -31,6 +31,7 @@ import online.olilo.pubpab.protocol.FileMessage
 import online.olilo.pubpab.protocol.LanUrl
 import online.olilo.pubpab.protocol.Peer
 import online.olilo.pubpab.protocol.Protocol
+import online.olilo.pubpab.protocol.ReportReason
 import online.olilo.pubpab.protocol.RoomInfo
 import online.olilo.pubpab.protocol.ServerMsg
 
@@ -47,7 +48,11 @@ data class ChatState(
     val config: ClientConfig = ClientConfig.DEFAULT,
     /** เข้าห้องไม่ได้ (ห้องเต็ม / เดารหัสถี่เกิน) — หยุดต่อใหม่จนผู้ใช้เลือก */
     val fatal: UiText? = null,
-)
+    /** คนที่บล็อกไว้ (เครื่องนี้เท่านั้น) — ซ่อนข้อความและไม่เด้งแจ้งเตือน */
+    val blocked: List<BlockedPeer> = emptyList(),
+) {
+    val blockedIds: Set<String> get() = blocked.mapTo(HashSet()) { it.id }
+}
 
 enum class TransferStatus { Connecting, Transferring, Done, Failed, Canceled }
 
@@ -78,7 +83,7 @@ interface ChatAlerts {
  * สมองของแอป: ห้องแชท + ไฟล์ที่แชร์ + ไฟล์ที่กำลังรับ
  * อยู่ใน Application (หมุนจอ/สลับแอปไม่หาย) — ทุกอย่างวิ่งบน main thread ยกเว้นงานไฟล์
  */
-class ChatController(private val app: Application, prefs: AppPrefs = AppPrefs(app)) {
+class ChatController(private val app: Application, private val prefs: AppPrefs = AppPrefs(app)) {
     private val scope = MainScope()
     val identity = Identity(app)
     private val alertFilter = AlertFilter(prefs.lastAlertTs) { prefs.lastAlertTs = it }
@@ -102,7 +107,7 @@ class ChatController(private val app: Application, prefs: AppPrefs = AppPrefs(ap
     private val server = LanServer()
     private val fetcher = LanFetcher(http)
 
-    private val _state = MutableStateFlow(ChatState(roomCode = identity.roomCode))
+    private val _state = MutableStateFlow(ChatState(roomCode = identity.roomCode, blocked = prefs.blocked))
     val state: StateFlow<ChatState> = _state.asStateFlow()
 
     private val _incoming = MutableStateFlow<Map<String, Incoming>>(emptyMap())
@@ -182,7 +187,7 @@ class ChatController(private val app: Application, prefs: AppPrefs = AppPrefs(ap
 
     fun joinRoom(code: String?) {
         identity.roomCode = code
-        _state.update { ChatState(roomCode = code, connection = Connection.Connecting, config = it.config) }
+        _state.update { ChatState(roomCode = code, connection = Connection.Connecting, config = it.config, blocked = it.blocked) }
         running = true
         socket.start(code)
     }
@@ -202,6 +207,30 @@ class ChatController(private val app: Application, prefs: AppPrefs = AppPrefs(ap
         val name = raw.trim().take(_state.value.config.maxNameLength).ifEmpty { Identity.randomName(identity.locale) }
         identity.name = name
         socket.send(Protocol.rename(name))
+    }
+
+    /**
+     * รายงานข้อความให้ทีมงานตรวจ — server ตอบ reported กลับมา (แสดงผลใน [onServer])
+     * [alsoBlock] = บล็อกคนส่งด้วย (บล็อกเฉพาะตอนส่งรายงานได้ ไม่งั้นข้อความหายไปก่อนได้ลองใหม่)
+     */
+    fun report(message: ChatMessage, reason: ReportReason, alsoBlock: Boolean) {
+        if (!socket.send(Protocol.report(message.id, reason))) return notice(uiText(R.string.notice_not_connected))
+        if (alsoBlock) block(message.from, announce = false)
+    }
+
+    /** บล็อกคนนี้ในเครื่องนี้: ไม่เห็นข้อความ/ไฟล์ และไม่เด้งแจ้งเตือนจากคนนี้ (บล็อกตัวเองไม่ได้) */
+    fun block(peer: Peer, announce: Boolean = true) {
+        if (peer.id == _state.value.you?.id) return
+        val list = BlockList.add(_state.value.blocked, BlockedPeer(peer.id, peer.name))
+        prefs.blocked = list
+        _state.update { it.copy(blocked = list) }
+        if (announce) notice(uiText(R.string.notice_blocked, peer.name))
+    }
+
+    fun unblock(id: String) {
+        val list = BlockList.remove(_state.value.blocked, id)
+        prefs.blocked = list
+        _state.update { it.copy(blocked = list) }
     }
 
     /** แชร์ไฟล์ให้ห้อง: เปิดให้โหลดผ่าน LAN แล้วประกาศลิงก์ */
@@ -289,7 +318,7 @@ class ChatController(private val app: Application, prefs: AppPrefs = AppPrefs(ap
                     )
                 }
                 // ข้อความที่มาระหว่างหลุด (เน็ตหลุด, เครื่องหลับ) — เด้งให้เห็นเหมือนข้อความใหม่
-                val missed = alertFilter.onHistory(msg.history, msg.you.id, uiVisible, System.currentTimeMillis())
+                val missed = alertFilter.onHistory(msg.history, msg.you.id, uiVisible, System.currentTimeMillis(), _state.value.blockedIds)
                 if (missed.isNotEmpty()) alerts?.onNewMessages(missed, _state.value)
                 if (pendingShares.isNotEmpty()) {
                     val uris = pendingShares.toList()
@@ -307,8 +336,10 @@ class ChatController(private val app: Application, prefs: AppPrefs = AppPrefs(ap
             }
             is ServerMsg.Message -> {
                 _state.update { s -> s.copy(messages = (s.messages + msg.message).takeLast(MAX_MESSAGES)) }
-                if (alertFilter.onMessage(msg.message, _state.value.you?.id, uiVisible)) alerts?.onNewMessages(listOf(msg.message), _state.value)
+                val s = _state.value
+                if (alertFilter.onMessage(msg.message, s.you?.id, uiVisible, s.blockedIds)) alerts?.onNewMessages(listOf(msg.message), s)
             }
+            is ServerMsg.Reported -> notice(uiText(if (msg.ok) R.string.notice_report_sent else R.string.notice_report_failed))
             is ServerMsg.Error -> {
                 val text = serverErrorText(msg.code, msg.limit)
                 if (msg.code in Protocol.FATAL_ERRORS) {

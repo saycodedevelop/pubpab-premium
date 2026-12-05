@@ -107,6 +107,16 @@
     <string name="about_contact">Liên hệ</string>
     <string name="about_version">Phiên bản %1$s</string>
     <string name="about_email_copied">Không có ứng dụng email — đã sao chép địa chỉ email</string>
+    <string name="about_privacy">Chính sách quyền riêng tư</string>
+    <string name="about_terms">Điều khoản sử dụng</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">Trước khi bắt đầu</string>
+    <string name="terms_desc">Mọi người trong phòng đều thấy tên của bạn cùng tin nhắn và tệp bạn gửi.</string>
+    <string name="terms_rules">Hãy tôn trọng nhau. Đừng gửi spam hay lừa đảo, quấy rối hay thù ghét, nội dung tình dục, bất cứ thứ gì gây hại cho trẻ em, bạo lực hay đe dọa, hoặc bất cứ thứ gì phạm pháp.</string>
+    <string name="terms_accept">Khi chọn Đồng ý, bạn chấp nhận điều khoản sử dụng và chính sách quyền riêng tư.</string>
+    <string name="terms_agree">Đồng ý</string>
+    <string name="terms_cancel">Để sau</string>
 
     <string name="update_available">Đã có PubPab %1$s</string>
     <string name="update_whats_new">Xem có gì mới</string>
@@ -141,4 +151,30 @@
     <string name="notify_reply">Trả lời</string>
     <string name="notify_updated_title">Đã cập nhật PubPab lên %1$s</string>
     <string name="notify_updated_text">Chạm để mở ứng dụng</string>
+
+    <string name="message_actions">Tùy chọn tin nhắn</string>
+    <string name="message_copy">Sao chép</string>
+    <string name="notice_copied">Đã sao chép</string>
+    <string name="report">Báo cáo</string>
+    <string name="report_title">Báo cáo tin nhắn</string>
+    <string name="report_desc">Đội ngũ PubPab sẽ nhận tin nhắn này, tên người gửi và lý do của bạn, và lưu trong 30 ngày để xem xét.</string>
+    <string name="report_reason_spam">Spam hoặc lừa đảo</string>
+    <string name="report_reason_abuse">Quấy rối hoặc thù ghét</string>
+    <string name="report_reason_sexual">Nội dung tình dục</string>
+    <string name="report_reason_child">Gây hại cho trẻ em</string>
+    <string name="report_reason_violence">Bạo lực hoặc đe dọa</string>
+    <string name="report_reason_illegal">Nội dung bất hợp pháp</string>
+    <string name="report_reason_other">Lý do khác</string>
+    <string name="report_also_block">Chặn cả %1$s</string>
+    <string name="report_send">Gửi báo cáo</string>
+    <string name="notice_report_sent">Đã gửi báo cáo. Cảm ơn bạn đã giúp giữ phòng an toàn.</string>
+    <string name="notice_report_failed">Không báo cáo được: tin nhắn này không còn trong phòng.</string>
+    <string name="block_menu">Chặn %1$s</string>
+    <string name="block_title">Chặn %1$s?</string>
+    <string name="block_desc">Bạn sẽ không thấy tin nhắn hay tệp từ người này, cũng không nhận thông báo từ họ. Chỉ áp dụng trên thiết bị này. Bạn có thể bỏ chặn trong Cài đặt.</string>
+    <string name="block_confirm">Chặn</string>
+    <string name="notice_blocked">Đã chặn %1$s</string>
+    <string name="unblock">Bỏ chặn</string>
+    <string name="settings_blocked">Người đã chặn</string>
+    <string name="peer_blocked">Đã chặn</string>
 </resources>

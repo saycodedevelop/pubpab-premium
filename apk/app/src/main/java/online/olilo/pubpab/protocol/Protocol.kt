@@ -6,7 +6,7 @@ import org.json.JSONObject
 
 /*
  * ข้อความระหว่างแอปกับห้องแชท PubPab (ฝั่งเว็บ: shared/protocol.ts ใน repo pubpab)
- * แอปใช้แค่ส่วนที่ต้องใช้: แชท, เปลี่ยนชื่อ, ประกาศไฟล์ LAN — ไม่มี WebRTC
+ * แอปใช้แค่ส่วนที่ต้องใช้: แชท, เปลี่ยนชื่อ, ประกาศไฟล์ LAN, รายงานข้อความ — ไม่มี WebRTC
  */
 
 data class DeviceInfo(val type: String, val os: String, val browser: String)
@@ -37,6 +37,17 @@ data class FileMessage(override val id: String, override val ts: Long, override 
     val receivableInApp: Boolean get() = file.lan.isNotEmpty()
 }
 
+/** เหตุผลที่รายงานข้อความ ([wire] ตรงกับ ReportReason ของ server) — เรียงตามที่แสดงในหน้าต่างรายงาน */
+enum class ReportReason(val wire: String) {
+    Spam("spam"),
+    Abuse("abuse"),
+    Sexual("sexual"),
+    Child("child"),
+    Violence("violence"),
+    Illegal("illegal"),
+    Other("other"),
+}
+
 /** auto = จับกลุ่มตาม IP สาธารณะ (Wi-Fi เดียวกัน), code = ห้องรหัส 6 หลัก */
 data class RoomInfo(val kind: String, val code: String?)
 
@@ -59,6 +70,9 @@ sealed interface ServerMsg {
     data class PeerLeave(val id: String) : ServerMsg
     data class PeerUpdate(val peer: Peer) : ServerMsg
     data class Message(val message: ChatMessage) : ServerMsg
+
+    /** server ได้รายงานแล้ว — ok = false: ข้อความนี้ไม่อยู่ในประวัติของห้องแล้ว (หรือเป็นข้อความของเราเอง) */
+    data class Reported(val id: String, val ok: Boolean) : ServerMsg
     /**
      * message = ข้อความภาษาไทยจาก server (แอปแปลเองตาม code)
      * limit = ตัวเลขประกอบ (ถ้ามี): room-full = คนสูงสุด, too-long = ตัวอักษรสูงสุด, join-limited = นาทีที่ต้องรอ
@@ -97,6 +111,7 @@ object Protocol {
             "peer-leave" -> ServerMsg.PeerLeave(o.getString("id"))
             "peer-update" -> ServerMsg.PeerUpdate(peer(o.getJSONObject("peer")))
             "message" -> message(o.getJSONObject("message"))?.let(ServerMsg::Message)
+            "reported" -> ServerMsg.Reported(o.getString("id"), o.optBoolean("ok", false))
             "error" -> ServerMsg.Error(o.getString("code"), o.optString("message"), o.positiveIntOrNull("limit"))
             else -> null
         }
@@ -114,6 +129,10 @@ object Protocol {
     fun chat(text: String): String = JSONObject().put("t", "chat").put("text", text).toString()
 
     fun rename(name: String): String = JSONObject().put("t", "rename").put("name", name).toString()
+
+    /** รายงานข้อความให้ทีมงานตรวจ — server เก็บสำเนาข้อความจากประวัติห้องเอง (ไม่เชื่อสิ่งที่แอปส่งมา) */
+    fun report(messageId: String, reason: ReportReason): String =
+        JSONObject().put("t", "report").put("id", messageId).put("reason", reason.wire).toString()
 
     /** ประกาศไฟล์ที่แอปเปิดให้โหลดผ่าน LAN */
     fun fileOffer(id: String, name: String, size: Long, mime: String, lan: List<String>): String = JSONObject()

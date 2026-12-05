@@ -107,6 +107,16 @@
     <string name="about_contact">ติดต่อเรา</string>
     <string name="about_version">เวอร์ชัน %1$s</string>
     <string name="about_email_copied">ไม่มีแอปอีเมลในเครื่อง — คัดลอกที่อยู่อีเมลไว้ให้แล้ว</string>
+    <string name="about_privacy">นโยบายความเป็นส่วนตัว</string>
+    <string name="about_terms">ข้อกำหนดการใช้งาน</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">ก่อนเริ่มใช้งาน</string>
+    <string name="terms_desc">ทุกคนในห้องจะเห็นชื่อของคุณ และข้อความกับไฟล์ที่คุณส่ง</string>
+    <string name="terms_rules">ใช้อย่างให้เกียรติกัน ห้ามส่งสแปมหรือหลอกลวง การก่อกวนหรือสร้างความเกลียดชัง เนื้อหาทางเพศ สิ่งที่ทำร้ายเด็ก ความรุนแรงหรือข่มขู่ หรือสิ่งผิดกฎหมาย</string>
+    <string name="terms_accept">เมื่อกดยอมรับ ถือว่าคุณยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว</string>
+    <string name="terms_agree">ยอมรับ</string>
+    <string name="terms_cancel">ไว้ก่อน</string>
 
     <string name="update_available">PubPab %1$s มาแล้ว</string>
     <string name="update_whats_new">ดูว่ามีอะไรใหม่</string>
@@ -141,4 +151,30 @@
     <string name="notify_reply">ตอบกลับ</string>
     <string name="notify_updated_title">อัปเดต PubPab เป็น %1$s แล้ว</string>
     <string name="notify_updated_text">แตะเพื่อเปิดแอป</string>
+
+    <string name="message_actions">ตัวเลือกของข้อความ</string>
+    <string name="message_copy">คัดลอก</string>
+    <string name="notice_copied">คัดลอกแล้ว</string>
+    <string name="report">รายงาน</string>
+    <string name="report_title">รายงานข้อความ</string>
+    <string name="report_desc">ทีมงาน PubPab จะได้รับข้อความนี้ ชื่อคนส่ง และเหตุผลของคุณ เก็บไว้ตรวจสอบ 30 วัน</string>
+    <string name="report_reason_spam">สแปมหรือหลอกลวง</string>
+    <string name="report_reason_abuse">ก่อกวนหรือสร้างความเกลียดชัง</string>
+    <string name="report_reason_sexual">เนื้อหาทางเพศ</string>
+    <string name="report_reason_child">ทำร้ายหรือเอาเปรียบเด็ก</string>
+    <string name="report_reason_violence">ความรุนแรงหรือข่มขู่</string>
+    <string name="report_reason_illegal">ผิดกฎหมาย</string>
+    <string name="report_reason_other">อื่น ๆ</string>
+    <string name="report_also_block">บล็อก %1$s ด้วย</string>
+    <string name="report_send">ส่งรายงาน</string>
+    <string name="notice_report_sent">ส่งรายงานแล้ว ขอบคุณที่ช่วยดูแลห้อง</string>
+    <string name="notice_report_failed">รายงานไม่ได้ ข้อความนี้ไม่อยู่ในห้องแล้ว</string>
+    <string name="block_menu">บล็อก %1$s</string>
+    <string name="block_title">บล็อก %1$s ไหม</string>
+    <string name="block_desc">คุณจะไม่เห็นข้อความและไฟล์จากคนนี้ และไม่มีแจ้งเตือนจากคนนี้ มีผลเฉพาะเครื่องนี้ เลิกบล็อกได้ในหน้าตั้งค่า</string>
+    <string name="block_confirm">บล็อก</string>
+    <string name="notice_blocked">บล็อก %1$s แล้ว</string>
+    <string name="unblock">เลิกบล็อก</string>
+    <string name="settings_blocked">คนที่บล็อก</string>
+    <string name="peer_blocked">บล็อกแล้ว</string>
 </resources>

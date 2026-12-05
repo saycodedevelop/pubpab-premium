@@ -1,0 +1,17 @@
+PubPab est le moyen le plus rapide de passer une photo, un document ou quelques lignes de texte d'un appareil à l'autre.
+
+Ouvrez PubPab sur votre téléphone et sur votre ordinateur. Les appareils du même réseau se retrouvent tout seuls dans le même salon. Écrivez un message ou envoyez un fichier : tout le monde dans le salon le reçoit.
+
+• Un seul chat pour tous vos appareils : Android, Windows, Mac, Linux et n'importe quel navigateur sur pubpab.olilo.online
+• Envoyez tout type de fichier. Entre applis PubPab sur le même Wi-Fi, les fichiers passent directement d'un appareil à l'autre, à la vitesse maximale du Wi-Fi
+• Pas sur le même réseau ? Créez un code du salon et rejoignez ce salon de n'importe où
+• Fonctionne en arrière-plan : recevez une notification quand quelqu'un envoie un message ou un fichier, et répondez directement depuis la notification. Vous pouvez désactiver cette fonction dans les Paramètres
+• Partagez vers PubPab depuis n'importe quelle appli
+• Sans compte, sans inscription, sans publicité
+• 15 langues
+
+Confidentialité
+PubPab ne vous demande jamais votre nom, votre numéro de téléphone ni votre e-mail. Vous recevez un nom aléatoire, que vous pouvez changer. Les fichiers ne passent pas par notre serveur : ils vont directement d'un appareil à l'autre. Le serveur ne garde que les 50 derniers messages d'un salon, et les supprime 10 minutes après le départ de tout le monde.
+Politique de confidentialité : https://pubpab.olilo.online/privacy
+
+Les applis PubPab sont open source (licence MIT) : https://github.com/saycodedevelop/pubpab-premium

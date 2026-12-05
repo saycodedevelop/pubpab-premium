@@ -3,6 +3,7 @@ package online.olilo.pubpab.ui
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,19 +24,28 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
@@ -46,6 +56,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -68,11 +79,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -95,6 +111,7 @@ import online.olilo.pubpab.UiText
 import online.olilo.pubpab.protocol.ChatMessage
 import online.olilo.pubpab.protocol.FileMessage
 import online.olilo.pubpab.protocol.Peer
+import online.olilo.pubpab.protocol.ReportReason
 import online.olilo.pubpab.protocol.TextMessage
 import online.olilo.pubpab.background.BackgroundState
 import online.olilo.pubpab.update.UpdateState
@@ -114,12 +131,29 @@ interface ChatActions {
     fun isShared(fileId: String): Boolean
     /** เปิดแอปอีเมลส่งหาผู้พัฒนา (หน้า "เกี่ยวกับ") */
     fun contactEmail()
+    /** เปิดนโยบายความเป็นส่วนตัว / ข้อกำหนดการใช้งานในเบราว์เซอร์ (หน้า "เกี่ยวกับ" และหน้าต่างข้อกำหนด) */
+    fun openPrivacy()
+    fun openTerms()
+
+    /** หน้าต่างข้อกำหนด: ยอมรับ (ทำสิ่งที่ค้างไว้ต่อ) / ไว้ก่อน (ทิ้ง) */
+    fun acceptTerms()
+    fun declineTerms()
 
     /** หน้าตั้งค่า: เปิด/ปิดทำงานเบื้องหลัง */
     fun setBackground(on: Boolean)
 
     /** หน้าตั้งค่า: ขอสิทธิ์แจ้งเตือน / เปิดหน้าตั้งค่าการแจ้งเตือนของระบบ */
     fun allowNotifications()
+
+    /** คัดลอกข้อความของคนอื่น (กดค้างที่ข้อความ) */
+    fun copyText(text: String)
+
+    /** รายงานข้อความให้ทีมงานตรวจ — [alsoBlock] = บล็อกคนส่งด้วย */
+    fun report(message: ChatMessage, reason: ReportReason, alsoBlock: Boolean)
+
+    /** บล็อก / เลิกบล็อก (มีผลเฉพาะเครื่องนี้) */
+    fun block(peer: Peer)
+    fun unblock(id: String)
 }
 
 private enum class Dialog { Room, Name, About, Settings }
@@ -141,11 +175,16 @@ fun ChatScreen(
     /** null = แอปจาก store (ไม่มีอัปเดตในแอป) */
     updates: UpdateActions? = null,
     background: BackgroundState = BackgroundState(),
+    /** ถามให้ยอมรับข้อกำหนดก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก */
+    askTerms: Boolean = false,
 ) {
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalContext.current.resources
     LaunchedEffect(notices) { notices.collect { snackbar.showSnackbar(it.resolve(resources)) } }
     var dialog by rememberSaveable { mutableStateOf<Dialog?>(null) }
+    // หน้าต่างรายงาน / บล็อก จากเมนูกดค้างที่ข้อความ — เก็บ id ของข้อความ (หมุนจอแล้วยังเปิดอยู่)
+    var reportId by rememberSaveable { mutableStateOf<String?>(null) }
+    var blockId by rememberSaveable { mutableStateOf<String?>(null) }
     // ตรวจจากหน้าเกี่ยวกับแล้วเจอ → ปิดหน้าเกี่ยวกับ ให้หน้าต่าง "มีอะไรใหม่" ขึ้นแทน
     LaunchedEffect(update.open) { if (update.open && dialog == Dialog.About) dialog = null }
 
@@ -174,7 +213,7 @@ fun ChatScreen(
             if (updates != null && release != null && !update.dismissed && !update.open) UpdateBanner(release, updates)
             PeerStrip(state)
             HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-            MessageList(Modifier.weight(1f), state, incoming, outgoing, actions)
+            MessageList(Modifier.weight(1f), state, incoming, outgoing, actions, onReport = { reportId = it.id }, onBlock = { blockId = it.id })
             InputBar(
                 text = draft,
                 onText = onDraft,
@@ -190,14 +229,23 @@ fun ChatScreen(
         Dialog.Name -> NameDialog(state.you?.name.orEmpty(), state.config.maxNameLength, actions::rename, onClose = { dialog = null })
         Dialog.About -> AboutDialog(
             onEmail = actions::contactEmail,
+            onPrivacy = actions::openPrivacy,
+            onTerms = actions::openTerms,
             onClose = { dialog = null },
             onCheckUpdate = updates?.let { it::checkUpdate },
             checking = update.checking,
             checkResult = update.checkResult?.resolve(resources),
         )
-        Dialog.Settings -> SettingsDialog(background, actions, onClose = { dialog = null })
+        Dialog.Settings -> SettingsDialog(background, state.blocked, actions, onClose = { dialog = null })
         null -> Unit
     }
+    state.messages.find { it.id == reportId }?.let { m ->
+        ReportDialog(m, onSend = { reason, alsoBlock -> actions.report(m, reason, alsoBlock) }, onClose = { reportId = null })
+    }
+    state.messages.find { it.id == blockId }?.let { m ->
+        BlockDialog(m.from, onBlock = { actions.block(m.from) }, onClose = { blockId = null })
+    }
+    if (askTerms) TermsDialog(actions)
     val release = update.release
     if (updates != null && release != null && update.open) UpdateDialog(update, release, updates)
 }
@@ -287,18 +335,27 @@ private fun PeerStrip(state: ChatState) {
             }
         } else {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
-                items(others, key = { it.id }) { PeerChip(it) }
+                val blocked = state.blockedIds
+                items(others, key = { it.id }) { PeerChip(it, blocked = it.id in blocked) }
             }
         }
     }
 }
 
 @Composable
-private fun PeerChip(peer: Peer) {
+private fun PeerChip(peer: Peer, blocked: Boolean) {
     Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceVariant) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(deviceIcon(peer), null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(peer.name, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(start = 5.dp), maxLines = 1)
+            if (blocked) {
+                Text(
+                    " · " + stringResource(R.string.peer_blocked),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                )
+            }
         }
     }
 }
@@ -312,8 +369,13 @@ private fun MessageList(
     incoming: Map<String, Incoming>,
     outgoing: Map<String, Outgoing>,
     actions: ChatActions,
+    onReport: (ChatMessage) -> Unit,
+    onBlock: (ChatMessage) -> Unit,
 ) {
-    if (state.messages.isEmpty()) {
+    // ข้อความจากคนที่บล็อกไว้ไม่แสดง (เลิกบล็อกแล้วกลับมาเห็น — ยังอยู่ใน state.messages)
+    val blocked = state.blockedIds
+    val shown = if (blocked.isEmpty()) state.messages else state.messages.filter { it.from.id !in blocked }
+    if (shown.isEmpty()) {
         Box(modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
             Text(
                 stringResource(R.string.chat_empty_title) + "\n" + stringResource(R.string.chat_empty_hint),
@@ -324,7 +386,7 @@ private fun MessageList(
         }
         return
     }
-    val list = state.messages.asReversed() // ใหม่สุดอยู่ล่าง (reverseLayout)
+    val list = shown.asReversed() // ใหม่สุดอยู่ล่าง (reverseLayout)
     val listState = rememberLazyListState()
     val newest = list.first()
     LaunchedEffect(newest.id) {
@@ -341,10 +403,14 @@ private fun MessageList(
             val showTime = newer == null || newer.from.id != m.from.id || newer.ts - m.ts >= GROUP_MS
             val mine = m.from.id == state.you?.id
             MessageRow(m, mine, grouped, showTime) {
-                when (m) {
-                    is TextMessage -> TextBubble(m.text, mine)
-                    is FileMessage -> FileCard(m, mine, incoming[m.file.id], outgoing[m.file.id], m.from.id in online, actions)
+                // ข้อความของคนอื่น: กดค้าง = เมนูคัดลอก / รายงาน / บล็อก
+                val bubble: @Composable (Modifier) -> Unit = { menu ->
+                    when (m) {
+                        is TextMessage -> TextBubble(m.text, mine, menu)
+                        is FileMessage -> FileCard(m, mine, incoming[m.file.id], outgoing[m.file.id], m.from.id in online, actions, menu)
+                    }
                 }
+                if (mine) bubble(Modifier) else MessageMenu(m, actions, onReport, onBlock, bubble)
             }
         }
     }
@@ -376,8 +442,12 @@ private fun MessageRow(m: ChatMessage, mine: Boolean, grouped: Boolean, showTime
 
 private val URL = Regex("""https?://[^\s<>"]+""")
 
+/**
+ * ข้อความของเรา: ลากเลือกข้อความได้ (SelectionContainer)
+ * ข้อความของคนอื่น: กดค้างเปิดเมนูแทน ([MessageMenu] มี "คัดลอก") — สองอย่างใช้การกดค้างเหมือนกัน
+ */
 @Composable
-private fun TextBubble(text: String, mine: Boolean) {
+private fun TextBubble(text: String, mine: Boolean, modifier: Modifier = Modifier) {
     val color = if (mine) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
     val linked = remember(text) {
         buildAnnotatedString {
@@ -396,11 +466,12 @@ private fun TextBubble(text: String, mine: Boolean) {
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = if (mine) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-        modifier = Modifier.widthIn(max = 300.dp),
+        modifier = modifier.widthIn(max = 300.dp),
     ) {
-        SelectionContainer {
+        val body = @Composable {
             Text(linked, color = color, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp))
         }
+        if (mine) SelectionContainer { body() } else body()
     }
 }
 
@@ -412,6 +483,7 @@ private fun FileCard(
     outgoing: Outgoing?,
     senderOnline: Boolean,
     actions: ChatActions,
+    modifier: Modifier = Modifier,
 ) {
     val file = message.file
     val sub = if (mine) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f) else MaterialTheme.colorScheme.onSurfaceVariant
@@ -488,7 +560,7 @@ private fun FileCard(
         shape = RoundedCornerShape(18.dp),
         color = if (mine) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
         contentColor = if (mine) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-        modifier = Modifier.width(290.dp),
+        modifier = modifier.width(290.dp),
     ) {
         Column(Modifier.padding(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -513,6 +585,146 @@ private fun FileCard(
             }
         }
     }
+}
+
+/** กดค้างที่ข้อความของคนอื่น → เมนู คัดลอก (เฉพาะข้อความ) / รายงาน / บล็อก */
+@Composable
+private fun MessageMenu(
+    message: ChatMessage,
+    actions: ChatActions,
+    onReport: (ChatMessage) -> Unit,
+    onBlock: (ChatMessage) -> Unit,
+    bubble: @Composable (Modifier) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    val haptic = LocalHapticFeedback.current
+    val label = stringResource(R.string.message_actions)
+    Box {
+        bubble(
+            Modifier
+                .pointerInput(message.id) {
+                    detectTapGestures(onLongPress = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        open = true
+                    })
+                }
+                .semantics { onLongClick(label) { open = true; true } },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            if (message is TextMessage) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.message_copy)) },
+                    onClick = { open = false; actions.copyText(message.text) },
+                )
+            }
+            DropdownMenuItem(text = { Text(stringResource(R.string.report)) }, onClick = { open = false; onReport(message) })
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.block_menu, message.from.name)) },
+                onClick = { open = false; onBlock(message) },
+            )
+        }
+    }
+}
+
+private val ReportReason.label: Int
+    get() = when (this) {
+        ReportReason.Spam -> R.string.report_reason_spam
+        ReportReason.Abuse -> R.string.report_reason_abuse
+        ReportReason.Sexual -> R.string.report_reason_sexual
+        ReportReason.Child -> R.string.report_reason_child
+        ReportReason.Violence -> R.string.report_reason_violence
+        ReportReason.Illegal -> R.string.report_reason_illegal
+        ReportReason.Other -> R.string.report_reason_other
+    }
+
+/** เลือกเหตุผล (ต้องเลือกก่อนส่ง) + บล็อกคนส่งด้วยไหม (ค่าเริ่มต้น: บล็อก) */
+@Composable
+private fun ReportDialog(message: ChatMessage, onSend: (ReportReason, Boolean) -> Unit, onClose: () -> Unit) {
+    var reason by rememberSaveable { mutableStateOf<ReportReason?>(null) }
+    var alsoBlock by rememberSaveable { mutableStateOf(true) }
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.report_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.report_desc), style = MaterialTheme.typography.bodySmall)
+                Column(Modifier.padding(top = 8.dp).selectableGroup()) {
+                    ReportReason.entries.forEach { r ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .selectable(selected = reason == r, role = Role.RadioButton, onClick = { reason = r }),
+                        ) {
+                            RadioButton(selected = reason == r, onClick = null, modifier = Modifier.padding(8.dp))
+                            Text(stringResource(r.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+                        }
+                    }
+                }
+                HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outline)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .toggleable(value = alsoBlock, role = Role.Checkbox, onValueChange = { alsoBlock = it }),
+                ) {
+                    Checkbox(checked = alsoBlock, onCheckedChange = null, modifier = Modifier.padding(8.dp))
+                    Text(
+                        stringResource(R.string.report_also_block, message.from.name),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { reason?.let { onSend(it, alsoBlock) }; onClose() }, enabled = reason != null) {
+                Text(stringResource(R.string.report_send))
+            }
+        },
+        dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+/** ก่อนสร้างเนื้อหาครั้งแรก: กฎสั้น ๆ + ลิงก์ข้อกำหนดและนโยบายความเป็นส่วนตัว (หน้าตาเดียวกับหน้าต่างรายงาน) */
+@Composable
+private fun TermsDialog(actions: ChatActions) {
+    AlertDialog(
+        onDismissRequest = actions::declineTerms,
+        title = { Text(stringResource(R.string.terms_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.terms_desc), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.terms_rules), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.terms_accept), style = MaterialTheme.typography.bodySmall)
+                Column {
+                    TextButton(onClick = actions::openTerms, contentPadding = PaddingValues(horizontal = 0.dp)) {
+                        Icon(PubPabIcons.Terms, null, Modifier.padding(end = 6.dp).size(16.dp))
+                        Text(stringResource(R.string.about_terms))
+                    }
+                    TextButton(onClick = actions::openPrivacy, contentPadding = PaddingValues(horizontal = 0.dp)) {
+                        Icon(Icons.Outlined.Lock, null, Modifier.padding(end = 6.dp).size(16.dp))
+                        Text(stringResource(R.string.about_privacy))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = actions::acceptTerms) { Text(stringResource(R.string.terms_agree)) } },
+        dismissButton = { TextButton(onClick = actions::declineTerms) { Text(stringResource(R.string.terms_cancel)) } },
+    )
+}
+
+@Composable
+private fun BlockDialog(peer: Peer, onBlock: () -> Unit, onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.block_title, peer.name)) },
+        text = { Text(stringResource(R.string.block_desc)) },
+        confirmButton = { TextButton(onClick = { onBlock(); onClose() }) { Text(stringResource(R.string.block_confirm)) } },
+        dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable

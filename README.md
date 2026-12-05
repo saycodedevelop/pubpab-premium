@@ -8,10 +8,10 @@
 
 | โฟลเดอร์ | แพลตฟอร์ม | เทคโนโลยี | สถานะ |
 |---|---|---|---|
-| [`apk/`](apk/) | Android 10 ขึ้นไป | Kotlin + Jetpack Compose | v0.5 ใช้งานได้ |
-| [`windows/`](windows/) | Windows 10/11 | Tauri 2 (Rust) | v0.5 ใช้งานได้ |
-| [`macos/`](macos/) | macOS 11 ขึ้นไป (Apple Silicon, Intel) | Tauri 2 (Rust) | v0.5 ใช้งานได้ |
-| [`linux/`](linux/) | Linux x86_64 (.deb, .rpm, .AppImage) | Tauri 2 (Rust) | v0.5 ใช้งานได้ |
+| [`apk/`](apk/) | Android 10 ขึ้นไป | Kotlin + Jetpack Compose | v0.6 ใช้งานได้ |
+| [`windows/`](windows/) | Windows 10/11 | Tauri 2 (Rust) | v0.6 ใช้งานได้ |
+| [`macos/`](macos/) | macOS 11 ขึ้นไป (Apple Silicon, Intel) | Tauri 2 (Rust) | v0.6 ใช้งานได้ |
+| [`linux/`](linux/) | Linux x86_64 (.deb, .rpm, .AppImage) | Tauri 2 (Rust) | v0.6 ใช้งานได้ |
 | [`ios/`](ios/) | iPhone / iPad | – | ยังไม่เริ่ม |
 
 **โหลดแอปทุกระบบ (`.apk`, `.exe`, `.dmg`, `.deb`, `.rpm`, `.AppImage`) ได้ที่ [Release ล่าสุด](https://github.com/saycodedevelop/pubpab-premium/releases/latest)** แอปทุกตัวมี 15 ภาษาเหมือนหน้าเว็บ อัปเดตตัวเองเมื่อมีเวอร์ชันใหม่ และทำงานเบื้องหลังได้ คือปิดแอปแล้วยังอยู่ในห้องและเด้งแจ้งเตือนข้อความใหม่ (ดู [CHANGELOG.md](CHANGELOG.md))
@@ -40,7 +40,7 @@
 
 ## Build แอป Android
 
-ต้องมี JDK 17–21 (Gradle 8.11 ยังไม่รองรับ JDK 25) และ Android SDK platform 35
+ต้องมี JDK 17–21 (Gradle 8.11 ยังไม่รองรับ JDK 25) และ Android SDK platform 36
 
 ```bash
 cd apk
@@ -48,12 +48,15 @@ cd apk
 ./gradlew :app:testGithubDebugUnitTest    # เทสบน JVM รวม HTTP server จริง
 ```
 
-แอป Android มี 2 แบบ (product flavor) ที่โค้ดเหมือนกันทุกอย่าง ยกเว้นเรื่องอัปเดต
+แอป Android มี 3 แบบ (product flavor) ที่โค้ดเหมือนกันทุกอย่าง ยกเว้นเรื่องอัปเดต (ติดตั้งจากไหน อัปเดตจากที่นั่น)
 
 | flavor | ใช้กับ | อัปเดต |
 |---|---|---|
 | `github` | ไฟล์ `.apk` ใน GitHub Releases | อัปเดตตัวเองในแอป มีสิทธิ์ `REQUEST_INSTALL_PACKAGES` |
-| `store` | F-Droid และ store อื่นในอนาคต | ให้ store อัปเดตให้ ไม่มีโค้ดติดตั้งแอปและไม่ขอสิทธิ์นี้ |
+| `play` | Google Play (`.aab`) | Play อัปเดตให้ผ่าน [In-app updates](https://developer.android.com/guide/playcore/in-app-updates) ไม่มีโค้ดติดตั้งแอปและไม่ขอสิทธิ์นี้ |
+| `fdroid` | F-Droid | แอป F-Droid อัปเดตให้ ไม่มีโค้ดอัปเดตและไม่มีไลบรารีของ Google เลย |
+
+วิธีส่งขึ้น Google Play และ F-Droid อยู่ใน [`stores/README.md`](stores/README.md) ข้อมูลหน้าร้าน 15 ภาษาอยู่ใน [`fastlane/metadata/android/`](fastlane/metadata/android/)
 
 ทดสอบกับห้องแชทจริงที่รันในเครื่อง (`bun run dev:web` ใน repo pubpab):
 
@@ -81,6 +84,8 @@ PUBPAB_TEST_SERVER=http://127.0.0.1:8787 ./gradlew :app:testGithubDebugUnitTest 
 - **Android (flavor `github`)**: โหลด `.apk` แล้วตรวจ SHA-256 ตาม `latest.json` กับชื่อแพ็กเกจและ versionCode ในไฟล์ แล้วติดตั้งผ่าน `PackageInstaller` ซึ่งยอมเฉพาะ APK ที่เซ็นด้วยกุญแจเดียวกับแอปเดิม
   - ครั้งแรกระบบถามให้อนุญาต "ติดตั้งแอปที่ไม่รู้จัก" ให้ PubPab และถามยืนยันการติดตั้ง ครั้งต่อไปใน Android 12 ขึ้นไปอัปเดตได้โดยไม่ต้องถาม
   - ติดตั้งเสร็จแล้วแอปจะปิด ผู้ใช้เปิดใหม่เอง
+- **Android (flavor `play`)**: ถาม Play ในเครื่องว่ามีเวอร์ชันใหม่ไหม ขึ้นแถบเดียวกัน กดอัปเดตแล้ว Play โหลดและติดตั้งให้ ส่วนข้อความ "มีอะไรใหม่" อ่านจาก `latest.json` เมื่อเลขเวอร์ชันตรงกับที่ Play มีให้
+- **Android (flavor `fdroid`)**: ไม่มีระบบนี้ แอป F-Droid อัปเดตให้
 
 แอปเวอร์ชัน 0.3.0 และก่อนหน้ายังไม่มีระบบนี้ ต้องโหลดเวอร์ชันใหม่เองหนึ่งครั้ง
 
@@ -108,6 +113,18 @@ PUBPAB_TEST_SERVER=http://127.0.0.1:8787 ./gradlew :app:testGithubDebugUnitTest 
 **Windows / macOS / Linux** ปิดหน้าต่างแล้วแอปไปอยู่ที่ไอคอนในถาดระบบ / แถบเมนู และเปิดพร้อมเครื่องแบบไม่เปิดหน้าต่าง
 รายละเอียดอยู่ใน [`desktop/README.md`](desktop/README.md#ทำงานเบื้องหลัง)
 
+## รายงานและบล็อก
+
+ข้อความของคนอื่นรายงานหรือบล็อกได้ (Google Play ขอให้แอปแชทมี)
+
+- **Android**: กดค้างที่ข้อความ → เมนู **คัดลอก / รายงาน / บล็อก** เลิกบล็อกได้ในหน้าตั้งค่า
+- **Windows / macOS / Linux**: ใช้หน้าเว็บ จึงได้ปุ่ม **⋯** ข้างข้อความเหมือนเว็บ เลิกบล็อกได้ในรายชื่อคนในห้อง
+- **รายงาน** ส่ง `{"t":"report","id":<id ข้อความ>,"reason":…}` ไป server ซึ่งเก็บสำเนาข้อความจากประวัติห้องเองไว้ให้ทีมงานตรวจ 30 วัน
+- **บล็อก** มีผลเฉพาะเครื่องนั้น (จำด้วย peer id) ซ่อนข้อความกับไฟล์ของคนนั้น และไม่เด้งแจ้งเตือนจากคนนั้น
+- **ข้อกำหนดการใช้งาน** ([pubpab.olilo.online/terms](https://pubpab.olilo.online/terms)) ต้องกดยอมรับก่อนส่งข้อความ ส่งไฟล์ (รวมไฟล์ที่แชร์มาจากแอปอื่น) หรือเปลี่ยนชื่อครั้งแรก
+  - ฉบับที่ต้องยอมรับคือ `Terms.VERSION` ใน `apk/app/src/main/java/online/olilo/pubpab/Terms.kt` หน้าเว็บ (แอปบนคอม) ใช้ค่าเดียวกันใน `TERMS_VERSION` (`client/src/lib/terms.ts` ของ repo pubpab)
+  - แก้เรื่องสำคัญในข้อกำหนดเมื่อไหร่ ให้เปลี่ยนค่านี้ทั้งสองที่ ทุกคนจะถูกขอให้กดยอมรับใหม่
+
 ## ออก release
 
 เครื่องที่ออก release ต้องมี Node 20+, [GitHub CLI](https://cli.github.com/) ที่ล็อกอินแล้ว, JDK 17–21 กับ Android SDK และโฟลเดอร์ `.signing/` ที่มีกุญแจเซ็น
@@ -115,7 +132,7 @@ PUBPAB_TEST_SERVER=http://127.0.0.1:8787 ./gradlew :app:testGithubDebugUnitTest 
 
 | ไฟล์ใน `.signing/` | ใช้ทำอะไร |
 |---|---|
-| `pubpab-release.p12` + `password.txt` | เซ็น APK |
+| `pubpab-release.p12` + `password.txt` | เซ็น APK และ `.aab` (บน Google Play เป็น upload key เพราะ Google เซ็นแอปด้วยกุญแจของ Play เอง) |
 | `tauri-updater.key` + `tauri-updater-password.txt` | เซ็นไฟล์อัปเดตของแอปคอม |
 
 ถ้ากุญแจหาย แอปที่ติดตั้งไว้จะอัปเดตตัวเองไม่ได้อีก ต้องสำรองโฟลเดอร์นี้ไว้ที่ปลอดภัย
@@ -123,6 +140,7 @@ PUBPAB_TEST_SERVER=http://127.0.0.1:8787 ./gradlew :app:testGithubDebugUnitTest 
 **1. เตรียมเวอร์ชันใน PR**
 
 - เปลี่ยนเลขเวอร์ชัน (แบบ `1.2.3`) ให้ตรงกันใน `apk/gradle.properties` (`appVersion`) และ `desktop/Cargo.toml` (`[workspace.package] version`) แล้วรัน `cargo update --workspace` ใน `desktop/` ให้ `Cargo.lock` ตรงด้วย
+- ตั้ง `appVersionCode` ใน `apk/gradle.properties` ให้ตรงกับเวอร์ชัน (major×1,000,000 + minor×1,000 + patch เช่น `1.2.3` → `1002003`) F-Droid อ่านเลขนี้ตรง ๆ
 - เพิ่มหัวข้อใหม่ไว้บนสุดของ [CHANGELOG.md](CHANGELOG.md) ทั้งไทยและอังกฤษ ข้อความนี้จะไปขึ้นในหน้าต่าง "มีอะไรใหม่" ของแอป ให้เขียนสั้น ๆ ให้ผู้ใช้อ่านรู้เรื่อง
 
   ```markdown
@@ -139,7 +157,8 @@ PUBPAB_TEST_SERVER=http://127.0.0.1:8787 ./gradlew :app:testGithubDebugUnitTest 
     - sub-item
   ```
 
-- `node scripts/release.mjs check` ตรวจว่าเวอร์ชันตรงกันและ CHANGELOG ถูกรูปแบบ (workflow [Release check](.github/workflows/release-check.yml) รันให้ทุก PR)
+- `node scripts/release.mjs store-notes` เขียน "มีอะไรใหม่" ของ Google Play / F-Droid จาก CHANGELOG.md (เฉพาะข้อของ Android ไม่เกิน 500 ตัวอักษร)
+- `node scripts/release.mjs check` ตรวจว่าเวอร์ชันตรงกัน, CHANGELOG ถูกรูปแบบ และข้อมูลหน้าร้านครบ (workflow [Release check](.github/workflows/release-check.yml) รันให้ทุก PR)
 
 **2. merge PR เข้า main แล้วรอ CI ของ Windows, macOS และ Linux ผ่าน**
 
@@ -156,6 +175,13 @@ node scripts/release.mjs publish ../release-files --target <commit ที่ dow
 
 `publish` สร้าง release `v1.2.3` ที่เป็น Latest พร้อมไฟล์ครบทุกระบบ ได้แก่ `.apk`, `.exe`, `.dmg` 2 ไฟล์, `.app.tar.gz` 2 ไฟล์, `.deb`, `.rpm`, `.AppImage`, `latest.json` และ `SHA256SUMS.txt`
 พอ release ขึ้นแล้ว แอปทุกเครื่องจะเห็นเวอร์ชันใหม่ภายใน 6 ชั่วโมง หรือทันทีที่เปิดแอปใหม่
+
+**4. ส่งขึ้นสโตร์**
+
+- Google Play: `node scripts/release.mjs play ../play-files` แล้วอัปโหลด `PubPab-1.2.3-play.aab` ใน Play Console (`.aab` ไม่อยู่ใน GitHub release)
+- F-Droid: ไม่ต้องทำอะไร F-Droid เห็น tag `v1.2.3` แล้ว build เอง
+
+รายละเอียดอยู่ใน [`stores/README.md`](stores/README.md#ออกเวอร์ชันใหม่หลังขึ้นสโตร์แล้ว)
 
 ## License
 

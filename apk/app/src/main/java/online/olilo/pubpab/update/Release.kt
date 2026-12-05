@@ -56,6 +56,9 @@ object ReleaseFeed {
     /** ที่ที่โหลด APK ได้ — latest.json ของ GitHub: เฉพาะ release ของ repo นี้, feed ทดสอบ: โฟลเดอร์เดียวกับ feed */
     fun downloadPrefix(feed: String): String = if (feed == LATEST_JSON) DOWNLOAD_PREFIX else feed.substringBeforeLast('/') + "/"
 
+    /** versionCode → เลขเวอร์ชัน (กลับด้านของ major·1,000,000 + minor·1,000 + patch ใน build.gradle.kts) เช่น 6000 → "0.6.0" */
+    fun versionName(code: Int): String = "${code / 1_000_000}.${code / 1000 % 1000}.${code % 1000}"
+
     /** null = ไฟล์ไม่มีส่วนของ Android หรือข้อมูลไม่ครบ/ไม่ถูกต้อง */
     fun parse(json: String, feed: String = LATEST_JSON): AndroidRelease? = try {
         val root = JSONObject(json)

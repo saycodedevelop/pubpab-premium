@@ -121,6 +121,16 @@
     <string name="about_contact">Nous contacter</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_email_copied">Aucune appli de messagerie — adresse e-mail copiée</string>
+    <string name="about_privacy">Politique de confidentialité</string>
+    <string name="about_terms">Conditions d\'utilisation</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">Avant de commencer</string>
+    <string name="terms_desc">Tout le monde dans le salon voit votre nom ainsi que les messages et fichiers que vous envoyez.</string>
+    <string name="terms_rules">Restez respectueux. N\'envoyez pas de spam ni d\'arnaques, de harcèlement ni de haine, de contenu sexuel, rien qui nuise aux enfants, de violence ni de menaces, ni rien d\'illégal.</string>
+    <string name="terms_accept">En choisissant Accepter, vous acceptez les conditions d\'utilisation et la politique de confidentialité.</string>
+    <string name="terms_agree">Accepter</string>
+    <string name="terms_cancel">Plus tard</string>
 
     <string name="update_available">PubPab %1$s est disponible</string>
     <string name="update_whats_new">Voir les nouveautés</string>
@@ -155,4 +165,30 @@
     <string name="notify_reply">Répondre</string>
     <string name="notify_updated_title">PubPab mis à jour en version %1$s</string>
     <string name="notify_updated_text">Touchez pour ouvrir l\'appli</string>
+
+    <string name="message_actions">Options du message</string>
+    <string name="message_copy">Copier</string>
+    <string name="notice_copied">Copié</string>
+    <string name="report">Signaler</string>
+    <string name="report_title">Signaler le message</string>
+    <string name="report_desc">L\'équipe PubPab reçoit ce message, le nom de l\'expéditeur et votre motif, et les conserve 30 jours pour les examiner.</string>
+    <string name="report_reason_spam">Spam ou arnaque</string>
+    <string name="report_reason_abuse">Harcèlement ou haine</string>
+    <string name="report_reason_sexual">Contenu sexuel</string>
+    <string name="report_reason_child">Mise en danger d\'un enfant</string>
+    <string name="report_reason_violence">Violence ou menaces</string>
+    <string name="report_reason_illegal">Contenu illégal</string>
+    <string name="report_reason_other">Autre chose</string>
+    <string name="report_also_block">Bloquer aussi %1$s</string>
+    <string name="report_send">Envoyer le signalement</string>
+    <string name="notice_report_sent">Signalement envoyé. Merci de contribuer à la sécurité du salon.</string>
+    <string name="notice_report_failed">Signalement impossible : ce message n\'est plus dans le salon.</string>
+    <string name="block_menu">Bloquer %1$s</string>
+    <string name="block_title">Bloquer %1$s ?</string>
+    <string name="block_desc">Vous ne verrez plus les messages ni les fichiers de cette personne, et ne recevrez plus ses notifications. Cela ne s\'applique qu\'à cet appareil. Vous pouvez la débloquer dans les Paramètres.</string>
+    <string name="block_confirm">Bloquer</string>
+    <string name="notice_blocked">Vous avez bloqué %1$s</string>
+    <string name="unblock">Débloquer</string>
+    <string name="settings_blocked">Personnes bloquées</string>
+    <string name="peer_blocked">Bloqué</string>
 </resources>

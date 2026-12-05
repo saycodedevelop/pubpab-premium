@@ -142,6 +142,16 @@
     <string name="about_contact">تواصل معنا</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_email_copied">لا يوجد تطبيق بريد — تم نسخ عنوان البريد الإلكتروني</string>
+    <string name="about_privacy">سياسة الخصوصية</string>
+    <string name="about_terms">شروط الاستخدام</string>
+
+    <!-- ข้อกำหนดการใช้งาน: ถามก่อนส่งข้อความ/ไฟล์ หรือเปลี่ยนชื่อครั้งแรก -->
+    <string name="terms_title">قبل أن تبدأ</string>
+    <string name="terms_desc">يرى كل من في الغرفة اسمك والرسائل والملفات التي ترسلها.</string>
+    <string name="terms_rules">كن محترمًا. لا ترسل رسائل مزعجة أو احتيالية، أو تحرشًا أو كراهية، أو محتوى جنسيًا، أو أي شيء يؤذي الأطفال، أو عنفًا أو تهديدًا، أو أي شيء غير قانوني.</string>
+    <string name="terms_accept">باختيار «موافق»، فإنك تقبل شروط الاستخدام وسياسة الخصوصية.</string>
+    <string name="terms_agree">موافق</string>
+    <string name="terms_cancel">ليس الآن</string>
 
     <string name="update_available">PubPab %1$s متاح الآن</string>
     <string name="update_whats_new">اطّلع على الجديد</string>
@@ -176,4 +186,30 @@
     <string name="notify_reply">رد</string>
     <string name="notify_updated_title">تم تحديث PubPab إلى %1$s</string>
     <string name="notify_updated_text">اضغط لفتح التطبيق</string>
+
+    <string name="message_actions">خيارات الرسالة</string>
+    <string name="message_copy">نسخ</string>
+    <string name="notice_copied">تم النسخ</string>
+    <string name="report">إبلاغ</string>
+    <string name="report_title">الإبلاغ عن رسالة</string>
+    <string name="report_desc">سيتلقى فريق PubPab هذه الرسالة واسم المرسل وسبب الإبلاغ، ويحتفظ بها 30 يومًا للمراجعة.</string>
+    <string name="report_reason_spam">رسائل مزعجة أو احتيال</string>
+    <string name="report_reason_abuse">تحرش أو خطاب كراهية</string>
+    <string name="report_reason_sexual">محتوى جنسي</string>
+    <string name="report_reason_child">إيذاء طفل</string>
+    <string name="report_reason_violence">عنف أو تهديد</string>
+    <string name="report_reason_illegal">محتوى غير قانوني</string>
+    <string name="report_reason_other">سبب آخر</string>
+    <string name="report_also_block">حظر %1$s أيضًا</string>
+    <string name="report_send">إرسال البلاغ</string>
+    <string name="notice_report_sent">تم إرسال البلاغ. شكرًا لمساعدتك في الحفاظ على أمان الغرفة.</string>
+    <string name="notice_report_failed">تعذّر الإبلاغ: هذه الرسالة لم تعد في الغرفة.</string>
+    <string name="block_menu">حظر %1$s</string>
+    <string name="block_title">هل تريد حظر %1$s؟</string>
+    <string name="block_desc">لن ترى الرسائل أو الملفات من هذا الشخص، ولن تتلقى إشعارات منه. ينطبق ذلك على هذا الجهاز فقط. يمكنك إلغاء الحظر من الإعدادات.</string>
+    <string name="block_confirm">حظر</string>
+    <string name="notice_blocked">تم حظر %1$s</string>
+    <string name="unblock">إلغاء الحظر</string>
+    <string name="settings_blocked">الأشخاص المحظورون</string>
+    <string name="peer_blocked">محظور</string>
 </resources>
